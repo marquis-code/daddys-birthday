@@ -8,7 +8,8 @@ const navItems = [
   { label: 'The letter', href: '#letter' },
   { label: 'Wishes', href: '#wishes' },
   { label: 'The game', href: '#game' },
-  { label: 'Moments', href: '#moments' }
+  { label: 'Moments', href: '#moments' },
+  { label: 'Finale', href: '#finale' }
 ]
 
 function closeMenu() {

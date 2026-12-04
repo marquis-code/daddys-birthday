@@ -1,5 +1,5 @@
 <template>
-  <section id="letter" class="relative overflow-hidden py-24 sm:py-28 lg:py-36" aria-labelledby="letter-title">
+  <section class="relative overflow-hidden py-8 sm:py-10 lg:py-12" aria-labelledby="letter-title">
     <div class="pointer-events-none absolute -left-48 top-1/3 size-[28rem] rounded-full bg-royal/[0.055] blur-[110px]" aria-hidden="true" />
 
     <div class="container-wide relative">
@@ -14,7 +14,7 @@
                 <img
                   :src="'images/dad-portrait.webp'"
                   alt="Daddy standing in a white outfit, smiling at the camera"
-                  class="aspect-[4/5] w-full object-cover object-[center_22%]"
+                  class="aspect-[4/3] w-full object-cover object-[center_22%] sm:aspect-[4/5]"
                   width="685"
                   height="963"
                   loading="eager"

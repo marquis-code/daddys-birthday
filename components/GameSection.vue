@@ -146,13 +146,13 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section id="game" class="relative overflow-hidden py-24 sm:py-28 lg:py-36" aria-labelledby="game-title">
+  <section class="relative overflow-hidden py-3 sm:py-3 lg:py-2" aria-labelledby="game-title">
     <div class="pointer-events-none absolute -left-32 top-1/3 size-[28rem] rounded-full bg-clay/[0.06] blur-[130px]" aria-hidden="true" />
     <div class="pointer-events-none absolute -right-40 top-10 size-[32rem] rounded-full bg-royal/[0.06] blur-[140px]" aria-hidden="true" />
 
     <div class="container-wide relative">
       <div
-        class="relative overflow-hidden rounded-[2.25rem] border border-ink/10 bg-white px-4 py-8 text-ink shadow-[0_45px_120px_-55px_rgba(11,23,54,0.35)] sm:rounded-[3rem] sm:px-8 sm:py-10 lg:px-14 lg:py-14"
+        class="relative overflow-hidden rounded-[2.25rem] border border-ink/10 bg-white px-4 py-8 text-ink shadow-[0_45px_120px_-55px_rgba(11,23,54,0.35)] sm:rounded-[3rem] sm:px-8 sm:py-8 lg:px-12 lg:py-6"
       >
         <div class="pointer-events-none absolute inset-0 opacity-[0.08]" aria-hidden="true" style="background-image: radial-gradient(currentColor 0.8px, transparent 0.8px); background-size: 18px 18px;" />
         <div class="pointer-events-none absolute -right-20 -top-24 size-[24rem] rounded-full border border-ink/10" aria-hidden="true" />
@@ -165,13 +165,16 @@ onBeforeUnmount(() => {
               One more reason to smile
             </p>
 
-            <h2 id="game-title" class="display mt-6 text-[clamp(2.8rem,5.5vw,5.2rem)] leading-[0.93]">
+            <h2 id="game-title" class="display mt-6 text-[clamp(2.2rem,5.5vw,5.2rem)] leading-[0.93]">
               Every king<br>
               needs a <span class="serif">crown.</span>
             </h2>
 
-            <p class="mt-6 max-w-md text-[18px] leading-8 text-ink/65 sm:text-[19px] sm:leading-9">
+            <p class="mt-6 hidden max-w-md text-[18px] leading-8 text-ink/65 sm:block sm:text-[19px] sm:leading-9">
               He has spent a lifetime putting crowns on everyone else. Now it’s our turn. Find Daddy in the photo and crown him in three tries.
+            </p>
+            <p class="mt-4 max-w-md text-[16px] leading-6 text-ink/65 sm:hidden">
+              Find Daddy in the photo and tap his head to crown him. Three tries.
             </p>
           </div>
 
@@ -221,7 +224,7 @@ onBeforeUnmount(() => {
             </p>
           </div>
 
-          <div class="game-board-area relative mx-auto w-full max-w-[34rem]">
+          <div class="game-board-area relative mx-auto w-full max-w-[32rem]">
             <div class="pointer-events-none absolute -inset-3 rotate-2 rounded-[2.4rem] border border-ink/15" aria-hidden="true" />
 
             <div

@@ -1,6 +1,6 @@
 # For Daddy — a family birthday love letter
 
-A one-page birthday website built with **Nuxt 3** and **Tailwind CSS**. It includes a cinematic ivory and deep-navy hero, an editorial family letter, a sticky stacked-card scroll experience for the five messages, a **Crown the King** mini-game, a soundtrack entry screen and music player, an interactive fan-deck photo gallery, and a confetti birthday-wish modal. The palette is intentionally restrained — warm ivory, deep navy and muted blue — with larger body copy and higher-contrast secondary text for comfortable reading.
+A one-page birthday website built with **Nuxt 3** and **Tailwind CSS**. It is built as a full-screen card deck: a cinematic hero, an editorial family letter, five individual wish cards, a **Crown the King** mini-game, an interactive fanned photo gallery, and a navy finale. A soundtrack entry screen, music player, and confetti birthday-wish modal sit over the deck. The palette is intentionally restrained — warm ivory, deep navy and muted blue — with larger body copy and higher-contrast secondary text for comfortable reading.
 
 ## Run locally
 
@@ -26,7 +26,7 @@ pnpm generate
 
 ## Music
 
-The entry screen streams the **full official “Happy Birthday” track by Simi, Adekunle Gold & Deja** through the official YouTube player ([official video](https://www.youtube.com/watch?v=XS4ZTYn_2EY)). Browsers block unmuted autoplay, so the site opens with a one-tap welcome card that starts the song and lets visitors enter. The floating mini player can pause, resume, replay, and open the official video.
+The entry screen streams the **full official “Happy Birthday” track by Simi, Adekunle Gold & Deja** through the official YouTube player ([official video](https://www.youtube.com/watch?v=XS4ZTYn_2EY)). Browsers block unmuted autoplay, so the site opens with a one-tap welcome card that starts the song and lets visitors enter. The mini player can pause, resume, replay, and open the official video; on phones it collapses to a small vinyl button so it does not cover the cards.
 
 The **Crown the King** mini-game is a family-friendly spotting game with three attempts, a local best score, hints, keyboard support, and a confetti celebration on a successful crowning.
 
@@ -40,10 +40,18 @@ To use a licensed audio file you own instead, place it in `public/audio/` and sw
 - **Soundtrack and mini player:** edit [`components/BirthdaySoundtrack.vue`](components/BirthdaySoundtrack.vue)
 - **Photos:** replace files in [`public/images`](public/images)
 - **Colors and typography:** edit [`tailwind.config.ts`](tailwind.config.ts)
-- **Animations and card-stack styling:** edit [`assets/css/main.css`](assets/css/main.css)
+- **Deck and card styling:** edit [`assets/css/main.css`](assets/css/main.css)
 - **Page composition:** edit [`app.vue`](app.vue) and the files in [`components`](components)
 
-The stacked wish cards use CSS sticky positioning on desktop and mobile, with JavaScript checking that every card actually fits the viewport before enabling the effect. Very short viewports gracefully fall back to a normal flowing column instead of clipping content. All motion respects `prefers-reduced-motion`.
+## The page deck
+
+The site is one continuous deck of ten full-screen cards: the hero, the letter, five wishes, the game, the gallery, and the finale. Each card sticks just below the floating navigation while the next one slides over it. In-page links and buttons jump directly to the matching card.
+
+The hero, wishes, and gallery fit their cards at every tested size. On shorter screens, the letter and game pages scroll inside their card, and the finale does the same on very short screens, so the deck stays intact without clipping the larger type. All motion respects `prefers-reduced-motion`.
+
+![The full-page hero card](preview/desktop.jpg)
+
+![The fanned photo gallery](preview/gallery.jpg)
 
 ## Deploy
 

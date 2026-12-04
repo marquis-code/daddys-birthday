@@ -90,36 +90,33 @@ function moveFocus(from: number, delta: number) {
 </script>
 
 <template>
-  <section id="moments" class="relative overflow-hidden border-t border-ink/10 py-24 sm:py-28 lg:py-36" aria-labelledby="moments-title">
+  <section class="relative flex h-full min-h-0 flex-col overflow-hidden py-3 sm:py-4 lg:py-5" aria-labelledby="moments-title">
     <div class="pointer-events-none absolute -right-40 top-20 size-[30rem] rounded-full bg-clay/[0.055] blur-[120px]" aria-hidden="true" />
 
-    <div class="container-wide relative">
-      <div class="grid gap-8 lg:grid-cols-[1.05fr_0.66fr] lg:items-end lg:gap-16">
+    <div class="relative mx-auto flex h-full min-h-0 w-full max-w-[1360px] flex-col px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-end justify-between gap-x-6 gap-y-1.5">
         <div>
           <p class="eyebrow">
             <span class="size-1.5 rounded-full bg-royal" aria-hidden="true" />
             A life in pictures
           </p>
-          <h2 id="moments-title" class="display mt-6 text-[clamp(2.8rem,6vw,6.2rem)] leading-[0.94] text-ink">
-            Our favourite<br>
-            <span class="serif text-royal">frames.</span>
+          <h2 id="moments-title" class="display mt-3 text-[clamp(2rem,3.4vw,3.4rem)] leading-[0.96] text-ink">
+            Our favourite <span class="serif text-royal">frames.</span>
           </h2>
         </div>
 
-        <div class="lg:pb-2">
-          <p class="max-w-md text-[18px] leading-8 text-ink/65 sm:text-[19px] sm:leading-9">
-            The big celebrations, the quiet Sundays, and all the beautiful in-between. A few moments from a lifetime of them.
+        <div class="hidden max-w-[23rem] sm:block">
+          <p class="text-[14px] leading-6 text-ink/60">
+            The big celebrations, the quiet Sundays, and all the beautiful in-between.
           </p>
+          <p class="mt-1 text-[12px] font-medium text-ink/55">Select a photograph to bring it forward.</p>
         </div>
+        <p class="text-[12px] font-medium text-ink/55 sm:hidden">Select a photograph to bring it forward.</p>
       </div>
 
-      <div class="mt-10 rounded-[2rem] border border-ink/10 bg-cream/55 px-3 pb-8 pt-7 sm:mt-12 sm:rounded-[2.75rem] sm:px-8 sm:pb-10 sm:pt-9 lg:mt-14 lg:px-10">
-        <p class="text-center text-[13px] font-medium tracking-[0.02em] text-ink/60">
-          Select a photograph to bring it forward
-        </p>
-
+      <div class="mt-3 flex min-h-0 flex-1 flex-col rounded-[1.5rem] border border-ink/10 bg-cream/55 px-2.5 pb-3 pt-3 sm:px-4 sm:pt-3">
         <div
-          class="gallery-fan relative mx-auto mt-3 sm:mt-4"
+          class="gallery-fan relative mx-auto"
           role="group"
           aria-label="Family photo gallery. Select a photo to bring it forward."
         >
@@ -154,18 +151,18 @@ function moveFocus(from: number, delta: number) {
           </button>
         </div>
 
-        <div class="mx-auto mt-2 min-h-[5.5rem] max-w-2xl text-center sm:min-h-[6.5rem]" aria-live="polite">
+        <div class="mx-auto mt-1 min-h-[4.5rem] max-w-2xl text-center sm:min-h-[5rem]" aria-live="polite">
           <p class="text-[12px] font-semibold uppercase tracking-[0.14em] text-ink/55">
             {{ activeMoment.tag }}
             <span class="mx-2 text-ink/30" aria-hidden="true">·</span>
             {{ String(activeIndex + 1).padStart(2, '0') }} / {{ String(moments.length).padStart(2, '0') }}
           </p>
-          <p class="mt-2.5 font-serif text-[2rem] italic leading-[1.15] text-ink sm:text-[2.5rem]">
+          <p class="mt-1.5 font-serif text-[1.85rem] italic leading-[1.15] text-ink sm:text-[2.3rem]">
             {{ activeMoment.caption }}
           </p>
         </div>
 
-        <div class="mt-5 flex flex-col items-center gap-4">
+        <div class="mt-2 flex flex-col items-center gap-2.5">
           <div class="flex items-center justify-center gap-4">
             <button
               type="button"
@@ -218,18 +215,6 @@ function moveFocus(from: number, delta: number) {
           </div>
         </div>
       </div>
-
-      <div class="mt-12 flex flex-col items-start justify-between gap-5 border-t border-ink/10 pt-7 sm:flex-row sm:items-center">
-        <p class="max-w-md font-serif text-[1.55rem] italic leading-snug text-ink/60 sm:text-[1.8rem]">
-          “A thousand moments, and still not enough frames.”
-        </p>
-        <a href="#finale" class="text-link">
-          One last thing
-          <svg viewBox="0 0 20 20" class="size-4" fill="none" aria-hidden="true">
-            <path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
-        </a>
-      </div>
     </div>
   </section>
 </template>
@@ -241,7 +226,7 @@ function moveFocus(from: number, delta: number) {
   --fan-angle: 5.5deg;
   position: relative;
   isolation: isolate;
-  height: clamp(19rem, 38vw, 31rem);
+  height: clamp(18rem, 27vw, 25rem);
   max-width: 76rem;
 }
 
@@ -311,7 +296,7 @@ function moveFocus(from: number, delta: number) {
   box-shadow:
     0 32px 74px -30px rgba(29, 42, 56, 0.5),
     0 0 0 1px rgba(49, 85, 120, 0.12);
-  transform: translate(-50%, -50%) translateY(-1.1rem) scale(1.08);
+  transform: translate(-50%, -50%) translateY(-1rem) scale(1.05);
 }
 
 .gallery-card:focus-visible {

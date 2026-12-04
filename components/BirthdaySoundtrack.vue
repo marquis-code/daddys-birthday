@@ -479,7 +479,7 @@ onBeforeUnmount(() => {
       <Transition name="music-pop">
         <div
           v-if="!gateOpen"
-          class="fixed bottom-4 left-4 z-40 max-w-[calc(100vw-2rem)] rounded-[1.35rem] border border-ink/10 bg-white/90 p-1.5 pr-2.5 shadow-[0_24px_70px_-35px_rgba(11,23,54,0.35)] backdrop-blur-2xl sm:bottom-5 sm:left-5"
+          class="fixed bottom-4 left-4 z-40 rounded-full border border-ink/10 bg-white/90 p-1.5 shadow-[0_24px_70px_-35px_rgba(11,23,54,0.35)] backdrop-blur-2xl sm:bottom-5 sm:left-5 sm:max-w-[calc(100vw-2rem)] sm:rounded-[1.35rem] sm:pr-2.5"
         >
           <div class="flex items-center gap-2.5">
             <button
@@ -494,7 +494,7 @@ onBeforeUnmount(() => {
               <span class="relative grid size-[1.1rem] place-items-center rounded-full bg-royal text-[10px] font-black text-white" aria-hidden="true">HB</span>
             </button>
 
-            <div class="min-w-0">
+            <div class="hidden min-w-0 sm:block">
               <p class="truncate text-[14px] font-semibold leading-tight text-ink">{{ SONG_TITLE }}</p>
               <p class="mt-0.5 truncate text-[13px] leading-tight text-ink/65">
                 {{ playerNotice || SONG_ARTISTS }}
@@ -513,7 +513,7 @@ onBeforeUnmount(() => {
 
             <button
               type="button"
-              class="grid size-10 shrink-0 place-items-center rounded-full border border-ink/10 text-ink/65 transition-colors hover:bg-ink/[0.06] hover:text-ink"
+              class="hidden size-10 shrink-0 place-items-center rounded-full border border-ink/10 text-ink/65 transition-colors hover:bg-ink/[0.06] hover:text-ink sm:grid"
               :aria-label="playLabel"
               @click="togglePlayback"
             >
@@ -530,7 +530,7 @@ onBeforeUnmount(() => {
               :href="FULL_SONG_URL"
               target="_blank"
               rel="noopener noreferrer"
-              class="grid size-10 shrink-0 place-items-center rounded-full border border-ink/10 text-ink/65 transition-colors hover:bg-ink/[0.06] hover:text-royal"
+              class="hidden size-10 shrink-0 place-items-center rounded-full border border-ink/10 text-ink/65 transition-colors hover:bg-ink/[0.06] hover:text-royal sm:grid"
               aria-label="Open the full song on YouTube"
               title="Full song on YouTube"
             >
