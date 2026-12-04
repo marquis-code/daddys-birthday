@@ -40,7 +40,13 @@ const totalLabel = computed(() => String(props.total).padStart(2, '0'))
           </div>
 
           <span class="wish-chip inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-[8px] font-bold uppercase tracking-[0.15em] sm:text-[9px]">
-            <span class="size-1.5 rounded-full bg-current" aria-hidden="true" />
+            <img
+              :src="wish.image"
+              alt=""
+              class="size-5 rounded-full object-cover object-[center_24%] ring-1 ring-current/20"
+              loading="lazy"
+              decoding="async"
+            >
             From {{ wish.from }} · {{ wish.relation }}
           </span>
         </div>
@@ -49,7 +55,7 @@ const totalLabel = computed(() => String(props.total).padStart(2, '0'))
           <p class="text-[9px] font-bold uppercase tracking-[0.2em] opacity-50 sm:text-[10px]">{{ wish.kicker }}</p>
           <h3
             :id="`wish-title-${wish.id}`"
-            class="display mt-4 text-[clamp(2.05rem,4vw,3.85rem)] leading-[0.98]"
+            class="wish-heading display mt-4 text-[clamp(2.05rem,4vw,3.85rem)] leading-[0.98]"
           >
             {{ wish.title }}<br>
             <span class="serif">{{ wish.titleAccent }}</span>
@@ -57,7 +63,7 @@ const totalLabel = computed(() => String(props.total).padStart(2, '0'))
         </div>
 
         <div
-          class="mt-5 wish-muted sm:mt-6"
+          class="wish-body mt-5 wish-muted sm:mt-6"
           :class="wish.compact
             ? 'max-w-none space-y-2.5 text-[14px] leading-[1.72] sm:text-[14px] sm:leading-[1.75] lg:text-[15px] lg:leading-[1.72]'
             : 'max-w-[37rem] space-y-3.5 text-[14px] leading-[1.8] sm:text-[15px] sm:leading-[1.85] lg:text-[16px]'"
@@ -68,7 +74,7 @@ const totalLabel = computed(() => String(props.total).padStart(2, '0'))
         </div>
 
         <div
-          class="mt-auto flex items-end justify-between gap-4 border-t"
+          class="wish-signoff mt-auto flex items-end justify-between gap-4 border-t"
           :class="wish.compact ? 'pt-4 sm:pt-5' : 'pt-6 sm:pt-7'"
           :style="{ borderColor: 'var(--wc-line)' }"
         >
@@ -80,7 +86,7 @@ const totalLabel = computed(() => String(props.total).padStart(2, '0'))
         </div>
       </div>
 
-      <figure class="flex min-h-0 flex-col">
+      <figure class="hidden min-h-0 flex-col lg:flex">
         <div class="wish-image relative h-[280px] overflow-hidden rounded-[1.35rem] sm:h-[340px] sm:rounded-[1.65rem] lg:h-full lg:min-h-[390px] lg:max-h-[500px]">
           <img
             :src="wish.image"

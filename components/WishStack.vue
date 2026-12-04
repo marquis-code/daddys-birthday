@@ -2,26 +2,35 @@
 import { wishes } from '~/data/wishes'
 
 const stackRef = ref<HTMLElement | null>(null)
-const mediaQuery = ref<MediaQueryList | null>(null)
 const reducedMotion = ref<MediaQueryList | null>(null)
 let ticking = false
+let fitFrame = false
+let lastFits: boolean | null = null
+let resizeObserver: ResizeObserver | null = null
+let fallbackTimer: ReturnType<typeof setTimeout> | undefined
+
+function cards(stack: HTMLElement) {
+  return Array.from(stack.querySelectorAll<HTMLElement>('.wish-shell'))
+}
+
+function resetCardStyles(shells: HTMLElement[]) {
+  shells.forEach((shell) => {
+    const card = shell.querySelector<HTMLElement>('.wish-card')
+    if (!card) return
+    card.style.transform = ''
+    card.style.filter = ''
+  })
+}
 
 function setCardStyles() {
   const stack = stackRef.value
   if (!stack) return
 
-  const shells = Array.from(stack.querySelectorAll<HTMLElement>('.wish-shell'))
-  const isDesktop = mediaQuery.value?.matches ?? false
+  const shells = cards(stack)
   const reduce = reducedMotion.value?.matches ?? false
 
-  if (!isDesktop || reduce) {
-    shells.forEach((shell) => {
-      const card = shell.querySelector<HTMLElement>('.wish-card')
-      if (card) {
-        card.style.transform = ''
-        card.style.filter = ''
-      }
-    })
+  if (!stack.classList.contains('is-stack-ready') || reduce) {
+    resetCardStyles(shells)
     return
   }
 
@@ -30,14 +39,15 @@ function setCardStyles() {
     const nextShell = shells[index + 1]
     if (!card || !nextShell) return
 
-    const stickyTop = Number.parseFloat(window.getComputedStyle(shell).top) || 120
+    const stickyTop = Number.parseFloat(window.getComputedStyle(shell).top) || 80
     const nextTop = nextShell.getBoundingClientRect().top
     const progress = Math.min(1, Math.max(0, (window.innerHeight - nextTop) / (window.innerHeight - stickyTop)))
-    const scale = 1 - progress * 0.035
-    const lift = progress * -7
+    const scale = 1 - progress * 0.045
+    const lift = progress * -9
+    const rotate = progress * (index % 2 === 0 ? 0.35 : -0.35)
 
-    card.style.transform = `translate3d(0, ${lift}px, 0) scale(${scale})`
-    card.style.filter = `brightness(${1 - progress * 0.045})`
+    card.style.transform = `translate3d(0, ${lift}px, 0) scale(${scale}) rotate(${rotate}deg)`
+    card.style.filter = `brightness(${1 - progress * 0.05})`
   })
 }
 
@@ -50,35 +60,78 @@ function requestUpdate() {
   })
 }
 
-function attach() {
-  window.addEventListener('scroll', requestUpdate, { passive: true })
-  window.addEventListener('resize', requestUpdate)
+function updateStackMode() {
+  const stack = stackRef.value
+  if (!stack) return
+
+  const shells = cards(stack)
+  const style = window.getComputedStyle(stack)
+  const rem = Number.parseFloat(window.getComputedStyle(document.documentElement).fontSize) || 16
+  const stackTop = (Number.parseFloat(style.getPropertyValue('--stack-top')) || 5) * rem
+  const stackStep = (Number.parseFloat(style.getPropertyValue('--stack-step')) || 0.3) * rem
+  const supportsSticky = CSS.supports('position', 'sticky')
+  const safeBottom = 4
+
+  const fits = supportsSticky && shells.length > 0 && shells.every((shell, index) => {
+    const card = shell.querySelector<HTMLElement>('.wish-card')
+    if (!card) return false
+    const stickyTop = stackTop + index * stackStep
+    return stickyTop + card.offsetHeight + safeBottom <= window.innerHeight
+  })
+
+  if (fits !== lastFits) {
+    lastFits = fits
+    stack.classList.toggle('is-stack-ready', fits)
+    if (!fits) resetCardStyles(shells)
+  }
+
   requestUpdate()
 }
 
-function detach() {
-  window.removeEventListener('scroll', requestUpdate)
-  window.removeEventListener('resize', requestUpdate)
-  setCardStyles()
+function scheduleFit() {
+  if (fitFrame) return
+  fitFrame = true
+  window.requestAnimationFrame(() => {
+    fitFrame = false
+    updateStackMode()
+  })
 }
 
-function sync() {
-  detach()
-  if (mediaQuery.value?.matches && !reducedMotion.value?.matches) attach()
+function onMotionChange() {
+  requestUpdate()
+  scheduleFit()
 }
 
-onMounted(() => {
-  mediaQuery.value = window.matchMedia('(min-width: 1024px) and (min-height: 741px)')
+onMounted(async () => {
   reducedMotion.value = window.matchMedia('(prefers-reduced-motion: reduce)')
-  mediaQuery.value.addEventListener('change', sync)
-  reducedMotion.value.addEventListener('change', sync)
-  sync()
+  reducedMotion.value.addEventListener('change', onMotionChange)
+
+  window.addEventListener('scroll', requestUpdate, { passive: true })
+  window.addEventListener('resize', scheduleFit)
+  window.addEventListener('load', scheduleFit)
+
+  await nextTick()
+  scheduleFit()
+
+  if (document.fonts) {
+    document.fonts.ready.then(scheduleFit).catch(() => {})
+  }
+
+  fallbackTimer = setTimeout(scheduleFit, 600)
+
+  if (typeof ResizeObserver !== 'undefined' && stackRef.value) {
+    resizeObserver = new ResizeObserver(scheduleFit)
+    cards(stackRef.value).forEach((shell) => resizeObserver?.observe(shell))
+  }
 })
 
 onBeforeUnmount(() => {
-  mediaQuery.value?.removeEventListener('change', sync)
-  reducedMotion.value?.removeEventListener('change', sync)
-  detach()
+  reducedMotion.value?.removeEventListener('change', onMotionChange)
+  window.removeEventListener('scroll', requestUpdate)
+  window.removeEventListener('resize', scheduleFit)
+  window.removeEventListener('load', scheduleFit)
+  resizeObserver?.disconnect()
+  if (fallbackTimer) clearTimeout(fallbackTimer)
 })
 </script>
 

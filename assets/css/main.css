@@ -17,7 +17,6 @@
 
   body {
     @apply bg-ink font-sans text-cream antialiased;
-    overflow-x: clip;
   }
 
   ::selection {
@@ -38,7 +37,7 @@
 
 @layer components {
   .container-wide {
-    @apply mx-auto w-full max-w-[1400px] px-5 sm:px-8 lg:px-12;
+    @apply mx-auto w-full max-w-[1400px] px-3.5 sm:px-6 lg:px-12;
   }
 
   .display {
@@ -172,14 +171,29 @@
   .wish-stack {
     position: relative;
     isolation: isolate;
-    --stack-top: 6.5rem;
+    --stack-top: 5rem;
+    --stack-step: 0.3rem;
   }
 
   .wish-shell {
-    position: sticky;
-    top: calc(var(--stack-top) + (var(--i) * 0.3rem));
+    position: relative;
     z-index: calc(10 + var(--i));
-    margin-bottom: 2rem;
+    margin-bottom: 1.15rem;
+  }
+
+  .wish-stack.is-stack-ready .wish-shell {
+    position: sticky;
+    top: calc(var(--stack-top) + (var(--i) * var(--stack-step)));
+  }
+
+  @media (min-width: 1024px) {
+    .wish-stack {
+      --stack-top: 6.5rem;
+    }
+
+    .wish-shell {
+      margin-bottom: 2rem;
+    }
   }
 
   .wish-card {
@@ -187,7 +201,7 @@
     min-height: 610px;
     overflow: hidden;
     border-radius: clamp(1.75rem, 3.5vw, 2.9rem);
-    padding: clamp(1.4rem, 3.6vw, 3.5rem);
+    padding: clamp(1.1rem, 3.4vw, 3rem);
     background: var(--wc-bg);
     color: var(--wc-fg);
     border: 1px solid var(--wc-line);
@@ -415,15 +429,73 @@
   }
 }
 
-@media (max-width: 1023px), (max-height: 740px) {
-  .wish-shell {
-    position: relative;
-    top: auto;
-    margin-bottom: 1rem;
+@media (max-width: 1023px) {
+  .wish-card {
+    min-height: auto;
+    border-radius: 1.75rem;
+  }
+}
+
+
+/* Short laptop viewports get a tighter card so the stack still fits. */
+@media (min-width: 1024px) and (max-height: 800px) {
+  .wish-card {
+    min-height: 0;
+    padding: clamp(1.4rem, 2.2vw, 2.1rem);
+  }
+}
+
+/* 720p-class windows sit closer to the floating header. */
+@media (min-width: 1024px) and (max-height: 740px) {
+  .wish-stack {
+    --stack-top: 6rem;
+    --stack-step: 0.2rem;
   }
 
   .wish-card {
-    min-height: auto;
+    padding: 1.25rem 2rem;
+  }
+}
+
+
+/* Keep the deck usable on shorter phones (e.g. 375x667). */
+@media (max-width: 1023px) and (max-height: 700px) {
+  .wish-stack {
+    --stack-top: 4.5rem;
+    --stack-step: 0.15rem;
+  }
+
+  .wish-card {
+    padding: 0.9rem;
+    border-radius: 1.5rem;
+  }
+
+  .wish-stack .wish-meta {
+    padding-bottom: 0.6rem;
+  }
+
+  .wish-stack .wish-heading {
+    margin-top: 0.65rem;
+    font-size: clamp(1.8rem, 8.8vw, 2.35rem);
+    line-height: 0.98;
+  }
+
+  .wish-stack .wish-body {
+    margin-top: 0.7rem;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .wish-stack .wish-body > p + p {
+    margin-top: 0.5rem;
+  }
+
+  .wish-stack .wish-signoff {
+    padding-top: 0.7rem;
+  }
+
+  .wish-stack .wish-signature {
+    font-size: 1.65rem;
   }
 }
 

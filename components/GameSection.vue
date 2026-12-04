@@ -152,7 +152,7 @@ onBeforeUnmount(() => {
 
     <div class="container-wide relative">
       <div
-        class="reveal relative overflow-hidden rounded-[2.25rem] bg-cream px-5 py-8 text-ink shadow-[0_45px_120px_-45px_rgba(0,0,0,0.9)] sm:rounded-[3rem] sm:px-8 sm:py-10 lg:px-14 lg:py-14"
+        class="reveal relative overflow-hidden rounded-[2.25rem] bg-cream px-4 py-8 text-ink shadow-[0_45px_120px_-45px_rgba(0,0,0,0.9)] sm:rounded-[3rem] sm:px-8 sm:py-10 lg:px-14 lg:py-14"
         data-reveal
       >
         <div class="pointer-events-none absolute inset-0 opacity-[0.08]" aria-hidden="true" style="background-image: radial-gradient(currentColor 0.8px, transparent 0.8px); background-size: 18px 18px;" />

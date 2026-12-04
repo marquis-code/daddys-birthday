@@ -101,7 +101,7 @@ onBeforeUnmount(() => {
           aria-modal="true"
           aria-labelledby="wish-dialog-title"
           aria-describedby="wish-dialog-description"
-          class="modal-card relative w-full max-w-[34rem] overflow-hidden rounded-[2rem] px-5 pb-7 pt-8 text-center sm:rounded-[2.5rem] sm:px-10 sm:pb-9 sm:pt-10"
+          class="modal-card relative w-full max-w-[34rem] overflow-hidden rounded-[2rem] px-4 pb-7 pt-8 text-center sm:rounded-[2.5rem] sm:px-10 sm:pb-9 sm:pt-10"
         >
           <button
             ref="closeButton"

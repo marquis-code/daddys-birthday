@@ -42,7 +42,7 @@ To use a licensed audio file you own instead, place it in `public/audio/` and up
 - **Animations and card-stack styling:** edit [`assets/css/main.css`](assets/css/main.css)
 - **Page composition:** edit [`app.vue`](app.vue) and the files in [`components`](components)
 
-The stacked wish cards use CSS sticky positioning on desktop and gracefully fall back to a single flowing column on mobile. All motion respects `prefers-reduced-motion`.
+The stacked wish cards use CSS sticky positioning on desktop and mobile, with JavaScript checking that every card actually fits the viewport before enabling the effect. Very short viewports gracefully fall back to a normal flowing column instead of clipping content. All motion respects `prefers-reduced-motion`.
 
 ## Deploy
 

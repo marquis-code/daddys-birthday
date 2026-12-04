@@ -13,7 +13,7 @@ const family = [
 <template>
   <section id="finale" class="relative pb-4 pt-12 sm:pb-6 sm:pt-16 lg:pt-20" aria-labelledby="finale-title">
     <div class="container-wide">
-      <div class="relative overflow-hidden rounded-[2.25rem] bg-lime px-5 py-16 text-ink shadow-[0_50px_140px_-45px_rgba(216,255,83,0.28)] sm:rounded-[3rem] sm:px-10 sm:py-20 lg:rounded-[4rem] lg:px-16 lg:py-24">
+      <div class="relative overflow-hidden rounded-[2.25rem] bg-lime px-4 py-16 text-ink shadow-[0_50px_140px_-45px_rgba(216,255,83,0.28)] sm:rounded-[3rem] sm:px-10 sm:py-20 lg:rounded-[4rem] lg:px-16 lg:py-24">
         <div class="pointer-events-none absolute inset-0 opacity-[0.09]" aria-hidden="true" style="background-image: radial-gradient(currentColor 0.8px, transparent 0.8px); background-size: 20px 20px;" />
         <div class="pointer-events-none absolute -right-24 -top-28 size-[27rem] rounded-full border border-ink/10" aria-hidden="true" />
         <div class="pointer-events-none absolute -right-10 -top-14 size-[20rem] rounded-full border border-ink/10" aria-hidden="true" />
