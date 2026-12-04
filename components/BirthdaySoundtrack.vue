@@ -51,6 +51,7 @@ let setupStarted = false
 let setupPromise: Promise<boolean> | null = null
 let resolveReady: ((ready: boolean) => void) | null = null
 let pendingEntry = false
+let playbackCancelled = false
 let apiPromise: Promise<YouTubeApi> | null = null
 
 const progressStyle = computed(() => ({ width: `${progress.value}%` }))
@@ -244,11 +245,12 @@ async function enterWithMusic() {
 
   isStarting.value = true
   pendingEntry = true
+  playbackCancelled = false
   gateError.value = ''
   playerNotice.value = ''
 
   const ready = await ensurePlayerReady()
-  if (!ready) {
+  if (!ready || playbackCancelled) {
     isStarting.value = false
     pendingEntry = false
     return
@@ -256,6 +258,12 @@ async function enterWithMusic() {
 
   const started = await startPlayback()
   isStarting.value = false
+
+  if (playbackCancelled) {
+    player.value?.pauseVideo()
+    pendingEntry = false
+    return
+  }
 
   if (started) {
     pendingEntry = false
@@ -266,6 +274,7 @@ async function enterWithMusic() {
 }
 
 function enterQuietly() {
+  playbackCancelled = true
   pendingEntry = false
   if (playerReady.value) player.value?.pauseVideo()
   closeGate(false)
@@ -381,88 +390,90 @@ onBeforeUnmount(() => {
           v-if="gateOpen"
           id="sound-gate"
           ref="gateRef"
-          class="fixed inset-0 z-[95] overflow-y-auto bg-paper"
+          class="fixed inset-0 z-[95] overflow-y-auto bg-royal text-white"
           role="dialog"
           aria-modal="true"
           aria-labelledby="sound-gate-title"
           aria-describedby="sound-gate-description"
         >
           <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-            <div class="hero-glow absolute inset-0 opacity-80" />
-            <div class="dot-grid absolute inset-0 opacity-40" />
-            <div class="absolute left-1/2 top-1/2 size-[52rem] -translate-x-1/2 -translate-y-1/2 rounded-full border border-ink/[0.06]" />
-            <div class="absolute left-1/2 top-1/2 size-[34rem] -translate-x-1/2 -translate-y-1/2 rounded-full border border-royal/[0.12]" />
+            <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.14),transparent_60%)]" />
+            <div class="absolute -left-[22vw] -top-[24vw] size-[58vw] rounded-full border border-white/10" />
+            <div class="absolute -bottom-[34vw] -right-[18vw] size-[66vw] rounded-full border border-white/10" />
+            <span class="absolute left-1/2 top-[7%] size-2 -translate-x-1/2 rotate-45 bg-sky/80" />
+            <span class="absolute left-[12%] top-[24%] text-3xl text-sky/25">♥</span>
+            <span class="gate-heart absolute right-[14%] top-[57%] text-xl text-sky/25">♥</span>
+            <span class="gate-heart absolute bottom-[18%] left-[20%] text-sm text-white/20 [animation-delay:-3s]">♥</span>
+            <span class="absolute right-[18%] top-[29%] text-sm text-white/35">✦</span>
+            <span class="absolute left-[16%] top-[70%] text-lg text-clay/40">✦</span>
+            <span class="absolute right-[9%] bottom-[20%] rotate-12 text-2xl text-sky/20">✦</span>
           </div>
 
-          <div class="relative flex min-h-full items-center justify-center px-5 py-8 sm:px-6 sm:py-12">
-            <div class="w-full max-w-[32rem] text-center">
-              <div class="relative mx-auto grid size-[7.5rem] place-items-center sm:size-[9.5rem]">
-                <div class="gate-vinyl absolute inset-0 rounded-full bg-[repeating-radial-gradient(circle_at_center,#14244b_0_2px,#081229_2px_5px)] shadow-[0_26px_60px_-25px_rgba(11,23,54,0.35)] ring-1 ring-ink/20">
-                  <div class="absolute inset-[34%] grid place-items-center rounded-full bg-royal text-white shadow-[0_0_30px_rgba(36,83,255,0.22)]">
-                    <CrownIcon class="w-7 text-white sm:w-8" />
-                  </div>
-                  <span class="absolute inset-0 rounded-full border border-white/[0.12]" />
-                </div>
-                <span class="absolute -right-1 -top-2 text-2xl text-royal" aria-hidden="true">✦</span>
-                <span class="absolute -bottom-3 -left-1 text-lg text-clay" aria-hidden="true">✦</span>
+          <div class="relative flex min-h-full items-center justify-center px-5 py-10 sm:px-6 sm:py-12">
+            <div class="relative z-10 mx-auto flex w-full max-w-[760px] flex-col items-center text-center">
+              <div class="gate-rise mb-7 grid size-14 place-items-center rounded-full border border-white/25 bg-white/10 text-sky backdrop-blur-md" style="animation-delay: 0.05s">
+                <CrownIcon class="w-7" />
               </div>
 
-              <p class="eyebrow mt-7">
-                <span class="size-1.5 animate-pulse rounded-full bg-royal" aria-hidden="true" />
-                A birthday surprise
+              <p class="gate-rise mb-4 text-[clamp(1.1rem,2.4vw,1.55rem)] font-medium tracking-[-0.01em] text-sky" style="animation-delay: 0.13s">
+                A birthday celebration for
               </p>
 
-              <h2 id="sound-gate-title" class="display mt-5 text-[clamp(2.8rem,8vw,4.7rem)] leading-[0.9] text-ink">
-                Sound on,<br>
-                <span class="serif text-royal">party starts.</span>
+              <h2 id="sound-gate-title" class="gate-rise display text-[clamp(4.8rem,15vw,10rem)] leading-[0.8] tracking-[-0.055em] text-white" style="animation-delay: 0.24s">
+                Daddy
               </h2>
 
-              <p id="sound-gate-description" class="mx-auto mt-5 max-w-sm text-[13px] leading-6 text-ink/55 sm:text-sm sm:leading-7">
-                The full official track for the birthday king. Browsers need one tap before the music can play.
+              <p id="sound-gate-description" class="gate-rise mt-6 max-w-[30rem] text-balance text-[15px] leading-7 text-white/80 sm:mt-7 sm:text-base sm:leading-8" style="animation-delay: 0.36s">
+                Five love letters, one crown to claim, and all his favourite people.
               </p>
 
-              <div class="mx-auto mt-7 rounded-[1.6rem] border border-ink/10 bg-white/85 p-2 shadow-[0_28px_70px_-45px_rgba(11,23,54,0.4)] backdrop-blur-md sm:max-w-md">
-                <div class="flex items-center gap-3 px-3 py-3 text-left">
-                  <span class="grid size-9 shrink-0 place-items-center rounded-full bg-royal/10 text-royal" aria-hidden="true">
-                    <CrownIcon class="w-5" />
-                  </span>
-                  <div class="min-w-0 flex-1">
-                    <p class="truncate text-[12px] font-semibold text-ink">{{ SONG_TITLE }}</p>
-                    <p class="truncate text-[10px] text-ink/50">{{ SONG_ARTISTS }}</p>
-                  </div>
-                  <span class="rounded-full border border-ink/10 px-2.5 py-1 text-[7px] font-bold uppercase tracking-[0.14em] text-ink/40 sm:text-[8px]">
-                    Full track
-                  </span>
-                </div>
+              <p class="gate-rise mt-7 text-[10px] font-semibold uppercase tracking-[0.2em] text-sky/90 sm:text-[11px]" style="animation-delay: 0.47s">
+                A little secret — there’s music inside
+              </p>
 
-                <button ref="enterButton" type="button" class="btn btn-royal w-full" :disabled="isStarting" @click="enterWithMusic">
-                  <svg v-if="!isStarting" viewBox="0 0 20 20" class="size-4" fill="currentColor" aria-hidden="true">
-                    <path d="M6.8 4.6a1 1 0 0 1 1.5-.86l8.1 5.4a1 1 0 0 1 0 1.72l-8.1 5.4a1 1 0 0 1-1.5-.86V4.6Z" />
-                  </svg>
-                  <span v-else class="size-4 animate-spin rounded-full border-2 border-white/30 border-t-white" aria-hidden="true" />
-                  {{ isStarting ? 'Starting the full song…' : 'Play the full song & enter' }}
-                </button>
-
+              <div class="gate-rise relative mt-4" style="animation-delay: 0.58s">
+                <span class="gate-pulse pointer-events-none absolute -inset-2 rounded-full border border-white/40" aria-hidden="true" />
                 <button
+                  ref="enterButton"
                   type="button"
-                  class="mt-1 w-full rounded-full px-4 py-3 text-[10px] font-bold uppercase tracking-[0.16em] text-ink/45 transition-colors hover:text-ink"
-                  @click="enterQuietly"
+                  class="group relative inline-flex min-h-[3.7rem] items-center gap-3 rounded-full bg-white px-6 py-4 text-[10px] font-bold uppercase tracking-[0.16em] text-royal shadow-[0_24px_60px_-28px_rgba(0,0,0,0.45)] transition duration-500 hover:scale-[1.025] hover:bg-sky focus-visible:outline-white focus-visible:outline-offset-4 disabled:cursor-wait disabled:opacity-90 sm:px-8 sm:text-[11px]"
+                  :disabled="isStarting"
+                  aria-label="Open the celebration and start the birthday song"
+                  @click="enterWithMusic"
                 >
-                  Enter without music
+                  <span class="grid size-8 shrink-0 place-items-center rounded-full bg-royal text-white">
+                    <span v-if="isStarting" class="size-3.5 animate-spin rounded-full border-2 border-white/30 border-t-white" aria-hidden="true" />
+                    <CrownIcon v-else class="w-4" />
+                  </span>
+                  {{ isStarting ? 'Starting the music…' : 'Open the celebration' }}
                 </button>
               </div>
 
-              <p v-if="gateError" class="mt-4 text-[11px] leading-5 text-[#b42318]" role="alert">{{ gateError }}</p>
+              <button
+                type="button"
+                class="gate-rise mt-5 rounded-full px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.15em] text-white/55 transition-colors hover:text-white focus-visible:outline-white focus-visible:outline-offset-4"
+                style="animation-delay: 0.68s"
+                @click="enterQuietly"
+              >
+                Enter without music
+              </button>
+
+              <p class="gate-rise mt-6 text-[10px] tracking-[0.08em] text-white/40" style="animation-delay: 0.77s">
+                Come in, stay awhile.
+              </p>
 
               <a
                 :href="FULL_SONG_URL"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="mt-5 inline-flex items-center gap-2 text-[9px] font-semibold uppercase tracking-[0.17em] text-ink/40 transition-colors hover:text-royal"
+                class="gate-rise mt-9 inline-flex items-center gap-2 text-[9px] font-semibold uppercase tracking-[0.16em] text-white/35 transition-colors hover:text-white focus-visible:outline-white focus-visible:outline-offset-4"
+                style="animation-delay: 0.86s"
               >
-                Open the full song on YouTube
+                {{ SONG_TITLE }} · {{ SONG_ARTISTS }}
                 <span aria-hidden="true">↗</span>
               </a>
+
+              <p v-if="gateError" class="mt-5 max-w-sm text-[11px] leading-5 text-[#ffe0d4]" role="alert">{{ gateError }}</p>
             </div>
           </div>
         </div>
@@ -568,8 +579,51 @@ onBeforeUnmount(() => {
   }
 }
 
-.gate-vinyl {
-  animation: vinyl-spin 22s linear infinite;
+.gate-rise {
+  animation: gate-rise 0.95s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.gate-heart {
+  animation: gate-heart-float 7s ease-in-out infinite;
+}
+
+.gate-pulse {
+  animation: gate-pulse 3s ease-in-out infinite;
+}
+
+@keyframes gate-rise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes gate-heart-float {
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: translateY(0) rotate(-6deg);
+  }
+  50% {
+    opacity: 0.35;
+    transform: translateY(-14px) rotate(6deg);
+  }
+}
+
+@keyframes gate-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.75;
+    transform: scale(1.015);
+  }
 }
 
 .gate-enter-active,
@@ -597,7 +651,9 @@ onBeforeUnmount(() => {
 
 @media (prefers-reduced-motion: reduce) {
   .vinyl-disc.is-spinning,
-  .gate-vinyl {
+  .gate-rise,
+  .gate-heart,
+  .gate-pulse {
     animation: none !important;
   }
 }
