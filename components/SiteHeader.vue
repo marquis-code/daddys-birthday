@@ -7,6 +7,7 @@ const scrolled = ref(false)
 const navItems = [
   { label: 'The letter', href: '#letter' },
   { label: 'Wishes', href: '#wishes' },
+  { label: 'The game', href: '#game' },
   { label: 'Moments', href: '#moments' }
 ]
 

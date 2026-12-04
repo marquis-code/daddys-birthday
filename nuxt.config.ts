@@ -15,10 +15,10 @@ export default defineNuxtConfig({
       htmlAttrs: { lang: 'en' },
       title: 'Happy Birthday, Daddy — A Family Love Letter',
       meta: [
-        { name: 'description', content: 'A little corner of the internet built with love to celebrate Daddy — from Nkem, Godfrey, Deedee, Ada and Amaka.' },
+        { name: 'description', content: 'A little corner of the internet built with love to celebrate Daddy — five love letters, a crown game, and a soundtrack.' },
         { name: 'theme-color', content: '#0a0b09' },
         { property: 'og:title', content: 'Happy Birthday, Daddy — A Family Love Letter' },
-        { property: 'og:description', content: 'Five love letters, one very loved man. Happy birthday, Daddy.' },
+        { property: 'og:description', content: 'Five love letters, one birthday game, and a soundtrack for the king. Happy birthday, Daddy.' },
         { property: 'og:type', content: 'website' },
         { property: 'og:image', content: 'images/family-six.jpg' },
         { name: 'twitter:card', content: 'summary_large_image' }

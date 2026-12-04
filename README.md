@@ -1,6 +1,6 @@
 # For Daddy — a family birthday love letter
 
-A one-page birthday website built with **Nuxt 3** and **Tailwind CSS**. It includes a cinematic dark/lime hero, an editorial family letter, a sticky stacked-card scroll experience for the five messages, a photo gallery, and a confetti birthday-wish modal.
+A one-page birthday website built with **Nuxt 3** and **Tailwind CSS**. It includes a cinematic dark/lime hero, an editorial family letter, a sticky stacked-card scroll experience for the five messages, a **Crown the King** mini-game, a soundtrack entry screen and music player, a photo gallery, and a confetti birthday-wish modal.
 
 ## Run locally
 
@@ -24,9 +24,19 @@ Or generate a static deployment with:
 pnpm generate
 ```
 
+## Music
+
+The entry screen uses the official 30-second Apple Music preview of **“Happy Birthday” by Simi, Adekunle Gold & Deja** ([full song on YouTube](https://www.youtube.com/watch?v=XS4ZTYn_2EY)). Browsers block unmuted autoplay, so the site opens with a one-tap welcome card that starts the soundtrack and lets visitors enter.
+
+The **Crown the King** mini-game is a family-friendly spotting game with three attempts, a local best score, hints, keyboard support, and a confetti celebration on a successful crowning.
+
+To use a licensed audio file you own instead, place it in `public/audio/` and update `AUDIO_PREVIEW` in [`components/BirthdaySoundtrack.vue`](components/BirthdaySoundtrack.vue).
+
 ## Make it yours
 
 - **The five messages:** edit [`data/wishes.ts`](data/wishes.ts)
+- **The crown game:** edit [`components/GameSection.vue`](components/GameSection.vue)
+- **Soundtrack and mini player:** edit [`components/BirthdaySoundtrack.vue`](components/BirthdaySoundtrack.vue)
 - **Photos:** replace files in [`public/images`](public/images)
 - **Colors and typography:** edit [`tailwind.config.ts`](tailwind.config.ts)
 - **Animations and card-stack styling:** edit [`assets/css/main.css`](assets/css/main.css)

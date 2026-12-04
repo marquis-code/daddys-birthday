@@ -127,11 +127,12 @@ onBeforeUnmount(() => {
         </div>
       </div>
 
-      <div class="flex items-center justify-center gap-4 pt-16 text-[9px] font-semibold uppercase tracking-[0.2em] text-white/30 sm:pt-20">
-        <span class="h-px w-10 bg-white/15" aria-hidden="true" />
-        The best is still to come
-        <span class="h-px w-10 bg-white/15" aria-hidden="true" />
-      </div>
+      <a href="#game" class="group flex items-center justify-center gap-3 pt-16 text-[9px] font-semibold uppercase tracking-[0.2em] text-white/35 transition-colors hover:text-lime sm:gap-4 sm:pt-20">
+        <span class="h-px w-8 bg-white/15 transition-colors group-hover:bg-lime/50 sm:w-10" aria-hidden="true" />
+        The best is still to come — play the game
+        <span aria-hidden="true" class="transition-transform duration-300 group-hover:translate-y-0.5">↓</span>
+        <span class="h-px w-8 bg-white/15 transition-colors group-hover:bg-lime/50 sm:w-10" aria-hidden="true" />
+      </a>
     </div>
   </section>
 </template>

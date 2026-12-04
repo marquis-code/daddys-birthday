@@ -10,7 +10,7 @@ function closeWish() {
   wishOpen.value = false
 }
 
-function onWishMade() {
+function celebrate() {
   confetti.value?.fire()
 }
 
@@ -43,7 +43,7 @@ onMounted(() => {
 useHead({
   title: 'Happy Birthday, Daddy — A Family Love Letter',
   meta: [
-    { name: 'description', content: 'A little corner of the internet built with love to celebrate Daddy — from Nkem, Godfrey, Deedee, Ada and Amaka.' }
+    { name: 'description', content: 'A little corner of the internet built with love to celebrate Daddy — five love letters, a crown game, and a soundtrack.' }
   ]
 })
 </script>
@@ -52,24 +52,27 @@ useHead({
   <div class="relative min-h-screen bg-ink">
     <SiteHeader @wish="openWish" />
 
-    <main>
+    <main tabindex="-1">
       <HeroSection @wish="openWish" />
       <MarqueeStrip />
       <LetterSection />
       <WishStack />
+      <GameSection @celebrate="celebrate" />
       <MomentsSection />
       <FinaleSection @wish="openWish" />
     </main>
 
     <SiteFooter />
 
-    <WishModal :open="wishOpen" @close="closeWish" @made="onWishMade" />
+    <WishModal :open="wishOpen" @close="closeWish" @made="celebrate" />
+    <BirthdaySoundtrack @celebrate="celebrate" />
     <ConfettiBurst ref="confetti" />
     <div class="grain-overlay" aria-hidden="true" />
 
     <noscript>
       <style>
         .reveal { opacity: 1 !important; transform: none !important; }
+        #sound-gate { display: none !important; }
       </style>
     </noscript>
   </div>
