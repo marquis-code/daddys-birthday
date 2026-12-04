@@ -69,7 +69,7 @@ const moments = [
         </div>
 
         <div class="lg:pb-2">
-          <p class="max-w-md text-[15px] leading-7 text-ink/60 sm:text-base sm:leading-8">
+          <p class="max-w-md text-[18px] leading-8 text-ink/65 sm:text-[19px] sm:leading-9">
             The big celebrations, the quiet Sundays, and all the beautiful in-between. A few moments from a lifetime of them.
           </p>
         </div>
@@ -92,8 +92,8 @@ const moments = [
           >
           <figcaption class="gallery-caption">
             <div>
-              <p class="text-[8px] font-bold uppercase tracking-[0.17em] text-sky sm:text-[9px]">{{ moment.tag }}</p>
-              <p class="mt-1.5 font-serif text-[1.35rem] italic leading-none text-white sm:text-[1.55rem]">{{ moment.caption }}</p>
+              <p class="text-[12px] font-bold uppercase tracking-[0.13em] text-sky sm:text-[12px]">{{ moment.tag }}</p>
+              <p class="mt-1.5 font-serif text-[1.55rem] italic leading-none text-white sm:text-[1.8rem]">{{ moment.caption }}</p>
             </div>
             <span class="grid size-8 shrink-0 place-items-center rounded-full border border-white/15 bg-white/[0.08] text-xs text-white/60 backdrop-blur-md transition-all duration-500 group-hover:border-royal group-hover:bg-royal group-hover:text-white sm:size-9" aria-hidden="true">
               ✦
@@ -103,7 +103,7 @@ const moments = [
       </div>
 
       <div class="mt-12 flex flex-col items-start justify-between gap-5 border-t border-ink/10 pt-7 sm:flex-row sm:items-center">
-        <p class="max-w-md font-serif text-[1.35rem] italic leading-snug text-ink/55 sm:text-[1.55rem]">
+        <p class="max-w-md font-serif text-[1.55rem] italic leading-snug text-ink/60 sm:text-[1.8rem]">
           “A thousand moments, and still not enough frames.”
         </p>
         <a href="#finale" class="text-link">

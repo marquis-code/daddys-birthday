@@ -154,10 +154,10 @@ onBeforeUnmount(() => {
         </div>
 
         <div class="lg:pb-2">
-          <p class="max-w-md text-[15px] leading-7 text-ink/60 sm:text-base sm:leading-8">
+          <p class="max-w-md text-[18px] leading-8 text-ink/65 sm:text-[19px] sm:leading-9">
             Five voices. Five letters. One man who means the world to all of us. Scroll down and let each one land.
           </p>
-          <div class="mt-6 inline-flex items-center gap-3 rounded-full border border-ink/10 px-4 py-2.5 text-[9px] font-semibold uppercase tracking-[0.18em] text-ink/45">
+          <div class="mt-6 inline-flex items-center gap-3 rounded-full border border-ink/10 px-4 py-2.5 text-[12px] font-semibold uppercase tracking-[0.13em] text-ink/60">
             <span class="flex items-center gap-1" aria-hidden="true">
               <span class="size-1 rounded-full bg-royal" />
               <span class="size-1 rounded-full bg-royal/60" />
@@ -179,7 +179,7 @@ onBeforeUnmount(() => {
         </div>
       </div>
 
-      <a href="#game" class="group flex items-center justify-center gap-3 pt-16 text-[9px] font-semibold uppercase tracking-[0.2em] text-ink/40 transition-colors hover:text-royal sm:gap-4 sm:pt-20">
+      <a href="#game" class="group flex items-center justify-center gap-3 pt-16 text-[12px] font-semibold uppercase tracking-[0.14em] text-ink/65 transition-colors hover:text-royal sm:gap-4 sm:pt-20">
         <span class="h-px w-8 bg-ink/15 transition-colors group-hover:bg-royal/50 sm:w-10" aria-hidden="true" />
         The best is still to come — play the game
         <span aria-hidden="true" class="transition-transform duration-300 group-hover:translate-y-0.5">↓</span>

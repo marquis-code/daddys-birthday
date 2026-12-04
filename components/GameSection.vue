@@ -170,16 +170,16 @@ onBeforeUnmount(() => {
               needs a <span class="serif">crown.</span>
             </h2>
 
-            <p class="mt-6 max-w-md text-[15px] leading-7 text-ink/62 sm:text-base sm:leading-8">
+            <p class="mt-6 max-w-md text-[18px] leading-8 text-ink/65 sm:text-[19px] sm:leading-9">
               He has spent a lifetime putting crowns on everyone else. Now it’s our turn. Find Daddy in the photo and crown him in three tries.
             </p>
           </div>
 
           <div class="game-score">
-            <div class="rounded-[1.6rem] bg-royal p-5 text-white shadow-[0_22px_50px_-24px_rgba(36,83,255,0.55)] sm:p-6">
+            <div class="rounded-[1.6rem] bg-royal-deep p-5 text-cream shadow-[0_22px_50px_-24px_rgba(30,51,73,0.35)] sm:p-6">
               <div class="flex items-center justify-between gap-4">
-                <span class="text-[8px] font-bold uppercase tracking-[0.2em] text-white/35">The royal scorecard</span>
-                <span class="rounded-full border border-white/10 px-3 py-1.5 text-[8px] font-bold uppercase tracking-[0.15em] text-white/45">
+                <span class="text-[12px] font-bold uppercase tracking-[0.14em] text-white/55">The royal scorecard</span>
+                <span class="rounded-full border border-white/10 px-3 py-1.5 text-[12px] font-bold uppercase tracking-[0.15em] text-white/60">
                   {{ isFinished ? 'Round over' : `${triesLeft} ${triesLeft === 1 ? 'try' : 'tries'} left` }}
                 </span>
               </div>
@@ -191,31 +191,31 @@ onBeforeUnmount(() => {
                   class="h-5 w-7 transition-opacity duration-300"
                   :class="state === 'won' ? 'text-white' : tryIndex <= attempts ? 'text-white/20' : 'text-sky'"
                 />
-                <span class="ml-auto text-[9px] font-semibold uppercase tracking-[0.14em] text-white/30">
+                <span class="ml-auto text-[12px] font-semibold uppercase tracking-[0.14em] text-white/55">
                   <template v-if="bestScore !== null">Best {{ bestScore }}%</template>
                   <template v-else>Three tries</template>
                 </span>
               </div>
 
-              <p class="mt-5 min-h-[3.5rem] font-serif text-[1.45rem] italic leading-[1.15] sm:text-[1.65rem]" :class="tone === 'win' ? 'text-white' : tone === 'miss' ? 'text-white/75' : 'text-sky'" aria-live="polite">
+              <p class="mt-5 min-h-[3.5rem] font-serif text-[1.7rem] italic leading-[1.2] sm:text-[1.95rem]" :class="tone === 'win' ? 'text-white' : tone === 'miss' ? 'text-white/75' : 'text-sky'" aria-live="polite">
                 {{ message }}
               </p>
 
               <div class="mt-4 flex flex-wrap items-center gap-3">
-                <button v-if="!isFinished" type="button" class="btn btn-white !px-5 !py-2.5 !text-[10px]" @click="toggleHint">
+                <button v-if="!isFinished" type="button" class="btn btn-white !px-5 !py-2.5 !text-[14px]" @click="toggleHint">
                   {{ hintVisible ? 'Hide hint' : 'Need a hint?' }}
                 </button>
-                <button v-else type="button" class="btn btn-white !px-5 !py-2.5 !text-[10px]" @click="resetGame">
+                <button v-else type="button" class="btn btn-white !px-5 !py-2.5 !text-[14px]" @click="resetGame">
                   {{ state === 'won' ? 'Crown him again' : 'Try again' }}
                   <span aria-hidden="true">↻</span>
                 </button>
-                <span v-if="lastScore !== null && state !== 'won'" class="text-[9px] font-semibold uppercase tracking-[0.14em] text-white/35">
+                <span v-if="lastScore !== null && state !== 'won'" class="text-[12px] font-semibold uppercase tracking-[0.14em] text-white/55">
                   Closest attempt: {{ lastScore }}%
                 </span>
               </div>
             </div>
 
-            <p class="mt-5 flex items-center gap-2 text-[9px] font-semibold uppercase tracking-[0.16em] text-ink/40">
+            <p class="mt-5 flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.16em] text-ink/65">
               <span aria-hidden="true">✦</span>
               A little game, a lot of love. No crown required — just tap.
             </p>
@@ -247,7 +247,7 @@ onBeforeUnmount(() => {
               <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-ink/15" aria-hidden="true" />
 
               <div class="pointer-events-none absolute inset-x-4 top-4 flex items-start justify-between gap-3 sm:inset-x-5 sm:top-5">
-                <span class="rounded-full border border-white/60 bg-white/85 px-3 py-2 text-[8px] font-bold uppercase tracking-[0.17em] text-ink/70 backdrop-blur-md sm:text-[9px]">
+                <span class="rounded-full border border-white/60 bg-white/85 px-3 py-2 text-[12px] font-bold uppercase tracking-[0.13em] text-ink/70 backdrop-blur-md sm:text-[12px]">
                   The crown challenge
                 </span>
                 <span class="grid size-9 place-items-center rounded-full border border-white/60 bg-white/85 text-royal backdrop-blur-md">
@@ -270,14 +270,14 @@ onBeforeUnmount(() => {
                 :key="attempts"
                 aria-hidden="true"
               >
-                <CrownIcon class="w-16 text-[#FFD25F] drop-shadow-[0_10px_16px_rgba(0,0,0,0.6)] sm:w-20" />
+                <CrownIcon class="w-16 text-[#B08A57] drop-shadow-[0_10px_16px_rgba(0,0,0,0.6)] sm:w-20" />
               </div>
 
               <div class="pointer-events-none absolute inset-x-4 bottom-4 z-20 flex items-end justify-between gap-3 sm:inset-x-5 sm:bottom-5">
-                <span class="rounded-full bg-white px-3.5 py-2 text-[8px] font-extrabold uppercase tracking-[0.15em] text-royal sm:text-[9px]">
+                <span class="rounded-full bg-white px-3.5 py-2 text-[12px] font-extrabold uppercase tracking-[0.15em] text-royal sm:text-[12px]">
                   {{ state === 'won' ? 'Crowned beautifully' : 'Tap his head to place the crown' }}
                 </span>
-                <span class="hidden text-[9px] font-semibold uppercase tracking-[0.15em] text-white/45 sm:block">
+                <span class="hidden text-[12px] font-semibold uppercase tracking-[0.15em] text-white/60 sm:block">
                   {{ state === 'won' ? '100% royal' : 'Spot the birthday king' }}
                 </span>
               </div>
@@ -291,20 +291,20 @@ onBeforeUnmount(() => {
             </div>
 
             <div class="mt-4 flex items-center justify-between gap-4 px-1">
-              <p class="text-[9px] font-semibold uppercase tracking-[0.16em] text-ink/40">
+              <p class="text-[12px] font-semibold uppercase tracking-[0.16em] text-ink/65">
                 {{ state === 'won' ? 'The crown is where it belongs' : 'Three taps. One king.' }}
               </p>
               <button
                 v-if="!isFinished"
                 type="button"
-                class="text-[9px] font-bold uppercase tracking-[0.14em] text-ink/45 underline decoration-ink/20 underline-offset-4 transition-colors hover:text-ink"
+                class="text-[12px] font-bold uppercase tracking-[0.14em] text-ink/60 underline decoration-ink/20 underline-offset-4 transition-colors hover:text-ink"
                 @click="winGame()"
               >
                 Crown him for me
               </button>
             </div>
 
-            <div class="pointer-events-none absolute -right-2 -top-3 rotate-6 rounded-full bg-royal px-3 py-2 text-[8px] font-extrabold uppercase tracking-[0.16em] text-white shadow-lg sm:-right-4 sm:text-[9px]">
+            <div class="pointer-events-none absolute -right-2 -top-3 rotate-6 rounded-full bg-royal-deep px-3 py-2 text-[12px] font-extrabold uppercase tracking-[0.16em] text-cream shadow-lg sm:-right-4 sm:text-[12px]">
               Game on
             </div>
           </div>
@@ -366,11 +366,11 @@ onBeforeUnmount(() => {
   width: 23%;
   aspect-ratio: 1;
   transform: translate(-50%, -50%);
-  border: 2px dashed rgba(255, 210, 95, 0.95);
+  border: 2px dashed rgba(176, 138, 87, 0.95);
   border-radius: 9999px;
   box-shadow:
-    0 0 0 8px rgba(255, 210, 95, 0.12),
-    0 0 40px rgba(255, 210, 95, 0.25);
+    0 0 0 8px rgba(176, 138, 87, 0.12),
+    0 0 40px rgba(176, 138, 87, 0.25);
   animation: hint-pulse 1.5s ease-in-out infinite;
 }
 
@@ -384,10 +384,10 @@ onBeforeUnmount(() => {
 
 .game-sparkle {
   position: absolute;
-  color: #ffd25f;
+  color: #B08A57;
   font-size: 1.4rem;
   animation: sparkle-pop 1.7s ease-in-out infinite;
-  text-shadow: 0 0 18px rgba(255, 210, 95, 0.6);
+  text-shadow: 0 0 18px rgba(176, 138, 87, 0.6);
 }
 
 @keyframes hint-pulse {

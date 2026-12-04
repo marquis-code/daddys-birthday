@@ -44,15 +44,15 @@ onBeforeUnmount(() => {
         : 'border-ink/[0.08] bg-white/70 backdrop-blur-md'"
     >
       <a href="#top" class="group flex items-center gap-3 rounded-full pr-2" aria-label="Dear Dad — back to top" @click="closeMenu">
-        <span class="grid size-9 place-items-center rounded-[0.8rem] bg-royal text-white shadow-[0_0_28px_-8px_rgba(36,83,255,0.55)] transition-transform duration-500 ease-smooth group-hover:-rotate-6 sm:size-10">
+        <span class="grid size-9 place-items-center rounded-[0.8rem] bg-royal-deep text-cream shadow-[0_0_28px_-8px_rgba(30,51,73,0.35)] transition-transform duration-500 ease-smooth group-hover:-rotate-6 sm:size-10">
           <svg viewBox="0 0 24 24" class="size-5 sm:size-[1.35rem]" fill="none" aria-hidden="true">
             <path d="M6.5 4.5h5.2c5.1 0 8.3 2.9 8.3 7.5s-3.2 7.5-8.3 7.5H6.5v-15Z" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" />
             <circle cx="18.1" cy="18.1" r="1.8" fill="currentColor" />
           </svg>
         </span>
         <span class="flex flex-col leading-none">
-          <span class="font-display text-[15px] font-semibold tracking-[-0.03em] text-ink sm:text-base">Dear Dad<span class="text-royal">.</span></span>
-          <span class="mt-1 text-[8px] font-medium uppercase tracking-[0.2em] text-ink/45 sm:text-[9px]">Birthday edition</span>
+          <span class="font-display text-[17px] font-semibold tracking-[-0.03em] text-ink sm:text-[17px]">Dear Dad<span class="text-royal">.</span></span>
+          <span class="mt-1 text-[12px] font-medium uppercase tracking-[0.14em] text-ink/60 sm:text-[12px]">Birthday edition</span>
         </span>
       </a>
 
@@ -61,14 +61,14 @@ onBeforeUnmount(() => {
           v-for="item in navItems"
           :key="item.href"
           :href="item.href"
-          class="rounded-full px-4 py-2 text-[13px] font-medium text-ink/55 transition-colors duration-300 hover:bg-ink/[0.05] hover:text-ink"
+          class="rounded-full px-4 py-2 text-[15px] font-medium text-ink/65 transition-colors duration-300 hover:bg-ink/[0.05] hover:text-ink"
         >
           {{ item.label }}
         </a>
       </nav>
 
       <div class="flex items-center gap-1.5">
-        <button type="button" class="btn btn-royal hidden !px-4 !py-2.5 !text-xs sm:inline-flex" @click="emit('wish')">
+        <button type="button" class="btn btn-royal hidden !px-4 !py-2.5 !text-[14px] sm:inline-flex" @click="emit('wish')">
           Make a wish
           <span aria-hidden="true" class="text-base leading-none">✦</span>
         </button>
@@ -102,11 +102,11 @@ onBeforeUnmount(() => {
             v-for="(item, index) in navItems"
             :key="item.href"
             :href="item.href"
-            class="flex items-center justify-between rounded-2xl px-4 py-3.5 text-[15px] font-medium text-ink/75 transition-colors hover:bg-ink/[0.05] hover:text-ink"
+            class="flex items-center justify-between rounded-2xl px-4 py-3.5 text-[17px] font-medium text-ink/75 transition-colors hover:bg-ink/[0.05] hover:text-ink"
             @click="closeMenu"
           >
             {{ item.label }}
-            <span class="font-mono text-[10px] text-ink/30">0{{ index + 1 }}</span>
+            <span class="font-mono text-[12px] text-ink/60">0{{ index + 1 }}</span>
           </a>
         </nav>
         <div class="mt-2 border-t border-ink/10 p-2 pt-4">

@@ -16,7 +16,7 @@ export default defineNuxtConfig({
       title: 'Happy Birthday, Daddy — A Family Love Letter',
       meta: [
         { name: 'description', content: 'A little corner of the internet built with love to celebrate Daddy — five love letters, a crown game, and a soundtrack.' },
-        { name: 'theme-color', content: '#F7F9FF' },
+        { name: 'theme-color', content: '#F8F6F1' },
         { property: 'og:title', content: 'Happy Birthday, Daddy — A Family Love Letter' },
         { property: 'og:description', content: 'Five love letters, one birthday game, and a soundtrack for the king. Happy birthday, Daddy.' },
         { property: 'og:type', content: 'website' },

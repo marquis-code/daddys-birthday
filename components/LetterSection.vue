@@ -23,14 +23,14 @@
               </div>
               <figcaption class="flex items-end justify-between gap-3 px-2.5 pb-1 pt-4 text-ink sm:px-3">
                 <span class="serif text-[1.65rem] leading-none sm:text-3xl">Our forever hero.</span>
-                <span class="mb-0.5 text-right text-[8px] font-bold uppercase leading-relaxed tracking-[0.16em] text-ink/45 sm:text-[9px]">The man<br>himself</span>
+                <span class="mb-0.5 text-right text-[12px] font-bold uppercase leading-relaxed tracking-[0.16em] text-ink/60 sm:text-[12px]">The man<br>himself</span>
               </figcaption>
             </figure>
 
-            <span class="absolute -right-3 top-8 rotate-6 rounded-full bg-royal px-4 py-2.5 text-[9px] font-extrabold uppercase tracking-[0.14em] text-white shadow-xl sm:-right-5 sm:px-5" aria-hidden="true">
+            <span class="absolute -right-3 top-8 rotate-6 rounded-full bg-royal px-4 py-2.5 text-[12px] font-extrabold uppercase tracking-[0.14em] text-white shadow-xl sm:-right-5 sm:px-5" aria-hidden="true">
               Est. with love
             </span>
-            <span class="absolute -bottom-5 -left-3 -rotate-6 rounded-full border border-ink/10 bg-white/90 px-4 py-2.5 text-[9px] font-semibold uppercase tracking-[0.16em] text-ink/50 shadow-xl backdrop-blur-md sm:-left-5" aria-hidden="true">
+            <span class="absolute -bottom-5 -left-3 -rotate-6 rounded-full border border-ink/10 bg-white/90 px-4 py-2.5 text-[12px] font-semibold uppercase tracking-[0.16em] text-ink/65 shadow-xl backdrop-blur-md sm:-left-5" aria-hidden="true">
               One of a kind
             </span>
           </div>
@@ -47,7 +47,7 @@
             <span class="serif text-royal">Then you gave us wings.</span>
           </h2>
 
-          <div class="mt-7 max-w-2xl space-y-5 text-[15px] leading-7 text-ink/60 sm:text-base sm:leading-8">
+          <div class="mt-7 max-w-2xl space-y-5 text-[17px] leading-7 text-ink/60 sm:text-[18px] sm:leading-8">
             <p>
               Everything we know about love, we learned from watching you. The way you show up, the way you keep going, and the way you make every single one of us feel seen.
             </p>
@@ -57,7 +57,7 @@
           </div>
 
           <blockquote class="mt-9 border-l border-royal/60 pl-5 sm:pl-6">
-            <p class="max-w-xl font-serif text-[1.6rem] italic leading-[1.2] tracking-[-0.02em] text-ink sm:text-[2rem]">
+            <p class="max-w-xl font-serif text-[1.8rem] italic leading-[1.25] tracking-[-0.02em] text-ink sm:text-[2.25rem]">
               “Some fathers build houses. You built a home.”
             </p>
           </blockquote>
@@ -65,15 +65,15 @@
           <div class="mt-10 grid max-w-xl grid-cols-3 gap-3 border-t border-ink/10 pt-7 sm:gap-6">
             <div>
               <span class="font-serif text-2xl italic text-royal sm:text-3xl">01</span>
-              <p class="mt-2 text-[10px] font-semibold uppercase tracking-[0.17em] text-ink/45 sm:text-[11px]">Strength</p>
+              <p class="mt-2 text-[12px] font-semibold uppercase tracking-[0.14em] text-ink/65 sm:text-[13px]">Strength</p>
             </div>
             <div>
               <span class="font-serif text-2xl italic text-royal sm:text-3xl">02</span>
-              <p class="mt-2 text-[10px] font-semibold uppercase tracking-[0.17em] text-ink/45 sm:text-[11px]">Patience</p>
+              <p class="mt-2 text-[12px] font-semibold uppercase tracking-[0.14em] text-ink/65 sm:text-[13px]">Patience</p>
             </div>
             <div>
               <span class="font-serif text-2xl italic text-royal sm:text-3xl">03</span>
-              <p class="mt-2 text-[10px] font-semibold uppercase tracking-[0.17em] text-ink/45 sm:text-[11px]">Guidance</p>
+              <p class="mt-2 text-[12px] font-semibold uppercase tracking-[0.14em] text-ink/65 sm:text-[13px]">Guidance</p>
             </div>
           </div>
         </div>

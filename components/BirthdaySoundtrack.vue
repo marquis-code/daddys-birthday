@@ -390,7 +390,7 @@ onBeforeUnmount(() => {
           v-if="gateOpen"
           id="sound-gate"
           ref="gateRef"
-          class="fixed inset-0 z-[95] overflow-y-auto bg-royal text-white"
+          class="fixed inset-0 z-[95] overflow-y-auto bg-royal-deep text-cream"
           role="dialog"
           aria-modal="true"
           aria-labelledby="sound-gate-title"
@@ -400,49 +400,46 @@ onBeforeUnmount(() => {
             <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.14),transparent_60%)]" />
             <div class="absolute -left-[22vw] -top-[24vw] size-[58vw] rounded-full border border-white/10" />
             <div class="absolute -bottom-[34vw] -right-[18vw] size-[66vw] rounded-full border border-white/10" />
-            <span class="absolute left-1/2 top-[7%] size-2 -translate-x-1/2 rotate-45 bg-sky/80" />
-            <span class="absolute left-[12%] top-[24%] text-3xl text-sky/25">♥</span>
-            <span class="gate-heart absolute right-[14%] top-[57%] text-xl text-sky/25">♥</span>
-            <span class="gate-heart absolute bottom-[18%] left-[20%] text-sm text-white/20 [animation-delay:-3s]">♥</span>
-            <span class="absolute right-[18%] top-[29%] text-sm text-white/35">✦</span>
-            <span class="absolute left-[16%] top-[70%] text-lg text-clay/40">✦</span>
-            <span class="absolute right-[9%] bottom-[20%] rotate-12 text-2xl text-sky/20">✦</span>
+            <span class="absolute left-1/2 top-[7%] size-1.5 -translate-x-1/2 rotate-45 bg-gold/70" />
+            <span class="absolute right-[18%] top-[29%] text-sm text-gold/45">✦</span>
+            <span class="absolute bottom-[20%] left-[16%] text-lg text-cream/20">✦</span>
+            <span class="absolute right-[9%] bottom-[24%] rotate-12 text-xl text-gold/25">✦</span>
           </div>
 
           <div class="relative flex min-h-full items-center justify-center px-5 py-10 sm:px-6 sm:py-12">
             <div class="relative z-10 mx-auto flex w-full max-w-[760px] flex-col items-center text-center">
-              <div class="gate-rise mb-7 grid size-14 place-items-center rounded-full border border-white/25 bg-white/10 text-sky backdrop-blur-md" style="animation-delay: 0.05s">
+              <div class="gate-rise mb-7 grid size-14 place-items-center rounded-full border border-cream/20 bg-cream/[0.06] text-gold backdrop-blur-md" style="animation-delay: 0.05s">
                 <CrownIcon class="w-7" />
               </div>
 
-              <p class="gate-rise mb-4 text-[clamp(1.1rem,2.4vw,1.55rem)] font-medium tracking-[-0.01em] text-sky" style="animation-delay: 0.13s">
+              <p class="gate-rise mb-4 text-[clamp(1.1rem,2.4vw,1.55rem)] font-medium tracking-[0.01em] text-cream/65" style="animation-delay: 0.13s">
                 A birthday celebration for
               </p>
 
-              <h2 id="sound-gate-title" class="gate-rise display text-[clamp(4.8rem,15vw,10rem)] leading-[0.8] tracking-[-0.055em] text-white" style="animation-delay: 0.24s">
+              <h2 id="sound-gate-title" class="gate-rise font-serif text-[clamp(5.2rem,16vw,12rem)] font-normal leading-[0.82] tracking-[-0.03em] text-cream" style="animation-delay: 0.24s">
                 Daddy
               </h2>
 
-              <p id="sound-gate-description" class="gate-rise mt-6 max-w-[30rem] text-balance text-[15px] leading-7 text-white/80 sm:mt-7 sm:text-base sm:leading-8" style="animation-delay: 0.36s">
+              <p id="sound-gate-description" class="gate-rise mt-6 max-w-[30rem] text-balance text-[18px] leading-8 text-cream/75 sm:mt-7 sm:text-[19px] sm:leading-9" style="animation-delay: 0.36s">
                 Five love letters, one crown to claim, and all his favourite people.
               </p>
 
-              <p class="gate-rise mt-7 text-[10px] font-semibold uppercase tracking-[0.2em] text-sky/90 sm:text-[11px]" style="animation-delay: 0.47s">
+              <p class="gate-rise mt-7 text-[13px] font-medium uppercase tracking-[0.13em] text-cream/65" style="animation-delay: 0.47s">
                 A little secret — there’s music inside
               </p>
 
               <div class="gate-rise relative mt-4" style="animation-delay: 0.58s">
-                <span class="gate-pulse pointer-events-none absolute -inset-2 rounded-full border border-white/40" aria-hidden="true" />
+                <span class="gate-pulse pointer-events-none absolute -inset-2 rounded-full border border-cream/35" aria-hidden="true" />
                 <button
                   ref="enterButton"
                   type="button"
-                  class="group relative inline-flex min-h-[3.7rem] items-center gap-3 rounded-full bg-white px-6 py-4 text-[10px] font-bold uppercase tracking-[0.16em] text-royal shadow-[0_24px_60px_-28px_rgba(0,0,0,0.45)] transition duration-500 hover:scale-[1.025] hover:bg-sky focus-visible:outline-white focus-visible:outline-offset-4 disabled:cursor-wait disabled:opacity-90 sm:px-8 sm:text-[11px]"
+                  class="group relative inline-flex min-h-[3.7rem] items-center gap-3 rounded-full bg-cream px-6 py-4 text-[14px] font-bold uppercase tracking-[0.13em] text-royal-deep shadow-[0_24px_60px_-28px_rgba(0,0,0,0.35)] transition duration-500 hover:scale-[1.02] hover:bg-white focus-visible:outline-cream focus-visible:outline-offset-4 disabled:cursor-wait disabled:opacity-90 sm:px-8 sm:text-[15px]"
                   :disabled="isStarting"
                   aria-label="Open the celebration and start the birthday song"
                   @click="enterWithMusic"
                 >
-                  <span class="grid size-8 shrink-0 place-items-center rounded-full bg-royal text-white">
-                    <span v-if="isStarting" class="size-3.5 animate-spin rounded-full border-2 border-white/30 border-t-white" aria-hidden="true" />
+                  <span class="grid size-8 shrink-0 place-items-center rounded-full bg-royal-deep text-gold">
+                    <span v-if="isStarting" class="size-3.5 animate-spin rounded-full border-2 border-gold/30 border-t-gold" aria-hidden="true" />
                     <CrownIcon v-else class="w-4" />
                   </span>
                   {{ isStarting ? 'Starting the music…' : 'Open the celebration' }}
@@ -451,14 +448,14 @@ onBeforeUnmount(() => {
 
               <button
                 type="button"
-                class="gate-rise mt-5 rounded-full px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.15em] text-white/55 transition-colors hover:text-white focus-visible:outline-white focus-visible:outline-offset-4"
+                class="gate-rise mt-5 rounded-full px-4 py-2 text-[13px] font-medium tracking-[0.12em] text-cream/65 transition-colors hover:text-cream focus-visible:outline-cream focus-visible:outline-offset-4"
                 style="animation-delay: 0.68s"
                 @click="enterQuietly"
               >
                 Enter without music
               </button>
 
-              <p class="gate-rise mt-6 text-[10px] tracking-[0.08em] text-white/40" style="animation-delay: 0.77s">
+              <p class="gate-rise mt-6 text-[13px] tracking-[0.04em] text-cream/60" style="animation-delay: 0.77s">
                 Come in, stay awhile.
               </p>
 
@@ -466,14 +463,14 @@ onBeforeUnmount(() => {
                 :href="FULL_SONG_URL"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="gate-rise mt-9 inline-flex items-center gap-2 text-[9px] font-semibold uppercase tracking-[0.16em] text-white/35 transition-colors hover:text-white focus-visible:outline-white focus-visible:outline-offset-4"
+                class="gate-rise mt-9 inline-flex items-center gap-2 text-[12px] font-medium tracking-[0.12em] text-cream/65 transition-colors hover:text-cream focus-visible:outline-cream focus-visible:outline-offset-4"
                 style="animation-delay: 0.86s"
               >
                 {{ SONG_TITLE }} · {{ SONG_ARTISTS }}
                 <span aria-hidden="true">↗</span>
               </a>
 
-              <p v-if="gateError" class="mt-5 max-w-sm text-[11px] leading-5 text-[#ffe0d4]" role="alert">{{ gateError }}</p>
+              <p v-if="gateError" class="mt-5 max-w-sm text-[13px] leading-5 text-[#e7d6c0]" role="alert">{{ gateError }}</p>
             </div>
           </div>
         </div>
@@ -487,19 +484,19 @@ onBeforeUnmount(() => {
           <div class="flex items-center gap-2.5">
             <button
               type="button"
-              class="relative grid size-11 shrink-0 place-items-center overflow-hidden rounded-full bg-ink ring-1 ring-ink/15"
+              class="relative grid size-12 shrink-0 place-items-center overflow-hidden rounded-full bg-ink ring-1 ring-ink/15"
               :aria-label="playLabel"
               @click="togglePlayback"
             >
               <span class="vinyl-disc absolute inset-0" :class="{ 'is-spinning': isPlaying }" aria-hidden="true">
                 <span class="absolute inset-[33%] rounded-full bg-royal" />
               </span>
-              <span class="relative grid size-[1.1rem] place-items-center rounded-full bg-royal text-[7px] font-black text-white" aria-hidden="true">HB</span>
+              <span class="relative grid size-[1.1rem] place-items-center rounded-full bg-royal text-[10px] font-black text-white" aria-hidden="true">HB</span>
             </button>
 
             <div class="min-w-0">
-              <p class="truncate text-[11px] font-semibold leading-tight text-ink">{{ SONG_TITLE }}</p>
-              <p class="mt-0.5 truncate text-[9px] leading-tight text-ink/45">
+              <p class="truncate text-[14px] font-semibold leading-tight text-ink">{{ SONG_TITLE }}</p>
+              <p class="mt-0.5 truncate text-[13px] leading-tight text-ink/65">
                 {{ playerNotice || SONG_ARTISTS }}
               </p>
               <div
@@ -516,7 +513,7 @@ onBeforeUnmount(() => {
 
             <button
               type="button"
-              class="grid size-8 shrink-0 place-items-center rounded-full border border-ink/10 text-ink/60 transition-colors hover:bg-ink/[0.06] hover:text-ink"
+              class="grid size-10 shrink-0 place-items-center rounded-full border border-ink/10 text-ink/65 transition-colors hover:bg-ink/[0.06] hover:text-ink"
               :aria-label="playLabel"
               @click="togglePlayback"
             >
@@ -533,7 +530,7 @@ onBeforeUnmount(() => {
               :href="FULL_SONG_URL"
               target="_blank"
               rel="noopener noreferrer"
-              class="grid size-8 shrink-0 place-items-center rounded-full border border-ink/10 text-ink/50 transition-colors hover:bg-ink/[0.06] hover:text-royal"
+              class="grid size-10 shrink-0 place-items-center rounded-full border border-ink/10 text-ink/65 transition-colors hover:bg-ink/[0.06] hover:text-royal"
               aria-label="Open the full song on YouTube"
               title="Full song on YouTube"
             >
@@ -583,10 +580,6 @@ onBeforeUnmount(() => {
   animation: gate-rise 0.95s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.gate-heart {
-  animation: gate-heart-float 7s ease-in-out infinite;
-}
-
 .gate-pulse {
   animation: gate-pulse 3s ease-in-out infinite;
 }
@@ -599,18 +592,6 @@ onBeforeUnmount(() => {
   to {
     opacity: 1;
     transform: translateY(0);
-  }
-}
-
-@keyframes gate-heart-float {
-  0%,
-  100% {
-    opacity: 0.15;
-    transform: translateY(0) rotate(-6deg);
-  }
-  50% {
-    opacity: 0.35;
-    transform: translateY(-14px) rotate(6deg);
   }
 }
 
@@ -652,7 +633,6 @@ onBeforeUnmount(() => {
 @media (prefers-reduced-motion: reduce) {
   .vinyl-disc.is-spinning,
   .gate-rise,
-  .gate-heart,
   .gate-pulse {
     animation: none !important;
   }

@@ -13,16 +13,17 @@ export default <Partial<Config>>{
   theme: {
     extend: {
       colors: {
-        ink: '#0B1736',
-        'ink-soft': '#EDF3FF',
-        paper: '#F7F9FF',
-        royal: '#2453FF',
-        'royal-deep': '#1839D6',
-        cream: '#F7F3E8',
-        cobalt: '#2E55E8',
-        clay: '#F4B29B',
-        sky: '#D9E8FF',
-        ice: '#EFF5FF'
+        ink: '#1D2A38',
+        'ink-soft': '#EFF1F2',
+        paper: '#F8F6F1',
+        royal: '#315578',
+        'royal-deep': '#1E3349',
+        cream: '#F3EEE3',
+        cobalt: '#4F6B87',
+        clay: '#CBBAA5',
+        sky: '#E3E9F1',
+        ice: '#F4F6F9',
+        gold: '#B08A57'
       },
       fontFamily: {
         display: ['"Bricolage Grotesque"', 'sans-serif'],
@@ -35,7 +36,7 @@ export default <Partial<Config>>{
       },
       boxShadow: {
         card: '0 40px 100px -30px rgba(0, 0, 0, 0.55)',
-        glow: '0 0 80px rgba(36, 83, 255, 0.14)'
+        glow: '0 0 80px rgba(49, 85, 120, 0.12)'
       },
       transitionTimingFunction: {
         smooth: 'cubic-bezier(0.22, 1, 0.36, 1)'

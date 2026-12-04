@@ -8,7 +8,7 @@ const pieces = ref<ConfettiPiece[]>([])
 let cleanupTimer: ReturnType<typeof setTimeout> | undefined
 let nextId = 0
 
-const colors = ['#2453FF', '#D9E8FF', '#F7F3E8', '#F4B29B', '#1839D6', '#FFD25F']
+const colors = ['#315578', '#E3E9F1', '#F3EEE3', '#CBBAA5', '#1E3349', '#B08A57']
 
 function randomBetween(min: number, max: number) {
   return Math.random() * (max - min) + min
@@ -19,11 +19,11 @@ function fire() {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
   if (cleanupTimer) clearTimeout(cleanupTimer)
-  pieces.value = Array.from({ length: 96 }, () => {
+  pieces.value = Array.from({ length: 64 }, () => {
     const width = randomBetween(6, 13)
     const height = randomBetween(8, 21)
     const round = Math.random() > 0.55
-    const color = colors[Math.floor(Math.random() * colors.length)] ?? '#2453FF'
+    const color = colors[Math.floor(Math.random() * colors.length)] ?? '#315578'
 
     return {
       id: nextId++,
