@@ -59,23 +59,23 @@ export const wishes: Wish[] = [
     note: 'Hard work. Patience. Guidance.'
   },
   {
-    id: 'deedee',
-    from: 'Deedee',
-    relation: 'Your daughter',
+    id: 'david',
+    from: 'David',
+    relation: 'Your son',
     theme: 'sky',
-    kicker: 'A love letter from your daughter',
+    kicker: 'A love letter from your son',
     title: 'Quiet strength.',
     titleAccent: 'Loud love.',
     paragraphs: [
       'Happy Birthday, Dad! Thank you for the quiet strength, the guidance, and everything you’ve done to hold things together and push us forward.',
       'Wishing you a year ahead filled with good health, peace of mind, and plenty of reasons to smile. We appreciate you more than words on a screen can say.'
     ],
-    signature: 'Deedee',
+    signature: 'David',
     signOff: 'With so much love,',
-    image: 'images/family-trio.webp',
-    imageAlt: 'Daddy with two of his daughters in matching blue outfits',
-    imageCaption: 'His girls, always.',
-    note: 'Our calm in every storm.'
+    image: 'images/family-five.webp',
+    imageAlt: 'Daddy and Mummy with three of their sons in white outfits',
+    imageCaption: 'The family, together.',
+    note: 'Raised by the best.'
   },
   {
     id: 'ada',
@@ -91,10 +91,10 @@ export const wishes: Wish[] = [
     ],
     signature: 'Ada',
     signOff: 'With all my heart,',
-    image: 'images/graduation.webp',
-    imageAlt: 'Ada in her graduation gown with Daddy, holding a pink celebration cake',
-    imageCaption: 'Proud Dad, prouder daughter.',
-    note: 'To many more celebrations.'
+    image: 'images/family-trio.webp',
+    imageAlt: 'Daddy with two of his daughters in matching blue outfits',
+    imageCaption: 'His girls, always.',
+    note: 'Our calm in every storm.'
   },
   {
     id: 'amaka',
@@ -111,10 +111,10 @@ export const wishes: Wish[] = [
     ],
     signature: 'Amaka',
     signOff: 'Your daughter,',
-    image: 'images/family-four.webp',
-    imageAlt: 'Daddy and Mummy with two of their daughters in matching royal blue outfits',
-    imageCaption: 'Family, always.',
-    note: 'Loved beyond measure.',
+    image: 'images/graduation.webp',
+    imageAlt: 'Amaka in her graduation gown with Daddy, holding a pink celebration cake',
+    imageCaption: 'Proud Dad, prouder daughter.',
+    note: 'To many more celebrations.',
     compact: true
   }
 ]

@@ -4,7 +4,7 @@ const emit = defineEmits<{ wish: [] }>()
 const family = [
   { name: 'Nkem', role: 'Wife' },
   { name: 'Godfrey', role: 'Son' },
-  { name: 'Deedee', role: 'Daughter' },
+  { name: 'David', role: 'Son' },
   { name: 'Ada', role: 'Daughter' },
   { name: 'Amaka', role: 'Daughter' }
 ]

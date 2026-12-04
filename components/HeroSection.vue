@@ -60,7 +60,7 @@ const family = [
           </div>
 
           <p class="mt-7 text-[12px] font-medium uppercase tracking-[0.13em] text-ink/65 sm:text-[13px]">
-            From Nkem, Godfrey, Deedee, Ada &amp; Amaka
+            From Nkem, Godfrey, David, Ada &amp; Amaka
           </p>
         </div>
 
