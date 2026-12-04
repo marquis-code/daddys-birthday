@@ -1,6 +1,6 @@
 # For Daddy — a family birthday love letter
 
-A one-page birthday website built with **Nuxt 3** and **Tailwind CSS**. It includes a cinematic ivory and deep-navy hero, an editorial family letter, a sticky stacked-card scroll experience for the five messages, a **Crown the King** mini-game, a soundtrack entry screen and music player, a photo gallery, and a confetti birthday-wish modal. The palette is intentionally restrained — warm ivory, deep navy and muted blue — with larger body copy and higher-contrast secondary text for comfortable reading.
+A one-page birthday website built with **Nuxt 3** and **Tailwind CSS**. It includes a cinematic ivory and deep-navy hero, an editorial family letter, a sticky stacked-card scroll experience for the five messages, a **Crown the King** mini-game, a soundtrack entry screen and music player, an interactive fan-deck photo gallery, and a confetti birthday-wish modal. The palette is intentionally restrained — warm ivory, deep navy and muted blue — with larger body copy and higher-contrast secondary text for comfortable reading.
 
 ## Run locally
 
@@ -36,6 +36,7 @@ To use a licensed audio file you own instead, place it in `public/audio/` and sw
 
 - **The five messages:** edit [`data/wishes.ts`](data/wishes.ts)
 - **The crown game:** edit [`components/GameSection.vue`](components/GameSection.vue)
+- **The fanned photo gallery:** edit [`components/MomentsSection.vue`](components/MomentsSection.vue)
 - **Soundtrack and mini player:** edit [`components/BirthdaySoundtrack.vue`](components/BirthdaySoundtrack.vue)
 - **Photos:** replace files in [`public/images`](public/images)
 - **Colors and typography:** edit [`tailwind.config.ts`](tailwind.config.ts)
