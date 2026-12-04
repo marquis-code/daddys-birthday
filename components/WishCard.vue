@@ -14,13 +14,7 @@ const totalLabel = computed(() => String(props.total).padStart(2, '0'))
 <template>
   <article
     class="wish-card"
-    :class="{
-      'wish-card--lime': wish.theme === 'lime',
-      'wish-card--cream': wish.theme === 'cream',
-      'wish-card--cobalt': wish.theme === 'cobalt',
-      'wish-card--clay': wish.theme === 'clay',
-      'wish-card--sky': wish.theme === 'sky'
-    }"
+    :class="{ 'wish-card--lime': wish.theme === 'lime', 'wish-card--cream': wish.theme === 'cream', 'wish-card--cobalt': wish.theme === 'cobalt', 'wish-card--clay': wish.theme === 'clay', 'wish-card--sky': wish.theme === 'sky' }"
     :aria-labelledby="`wish-title-${wish.id}`"
   >
     <div class="wish-card__pattern" aria-hidden="true" />
@@ -44,7 +38,7 @@ const totalLabel = computed(() => String(props.total).padStart(2, '0'))
               :src="wish.image"
               alt=""
               class="size-5 rounded-full object-cover object-[center_24%] ring-1 ring-current/20"
-              loading="lazy"
+              loading="eager"
               decoding="async"
             >
             From {{ wish.from }} · {{ wish.relation }}
@@ -64,9 +58,7 @@ const totalLabel = computed(() => String(props.total).padStart(2, '0'))
 
         <div
           class="wish-body mt-5 wish-muted sm:mt-6"
-          :class="wish.compact
-            ? 'max-w-none space-y-2.5 text-[14px] leading-[1.72] sm:text-[14px] sm:leading-[1.75] lg:text-[15px] lg:leading-[1.72]'
-            : 'max-w-[37rem] space-y-3.5 text-[14px] leading-[1.8] sm:text-[15px] sm:leading-[1.85] lg:text-[16px]'"
+          :class="wish.compact ? 'max-w-none space-y-2.5 text-[14px] leading-[1.72] sm:text-[14px] sm:leading-[1.75] lg:text-[15px] lg:leading-[1.72]' : 'max-w-[37rem] space-y-3.5 text-[14px] leading-[1.8] sm:text-[15px] sm:leading-[1.85] lg:text-[16px]'"
         >
           <p v-for="(paragraph, paragraphIndex) in wish.paragraphs" :key="paragraphIndex">
             {{ paragraph }}
@@ -92,7 +84,7 @@ const totalLabel = computed(() => String(props.total).padStart(2, '0'))
             :src="wish.image"
             :alt="wish.imageAlt"
             class="h-full w-full object-cover object-[center_24%] transition-transform duration-[1.2s] ease-smooth hover:scale-[1.025]"
-            loading="lazy"
+            loading="eager"
             decoding="async"
           >
           <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" aria-hidden="true" />

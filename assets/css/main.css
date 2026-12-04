@@ -92,19 +92,6 @@
     background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.9'/%3E%3C/svg%3E");
   }
 
-  .reveal {
-    opacity: 0;
-    transform: translateY(28px);
-    transition:
-      opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
-      transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
-    transition-delay: var(--reveal-delay, 0ms);
-  }
-
-  .reveal.is-visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
 
   .marquee {
     overflow: hidden;
@@ -172,7 +159,7 @@
     position: relative;
     isolation: isolate;
     --stack-top: 5rem;
-    --stack-step: 0.3rem;
+    --stack-step: 0.625rem;
   }
 
   .wish-shell {
@@ -462,7 +449,7 @@
 @media (max-width: 1023px) and (max-height: 700px) {
   .wish-stack {
     --stack-top: 4.5rem;
-    --stack-step: 0.15rem;
+    --stack-step: 0.25rem;
   }
 
   .wish-card {
@@ -511,11 +498,6 @@
     animation-iteration-count: 1 !important;
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
-  }
-
-  .reveal {
-    opacity: 1;
-    transform: none;
   }
 
   .marquee-track,

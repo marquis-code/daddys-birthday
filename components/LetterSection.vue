@@ -4,7 +4,7 @@
 
     <div class="container-wide relative">
       <div class="grid items-center gap-16 lg:grid-cols-12 lg:gap-16 xl:gap-24">
-        <div class="reveal lg:col-span-5" data-reveal>
+        <div class="lg:col-span-5">
           <div class="relative mx-auto max-w-[420px] lg:mx-0">
             <div class="pointer-events-none absolute -inset-5 rotate-3 rounded-[2.8rem] border border-lime/15" aria-hidden="true" />
             <div class="pointer-events-none absolute -inset-1 -rotate-1 rounded-[2.5rem] bg-lime/[0.06] blur-2xl" aria-hidden="true" />
@@ -12,12 +12,12 @@
             <figure class="relative -rotate-[2.5deg] rounded-[1.9rem] bg-cream p-3 shadow-[0_40px_100px_-32px_rgba(0,0,0,0.9)] sm:rounded-[2.2rem]">
               <div class="overflow-hidden rounded-[1.3rem] sm:rounded-[1.5rem]">
                 <img
-                  :src="'images/dad-portrait.jpg'"
+                  :src="'images/dad-portrait.webp'"
                   alt="Daddy standing in a white outfit, smiling at the camera"
                   class="aspect-[4/5] w-full object-cover object-[center_22%]"
                   width="685"
                   height="963"
-                  loading="lazy"
+                  loading="eager"
                   decoding="async"
                 >
               </div>
@@ -37,17 +37,17 @@
         </div>
 
         <div class="lg:col-span-7">
-          <p class="eyebrow reveal" data-reveal>
+          <p class="eyebrow">
             <span class="size-1.5 rounded-full bg-lime" aria-hidden="true" />
             For the man who gives everything
           </p>
 
-          <h2 id="letter-title" class="display reveal mt-6 text-balance text-[clamp(2.65rem,5.2vw,5.1rem)] leading-[0.96] text-white" data-reveal style="--reveal-delay: 80ms">
+          <h2 id="letter-title" class="display mt-6 text-balance text-[clamp(2.65rem,5.2vw,5.1rem)] leading-[0.96] text-white">
             You gave us roots.<br>
             <span class="serif text-lime">Then you gave us wings.</span>
           </h2>
 
-          <div class="reveal mt-7 max-w-2xl space-y-5 text-[15px] leading-7 text-white/55 sm:text-base sm:leading-8" data-reveal style="--reveal-delay: 150ms">
+          <div class="mt-7 max-w-2xl space-y-5 text-[15px] leading-7 text-white/55 sm:text-base sm:leading-8">
             <p>
               Everything we know about love, we learned from watching you. The way you show up, the way you keep going, and the way you make every single one of us feel seen.
             </p>
@@ -56,13 +56,13 @@
             </p>
           </div>
 
-          <blockquote class="reveal mt-9 border-l border-lime/60 pl-5 sm:pl-6" data-reveal style="--reveal-delay: 220ms">
+          <blockquote class="mt-9 border-l border-lime/60 pl-5 sm:pl-6">
             <p class="max-w-xl font-serif text-[1.6rem] italic leading-[1.2] tracking-[-0.02em] text-cream sm:text-[2rem]">
               “Some fathers build houses. You built a home.”
             </p>
           </blockquote>
 
-          <div class="reveal mt-10 grid max-w-xl grid-cols-3 gap-3 border-t border-white/10 pt-7 sm:gap-6" data-reveal style="--reveal-delay: 290ms">
+          <div class="mt-10 grid max-w-xl grid-cols-3 gap-3 border-t border-white/10 pt-7 sm:gap-6">
             <div>
               <span class="font-serif text-2xl italic text-lime sm:text-3xl">01</span>
               <p class="mt-2 text-[10px] font-semibold uppercase tracking-[0.17em] text-white/45 sm:text-[11px]">Strength</p>

@@ -2,11 +2,11 @@
 const emit = defineEmits<{ wish: [] }>()
 
 const family = [
-  { image: 'images/parents-looking.jpg', position: '50% 18%' },
-  { image: 'images/dad-portrait.jpg', position: '50% 16%' },
-  { image: 'images/family-trio.jpg', position: '24% 18%' },
-  { image: 'images/graduation.jpg', position: '34% 18%' },
-  { image: 'images/family-four.jpg', position: '75% 18%' }
+  { image: 'images/parents-looking.webp', position: '50% 18%' },
+  { image: 'images/dad-portrait.webp', position: '50% 16%' },
+  { image: 'images/family-trio.webp', position: '24% 18%' },
+  { image: 'images/graduation.webp', position: '34% 18%' },
+  { image: 'images/family-four.webp', position: '75% 18%' }
 ]
 </script>
 
@@ -19,7 +19,7 @@ const family = [
 
     <div class="container-wide relative">
       <div class="mx-auto max-w-5xl text-center">
-        <div class="reveal" data-reveal>
+        <div>
           <div class="inline-flex items-center gap-3 rounded-full border border-white/10 bg-white/[0.035] py-1.5 pl-1.5 pr-4 backdrop-blur-md">
             <div class="flex -space-x-2.5">
               <img
@@ -64,13 +64,13 @@ const family = [
           </p>
         </div>
 
-        <div class="hero-stage reveal relative mx-auto mt-12 max-w-[1120px] sm:mt-16" data-reveal style="--reveal-delay: 180ms">
+        <div class="hero-stage relative mx-auto mt-12 max-w-[1120px] sm:mt-16">
           <div class="pointer-events-none absolute -inset-10 rounded-[4rem] bg-lime/[0.045] blur-[70px]" aria-hidden="true" />
 
           <div class="photo-frame">
             <div class="relative overflow-hidden rounded-[clamp(1.35rem,3.2vw,2.4rem)]">
               <img
-                :src="'images/family-six.jpg'"
+                :src="'images/family-six.webp'"
                 alt="Daddy and his family, dressed in white and royal blue, gathered together for a portrait"
                 class="aspect-[4/3] w-full object-cover object-[center_30%] sm:aspect-[16/10]"
                 width="696"
@@ -111,7 +111,7 @@ const family = [
           </div>
         </div>
 
-        <a href="#letter" class="reveal mt-10 inline-flex flex-col items-center gap-3 text-[9px] font-semibold uppercase tracking-[0.22em] text-white/35 transition-colors hover:text-lime sm:mt-12" data-reveal style="--reveal-delay: 300ms">
+        <a href="#letter" class="mt-10 inline-flex flex-col items-center gap-3 text-[9px] font-semibold uppercase tracking-[0.22em] text-white/35 transition-colors hover:text-lime sm:mt-12">
           Scroll for the love
           <span class="h-8 w-px bg-gradient-to-b from-lime/70 to-transparent" aria-hidden="true" />
         </a>

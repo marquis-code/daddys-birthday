@@ -24,21 +24,21 @@ const family = [
         <span class="absolute bottom-10 left-1/3 hidden rotate-12 text-xl opacity-50 sm:block" aria-hidden="true">✦</span>
 
         <div class="relative mx-auto max-w-5xl text-center">
-          <p class="eyebrow-dark reveal" data-reveal>
+          <p class="eyebrow-dark">
             <span class="size-1.5 rounded-full bg-ink/70" aria-hidden="true" />
             And finally, from all of us
           </p>
 
-          <h2 id="finale-title" class="display reveal mt-7 text-balance text-[clamp(3.1rem,8.4vw,8.6rem)] leading-[0.84]" data-reveal style="--reveal-delay: 80ms">
+          <h2 id="finale-title" class="display mt-7 text-balance text-[clamp(3.1rem,8.4vw,8.6rem)] leading-[0.84]">
             We love you,<br>
             <span class="serif">Daddy.</span>
           </h2>
 
-          <p class="reveal mx-auto mt-7 max-w-2xl text-balance text-[15px] leading-7 text-ink/62 sm:mt-8 sm:text-base sm:leading-8" data-reveal style="--reveal-delay: 150ms">
+          <p class="mx-auto mt-7 max-w-2xl text-balance text-[15px] leading-7 text-ink/62 sm:mt-8 sm:text-base sm:leading-8">
             Here’s to the man who gave us everything and asked for nothing. May this year bring you rest, joy, and a thousand little reasons to smile.
           </p>
 
-          <div class="reveal mt-8 flex flex-col items-center justify-center gap-3 sm:mt-9 sm:flex-row" data-reveal style="--reveal-delay: 220ms">
+          <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:mt-9 sm:flex-row">
             <button type="button" class="btn btn-ink w-full sm:w-auto" @click="emit('wish')">
               Make a wish
               <span aria-hidden="true">✦</span>
@@ -49,7 +49,7 @@ const family = [
             </a>
           </div>
 
-          <div class="reveal mt-14 border-t border-ink/15 pt-8 sm:mt-16" data-reveal style="--reveal-delay: 280ms">
+          <div class="mt-14 border-t border-ink/15 pt-8 sm:mt-16">
             <p class="text-[9px] font-bold uppercase tracking-[0.22em] text-ink/45">With all our love, today and always</p>
             <div class="mt-5 flex flex-wrap justify-center gap-x-7 gap-y-5 sm:gap-x-12">
               <div v-for="person in family" :key="person.name" class="min-w-[4.5rem]">

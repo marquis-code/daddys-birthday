@@ -349,8 +349,8 @@ onMounted(async () => {
   await nextTick()
   enterButton.value?.focus()
 
-  // Warm the official YouTube player up while the welcome card is visible.
-  void setupPlayer()
+  // The YouTube iframe is intentionally created only when the visitor asks for
+  // music. That keeps the initial page load fast and avoids blocking content.
 })
 
 onBeforeUnmount(() => {

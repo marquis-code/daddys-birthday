@@ -20,11 +20,14 @@ export default defineNuxtConfig({
         { property: 'og:title', content: 'Happy Birthday, Daddy — A Family Love Letter' },
         { property: 'og:description', content: 'Five love letters, one birthday game, and a soundtrack for the king. Happy birthday, Daddy.' },
         { property: 'og:type', content: 'website' },
-        { property: 'og:image', content: 'images/family-six.jpg' },
+        { property: 'og:image', content: 'images/family-six.webp' },
         { name: 'twitter:card', content: 'summary_large_image' }
       ],
       link: [
         { rel: 'icon', type: 'image/svg+xml', href: 'favicon.svg' },
+        { rel: 'preload', as: 'image', href: 'images/family-six.webp', type: 'image/webp' },
+        { rel: 'preconnect', href: 'https://www.youtube.com' },
+        { rel: 'preconnect', href: 'https://www.youtube-nocookie.com' },
         { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
         { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
         { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=DM+Sans:opsz,wght@9..40,300..700&family=Instrument+Serif:ital@0;1&display=swap' }

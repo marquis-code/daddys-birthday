@@ -1,7 +1,7 @@
 <script setup lang="ts">
 const moments = [
   {
-    src: 'images/family-five.jpg',
+    src: 'images/family-five.webp',
     alt: 'Daddy and Mummy with three of their sons in white outfits',
     caption: 'The whole crew.',
     tag: 'Family',
@@ -9,7 +9,7 @@ const moments = [
     position: 'center 22%'
   },
   {
-    src: 'images/parents-christmas.jpg',
+    src: 'images/parents-christmas.webp',
     alt: 'Daddy and Mummy dressed in matching burgundy outfits outside a Christmas-decorated building',
     caption: 'Christmas, together.',
     tag: 'The holidays',
@@ -17,7 +17,7 @@ const moments = [
     position: 'center 20%'
   },
   {
-    src: 'images/family-four.jpg',
+    src: 'images/family-four.webp',
     alt: 'Daddy and Mummy with two of their daughters in royal blue outfits',
     caption: 'His girls.',
     tag: 'Sunday best',
@@ -25,7 +25,7 @@ const moments = [
     position: 'center 22%'
   },
   {
-    src: 'images/parents-car.jpg',
+    src: 'images/parents-car.webp',
     alt: 'Daddy and Mummy laughing together beside a silver car',
     caption: 'Still laughing together.',
     tag: 'Just us',
@@ -33,7 +33,7 @@ const moments = [
     position: 'center 18%'
   },
   {
-    src: 'images/selfie.jpg',
+    src: 'images/selfie.webp',
     alt: 'A close-up selfie of Daddy and Mummy smiling together outdoors',
     caption: 'Caught in the moment.',
     tag: 'Real life',
@@ -41,7 +41,7 @@ const moments = [
     position: 'center 20%'
   },
   {
-    src: 'images/worship.jpg',
+    src: 'images/worship.webp',
     alt: 'Daddy worshipping with his family at church',
     caption: 'A heart full of praise.',
     tag: 'Faith',
@@ -58,24 +58,24 @@ const moments = [
     <div class="container-wide relative">
       <div class="grid gap-8 lg:grid-cols-[1.05fr_0.66fr] lg:items-end lg:gap-16">
         <div>
-          <p class="eyebrow reveal" data-reveal>
+          <p class="eyebrow">
             <span class="size-1.5 rounded-full bg-lime" aria-hidden="true" />
             A life in pictures
           </p>
-          <h2 id="moments-title" class="display reveal mt-6 text-[clamp(2.8rem,6vw,6.2rem)] leading-[0.94] text-white" data-reveal style="--reveal-delay: 80ms">
+          <h2 id="moments-title" class="display mt-6 text-[clamp(2.8rem,6vw,6.2rem)] leading-[0.94] text-white">
             Our favourite<br>
             <span class="serif text-lime">frames.</span>
           </h2>
         </div>
 
-        <div class="reveal lg:pb-2" data-reveal style="--reveal-delay: 160ms">
+        <div class="lg:pb-2">
           <p class="max-w-md text-[15px] leading-7 text-white/50 sm:text-base sm:leading-8">
             The big celebrations, the quiet Sundays, and all the beautiful in-between. A few moments from a lifetime of them.
           </p>
         </div>
       </div>
 
-      <div class="reveal mt-12 columns-1 gap-3.5 sm:columns-2 sm:gap-4 lg:mt-16 lg:columns-3" data-reveal style="--reveal-delay: 120ms">
+      <div class="mt-12 columns-1 gap-3.5 sm:columns-2 sm:gap-4 lg:mt-16 lg:columns-3">
         <figure
           v-for="moment in moments"
           :key="moment.src"
@@ -87,7 +87,7 @@ const moments = [
             :class="moment.aspect"
             :style="{ objectPosition: moment.position }"
             class="w-full object-cover"
-            loading="lazy"
+            loading="eager"
             decoding="async"
           >
           <figcaption class="gallery-caption">
@@ -102,7 +102,7 @@ const moments = [
         </figure>
       </div>
 
-      <div class="reveal mt-12 flex flex-col items-start justify-between gap-5 border-t border-white/10 pt-7 sm:flex-row sm:items-center" data-reveal>
+      <div class="mt-12 flex flex-col items-start justify-between gap-5 border-t border-white/10 pt-7 sm:flex-row sm:items-center">
         <p class="max-w-md font-serif text-[1.35rem] italic leading-snug text-white/55 sm:text-[1.55rem]">
           “A thousand moments, and still not enough frames.”
         </p>

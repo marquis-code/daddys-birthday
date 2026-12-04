@@ -42,12 +42,11 @@ function setCardStyles() {
     const stickyTop = Number.parseFloat(window.getComputedStyle(shell).top) || 80
     const nextTop = nextShell.getBoundingClientRect().top
     const progress = Math.min(1, Math.max(0, (window.innerHeight - nextTop) / (window.innerHeight - stickyTop)))
-    const scale = 1 - progress * 0.045
-    const lift = progress * -9
-    const rotate = progress * (index % 2 === 0 ? 0.35 : -0.35)
+    const scale = 1 - progress * 0.05
+    const lift = progress * -10
+    const rotate = progress * (index % 2 === 0 ? 0.45 : -0.45)
 
     card.style.transform = `translate3d(0, ${lift}px, 0) scale(${scale}) rotate(${rotate}deg)`
-    card.style.filter = `brightness(${1 - progress * 0.05})`
   })
 }
 
@@ -144,17 +143,17 @@ onBeforeUnmount(() => {
     <div class="container-wide relative">
       <div class="grid gap-8 lg:grid-cols-[1.1fr_0.62fr] lg:items-end lg:gap-16">
         <div>
-          <p class="eyebrow reveal" data-reveal>
+          <p class="eyebrow">
             <span class="size-1.5 rounded-full bg-lime" aria-hidden="true" />
             Five love letters, one very loved man
           </p>
-          <h2 id="wishes-title" class="display reveal mt-6 text-[clamp(2.8rem,6vw,6.2rem)] leading-[0.94] text-white" data-reveal style="--reveal-delay: 80ms">
+          <h2 id="wishes-title" class="display mt-6 text-[clamp(2.8rem,6vw,6.2rem)] leading-[0.94] text-white">
             The wish stack.<br>
             <span class="serif text-lime">Read them slowly.</span>
           </h2>
         </div>
 
-        <div class="reveal lg:pb-2" data-reveal style="--reveal-delay: 160ms">
+        <div class="lg:pb-2">
           <p class="max-w-md text-[15px] leading-7 text-white/50 sm:text-base sm:leading-8">
             Five voices. Five letters. One man who means the world to all of us. Scroll down and let each one land.
           </p>

@@ -34,7 +34,7 @@ export const wishes: Wish[] = [
     ],
     signature: 'Your Nkem.',
     signOff: 'With all my love,',
-    image: 'images/parents-looking.jpg',
+    image: 'images/parents-looking.webp',
     imageAlt: 'Nkem and Daddy in matching blue and white outfits, smiling at each other',
     imageCaption: 'My favourite view.',
     note: 'Boyfriend for life.'
@@ -53,7 +53,7 @@ export const wishes: Wish[] = [
     ],
     signature: 'Godfrey',
     signOff: 'With gratitude,',
-    image: 'images/dad-portrait.jpg',
+    image: 'images/dad-portrait.webp',
     imageAlt: 'Daddy in a crisp white outfit, smiling warmly at the camera',
     imageCaption: 'Strength, in its gentlest form.',
     note: 'Hard work. Patience. Guidance.'
@@ -72,7 +72,7 @@ export const wishes: Wish[] = [
     ],
     signature: 'Deedee',
     signOff: 'With so much love,',
-    image: 'images/family-trio.jpg',
+    image: 'images/family-trio.webp',
     imageAlt: 'Daddy with two of his daughters in matching blue outfits',
     imageCaption: 'His girls, always.',
     note: 'Our calm in every storm.'
@@ -91,7 +91,7 @@ export const wishes: Wish[] = [
     ],
     signature: 'Ada',
     signOff: 'With all my heart,',
-    image: 'images/graduation.jpg',
+    image: 'images/graduation.webp',
     imageAlt: 'Ada in her graduation gown with Daddy, holding a pink celebration cake',
     imageCaption: 'Proud Dad, prouder daughter.',
     note: 'To many more celebrations.'
@@ -111,7 +111,7 @@ export const wishes: Wish[] = [
     ],
     signature: 'Amaka',
     signOff: 'Your daughter,',
-    image: 'images/family-four.jpg',
+    image: 'images/family-four.webp',
     imageAlt: 'Daddy and Mummy with two of their daughters in matching royal blue outfits',
     imageCaption: 'Family, always.',
     note: 'Loved beyond measure.',

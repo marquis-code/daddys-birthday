@@ -66,4 +66,4 @@ Screenshots of the finished design are in [`preview`](preview).
 
 ## A note on the photos
 
-All photographs are the family's own and are stored locally in `public/images` — no external image services are used.
+All photographs are the family's own and are stored locally in `public/images` as optimized WebP files — no external image services are used. Images are eager-loaded so the page never reveals blank photo frames while scrolling.

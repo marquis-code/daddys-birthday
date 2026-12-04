@@ -152,8 +152,7 @@ onBeforeUnmount(() => {
 
     <div class="container-wide relative">
       <div
-        class="reveal relative overflow-hidden rounded-[2.25rem] bg-cream px-4 py-8 text-ink shadow-[0_45px_120px_-45px_rgba(0,0,0,0.9)] sm:rounded-[3rem] sm:px-8 sm:py-10 lg:px-14 lg:py-14"
-        data-reveal
+        class="relative overflow-hidden rounded-[2.25rem] bg-cream px-4 py-8 text-ink shadow-[0_45px_120px_-45px_rgba(0,0,0,0.9)] sm:rounded-[3rem] sm:px-8 sm:py-10 lg:px-14 lg:py-14"
       >
         <div class="pointer-events-none absolute inset-0 opacity-[0.08]" aria-hidden="true" style="background-image: radial-gradient(currentColor 0.8px, transparent 0.8px); background-size: 18px 18px;" />
         <div class="pointer-events-none absolute -right-20 -top-24 size-[24rem] rounded-full border border-ink/10" aria-hidden="true" />
@@ -236,13 +235,13 @@ onBeforeUnmount(() => {
               @keydown="onBoardKeydown"
             >
               <img
-                :src="'images/family-six.jpg'"
+                :src="'images/family-six.webp'"
                 alt="The whole family gathered around Daddy"
                 class="pointer-events-none absolute inset-0 h-full w-full object-cover"
                 draggable="false"
                 width="696"
                 height="685"
-                loading="lazy"
+                loading="eager"
                 decoding="async"
               >
               <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/30" aria-hidden="true" />
