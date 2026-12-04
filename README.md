@@ -26,11 +26,11 @@ pnpm generate
 
 ## Music
 
-The entry screen uses the official 30-second Apple Music preview of **“Happy Birthday” by Simi, Adekunle Gold & Deja** ([full song on YouTube](https://www.youtube.com/watch?v=XS4ZTYn_2EY)). Browsers block unmuted autoplay, so the site opens with a one-tap welcome card that starts the soundtrack and lets visitors enter.
+The entry screen streams the **full official “Happy Birthday” track by Simi, Adekunle Gold & Deja** through the official YouTube player ([official video](https://www.youtube.com/watch?v=XS4ZTYn_2EY)). Browsers block unmuted autoplay, so the site opens with a one-tap welcome card that starts the song and lets visitors enter. The floating mini player can pause, resume, replay, and open the official video.
 
 The **Crown the King** mini-game is a family-friendly spotting game with three attempts, a local best score, hints, keyboard support, and a confetti celebration on a successful crowning.
 
-To use a licensed audio file you own instead, place it in `public/audio/` and update `AUDIO_PREVIEW` in [`components/BirthdaySoundtrack.vue`](components/BirthdaySoundtrack.vue).
+To use a licensed audio file you own instead, place it in `public/audio/` and swap the YouTube player in [`components/BirthdaySoundtrack.vue`](components/BirthdaySoundtrack.vue) for an audio element.
 
 ## Make it yours
 

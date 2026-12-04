@@ -1,59 +1,273 @@
 <script setup lang="ts">
 const emit = defineEmits<{ celebrate: [] }>()
 
-const AUDIO_PREVIEW = 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/66/f3/cb/66f3cb3e-9c63-55f6-7280-b715d4a523dc/mzaf_7368096523019943135.plus.aac.p.m4a'
+const VIDEO_ID = 'XS4ZTYn_2EY'
 const FULL_SONG_URL = 'https://www.youtube.com/watch?v=XS4ZTYn_2EY'
 const SONG_TITLE = 'Happy Birthday'
 const SONG_ARTISTS = 'Simi · Adekunle Gold · Deja'
 
-const audioEl = ref<HTMLAudioElement | null>(null)
+type YouTubePlayer = {
+  playVideo: () => void
+  pauseVideo: () => void
+  seekTo: (seconds: number, allowSeekAhead: boolean) => void
+  mute: () => void
+  unMute: () => void
+  isMuted: () => boolean
+  setVolume: (volume: number) => void
+  getPlayerState: () => number
+  getCurrentTime: () => number
+  getDuration: () => number
+  destroy: () => void
+}
+
+type YouTubeApi = {
+  Player: new (element: string | HTMLElement, options: Record<string, unknown>) => YouTubePlayer
+}
+
+type YouTubeWindow = Window & {
+  YT?: YouTubeApi
+  onYouTubeIframeAPIReady?: () => void
+}
+
+const youtubeHost = ref<HTMLDivElement | null>(null)
 const gateRef = ref<HTMLElement | null>(null)
 const enterButton = ref<HTMLButtonElement | null>(null)
 const gateOpen = ref(true)
+const player = shallowRef<YouTubePlayer | null>(null)
+const playerReady = ref(false)
 const isPlaying = ref(false)
+const isEnded = ref(false)
+const isStarting = ref(false)
 const progress = ref(0)
+const currentTime = ref(0)
+const duration = ref(0)
 const gateError = ref('')
 const playerNotice = ref('')
+
 let previousOverflow = ''
 let closeTimer: ReturnType<typeof setTimeout> | undefined
+let progressTimer: ReturnType<typeof setInterval> | undefined
+let setupStarted = false
+let setupPromise: Promise<boolean> | null = null
+let resolveReady: ((ready: boolean) => void) | null = null
+let pendingEntry = false
+let apiPromise: Promise<YouTubeApi> | null = null
 
 const progressStyle = computed(() => ({ width: `${progress.value}%` }))
+const playLabel = computed(() => {
+  if (isPlaying.value) return 'Pause the birthday song'
+  if (isEnded.value) return 'Replay the birthday song'
+  return 'Play the birthday song'
+})
 
-function updateProgress() {
-  const audio = audioEl.value
-  if (!audio || !audio.duration || Number.isNaN(audio.duration)) {
-    progress.value = 0
-    return
-  }
-  progress.value = Math.min(100, (audio.currentTime / audio.duration) * 100)
+function loadYouTubeApi(): Promise<YouTubeApi> {
+  if (apiPromise) return apiPromise
+
+  apiPromise = new Promise<YouTubeApi>((resolve, reject) => {
+    const win = window as YouTubeWindow
+    if (win.YT?.Player) {
+      resolve(win.YT)
+      return
+    }
+
+    const previousCallback = win.onYouTubeIframeAPIReady
+    win.onYouTubeIframeAPIReady = () => {
+      previousCallback?.()
+      if (win.YT?.Player) resolve(win.YT)
+      else reject(new Error('YouTube API loaded without a player constructor'))
+    }
+
+    let script = document.querySelector<HTMLScriptElement>('script[data-birthday-yt-api]')
+    if (!script) {
+      script = document.createElement('script')
+      script.src = 'https://www.youtube.com/iframe_api'
+      script.async = true
+      script.dataset.birthdayYtApi = 'true'
+      script.addEventListener('error', () => {
+        apiPromise = null
+        reject(new Error('Could not load the YouTube player API'))
+      }, { once: true })
+      document.head.appendChild(script)
+    }
+  })
+
+  return apiPromise
 }
 
-async function playAudio() {
-  const audio = audioEl.value
-  if (!audio) return false
+function startProgressLoop() {
+  if (progressTimer) clearInterval(progressTimer)
+
+  progressTimer = setInterval(() => {
+    const yt = player.value
+    if (!yt || !playerReady.value) return
+
+    try {
+      const total = yt.getDuration()
+      const current = yt.getCurrentTime()
+      if (Number.isFinite(total) && total > 0) duration.value = total
+      if (Number.isFinite(current) && current >= 0) currentTime.value = current
+      progress.value = duration.value > 0
+        ? Math.min(100, (currentTime.value / duration.value) * 100)
+        : 0
+    } catch {
+      // The iframe can briefly be unavailable while it initialises.
+    }
+  }, 500)
+}
+
+function setupPlayer(): Promise<boolean> {
+  if (setupPromise) return setupPromise
+
+  setupStarted = true
+  setupPromise = new Promise<boolean>((resolve) => {
+    resolveReady = resolve
+  })
+
+  loadYouTubeApi()
+    .then(async (YT) => {
+      await nextTick()
+      if (!youtubeHost.value) {
+        resolveReady?.(false)
+        return
+      }
+
+      const readyTimeout = setTimeout(() => resolveReady?.(false), 12000)
+
+      player.value = new YT.Player(youtubeHost.value, {
+        videoId: VIDEO_ID,
+        width: 240,
+        height: 135,
+        playerVars: {
+          autoplay: 0,
+          controls: 0,
+          disablekb: 1,
+          fs: 0,
+          playsinline: 1,
+          rel: 0,
+          modestbranding: 1,
+          origin: window.location.origin
+        },
+        events: {
+          onReady: (event: { target: YouTubePlayer }) => {
+            clearTimeout(readyTimeout)
+            playerReady.value = true
+            event.target.setVolume(55)
+            event.target.unMute()
+            startProgressLoop()
+            resolveReady?.(true)
+            resolveReady = null
+          },
+          onStateChange: (event: { data: number }) => {
+            if (event.data === 1 || event.data === 3) {
+              isPlaying.value = true
+              if (event.data === 1) isEnded.value = false
+              playerNotice.value = ''
+              if (gateOpen.value && pendingEntry) {
+                pendingEntry = false
+                closeGate(true)
+              }
+            } else if (event.data === 2) {
+              isPlaying.value = false
+            } else if (event.data === 0) {
+              isPlaying.value = false
+              isEnded.value = true
+              progress.value = 100
+              currentTime.value = duration.value
+            }
+          },
+          onError: () => {
+            playerNotice.value = 'The full song could not play here. Open it on YouTube instead.'
+            gateError.value = 'The music player hit a snag. Try again, or enter quietly and use the YouTube link.'
+            resolveReady?.(false)
+            resolveReady = null
+          }
+        }
+      })
+    })
+    .catch(() => {
+      gateError.value = 'The music player could not load. You can still come in and open the song on YouTube.'
+      playerNotice.value = 'Player unavailable — open the full song on YouTube.'
+      resolveReady?.(false)
+      resolveReady = null
+    })
+
+  return setupPromise
+}
+
+function ensurePlayerReady(): Promise<boolean> {
+  if (playerReady.value) return Promise.resolve(true)
+  if (!setupStarted) setupPlayer()
+  if (!setupPromise) return Promise.resolve(false)
+
+  return Promise.race([
+    setupPromise,
+    new Promise<boolean>((resolve) => setTimeout(() => resolve(false), 15000))
+  ])
+}
+
+function wait(milliseconds: number) {
+  return new Promise((resolve) => setTimeout(resolve, milliseconds))
+}
+
+async function startPlayback(): Promise<boolean> {
+  const yt = player.value
+  if (!yt) return false
+
   try {
-    audio.volume = 0.55
-    await audio.play()
-    playerNotice.value = ''
-    return true
+    if (isEnded.value) {
+      yt.seekTo(0, true)
+      isEnded.value = false
+    }
+    yt.unMute()
+    yt.setVolume(55)
+    yt.playVideo()
   } catch {
     return false
   }
+
+  for (let attempt = 0; attempt < 10; attempt += 1) {
+    await wait(300)
+    try {
+      const state = yt.getPlayerState()
+      if (state === 1 || state === 3) return true
+      if (state === 2) return false
+    } catch {
+      // Keep trying while the player warms up.
+    }
+  }
+
+  return false
 }
 
 async function enterWithMusic() {
-  gateError.value = ''
-  const started = await playAudio()
+  if (isStarting.value) return
 
-  if (!started) {
-    gateError.value = 'The music needs one more tap. Try again, or come in quietly.'
+  isStarting.value = true
+  pendingEntry = true
+  gateError.value = ''
+  playerNotice.value = ''
+
+  const ready = await ensurePlayerReady()
+  if (!ready) {
+    isStarting.value = false
+    pendingEntry = false
     return
   }
 
-  closeGate(true)
+  const started = await startPlayback()
+  isStarting.value = false
+
+  if (started) {
+    pendingEntry = false
+    closeGate(true)
+  } else {
+    gateError.value = 'Playback was blocked or is still buffering. Tap again, or open the full song on YouTube.'
+  }
 }
 
 function enterQuietly() {
+  pendingEntry = false
+  if (playerReady.value) player.value?.pauseVideo()
   closeGate(false)
 }
 
@@ -81,20 +295,23 @@ function closeGate(withConfetti: boolean) {
 }
 
 async function togglePlayback() {
-  const audio = audioEl.value
-  if (!audio) return
-
-  if (audio.paused) {
-    const started = await playAudio()
-    if (!started) playerNotice.value = 'Tap play once more to start the music.'
-  } else {
-    audio.pause()
+  if (!playerReady.value) {
+    const ready = await ensurePlayerReady()
+    if (!ready) {
+      playerNotice.value = 'The player is not ready — open the full song on YouTube.'
+      return
+    }
   }
-}
 
-function onAudioError() {
-  gateError.value = 'The soundtrack could not load, but the celebration can still go on.'
-  playerNotice.value = 'Soundtrack unavailable — open the full song instead.'
+  if (isPlaying.value) {
+    player.value?.pauseVideo()
+    return
+  }
+
+  const started = await startPlayback()
+  if (!started) {
+    playerNotice.value = 'Tap play once more, or open the song on YouTube.'
+  }
 }
 
 function onKeydown(event: KeyboardEvent) {
@@ -132,15 +349,19 @@ onMounted(async () => {
   await nextTick()
   enterButton.value?.focus()
 
-  // Try unmuted autoplay first. Most browsers will block this until a tap,
-  // which is exactly why the sound-on welcome card is here.
-  const started = await playAudio()
-  if (started) closeGate(true)
+  // Warm the official YouTube player up while the welcome card is visible.
+  void setupPlayer()
 })
 
 onBeforeUnmount(() => {
   window.removeEventListener('keydown', onKeydown)
   if (closeTimer) clearTimeout(closeTimer)
+  if (progressTimer) clearInterval(progressTimer)
+  try {
+    player.value?.destroy()
+  } catch {
+    // The iframe may already have been removed by the browser.
+  }
   if (gateOpen.value) {
     document.body.style.overflow = previousOverflow
     setPageInert(false)
@@ -150,19 +371,9 @@ onBeforeUnmount(() => {
 
 <template>
   <div>
-    <audio
-      ref="audioEl"
-      class="sr-only"
-      preload="auto"
-      loop
-      :src="AUDIO_PREVIEW"
-      @play="isPlaying = true"
-      @pause="isPlaying = false"
-      @ended="isPlaying = false"
-      @timeupdate="updateProgress"
-      @durationchange="updateProgress"
-      @error="onAudioError"
-    />
+    <div class="youtube-audio-host" aria-hidden="true">
+      <div ref="youtubeHost" />
+    </div>
 
     <Teleport to="body">
       <Transition name="gate">
@@ -207,7 +418,7 @@ onBeforeUnmount(() => {
               </h2>
 
               <p id="sound-gate-description" class="mx-auto mt-5 max-w-sm text-[13px] leading-6 text-white/50 sm:text-sm sm:leading-7">
-                A little soundtrack for the birthday king. Browsers need one tap before the music can play.
+                The full official track for the birthday king. Browsers need one tap before the music can play.
               </p>
 
               <div class="glass-panel mx-auto mt-7 rounded-[1.6rem] p-2 sm:max-w-md">
@@ -220,15 +431,16 @@ onBeforeUnmount(() => {
                     <p class="truncate text-[10px] text-white/42">{{ SONG_ARTISTS }}</p>
                   </div>
                   <span class="rounded-full border border-white/10 px-2.5 py-1 text-[7px] font-bold uppercase tracking-[0.14em] text-white/35 sm:text-[8px]">
-                    Official preview
+                    Full track
                   </span>
                 </div>
 
-                <button ref="enterButton" type="button" class="btn btn-lime w-full" @click="enterWithMusic">
-                  <svg viewBox="0 0 20 20" class="size-4" fill="currentColor" aria-hidden="true">
+                <button ref="enterButton" type="button" class="btn btn-lime w-full" :disabled="isStarting" @click="enterWithMusic">
+                  <svg v-if="!isStarting" viewBox="0 0 20 20" class="size-4" fill="currentColor" aria-hidden="true">
                     <path d="M6.8 4.6a1 1 0 0 1 1.5-.86l8.1 5.4a1 1 0 0 1 0 1.72l-8.1 5.4a1 1 0 0 1-1.5-.86V4.6Z" />
                   </svg>
-                  Play the song &amp; enter
+                  <span v-else class="size-4 animate-spin rounded-full border-2 border-ink/25 border-t-ink" aria-hidden="true" />
+                  {{ isStarting ? 'Starting the full song…' : 'Play the full song & enter' }}
                 </button>
 
                 <button
@@ -248,7 +460,7 @@ onBeforeUnmount(() => {
                 rel="noopener noreferrer"
                 class="mt-5 inline-flex items-center gap-2 text-[9px] font-semibold uppercase tracking-[0.17em] text-white/30 transition-colors hover:text-lime"
               >
-                Listen to the full song on YouTube
+                Open the full song on YouTube
                 <span aria-hidden="true">↗</span>
               </a>
             </div>
@@ -265,7 +477,7 @@ onBeforeUnmount(() => {
             <button
               type="button"
               class="relative grid size-11 shrink-0 place-items-center overflow-hidden rounded-full bg-ink ring-1 ring-white/15"
-              :aria-label="isPlaying ? 'Pause the birthday song' : 'Play the birthday song'"
+              :aria-label="playLabel"
               @click="togglePlayback"
             >
               <span class="vinyl-disc absolute inset-0" :class="{ 'is-spinning': isPlaying }" aria-hidden="true">
@@ -279,7 +491,14 @@ onBeforeUnmount(() => {
               <p class="mt-0.5 truncate text-[9px] leading-tight text-white/40">
                 {{ playerNotice || SONG_ARTISTS }}
               </p>
-              <div class="mt-1.5 h-px w-full overflow-hidden rounded-full bg-white/12">
+              <div
+                class="mt-1.5 h-0.5 w-full overflow-hidden rounded-full bg-white/12"
+                role="progressbar"
+                aria-label="Happy Birthday song progress"
+                :aria-valuemin="0"
+                :aria-valuemax="Math.round(duration)"
+                :aria-valuenow="Math.round(currentTime)"
+              >
                 <div class="h-full rounded-full bg-lime transition-[width] duration-500" :style="progressStyle" />
               </div>
             </div>
@@ -287,7 +506,7 @@ onBeforeUnmount(() => {
             <button
               type="button"
               class="grid size-8 shrink-0 place-items-center rounded-full border border-white/10 text-white/65 transition-colors hover:bg-white/10 hover:text-white"
-              :aria-label="isPlaying ? 'Pause the birthday song' : 'Play the birthday song'"
+              :aria-label="playLabel"
               @click="togglePlayback"
             >
               <svg v-if="isPlaying" viewBox="0 0 20 20" class="size-3.5" fill="currentColor" aria-hidden="true">
@@ -304,7 +523,7 @@ onBeforeUnmount(() => {
               target="_blank"
               rel="noopener noreferrer"
               class="grid size-8 shrink-0 place-items-center rounded-full border border-white/10 text-white/45 transition-colors hover:bg-white/10 hover:text-lime"
-              aria-label="Listen to the full song on YouTube"
+              aria-label="Open the full song on YouTube"
               title="Full song on YouTube"
             >
               <svg viewBox="0 0 20 20" class="size-3.5" fill="none" aria-hidden="true">
@@ -319,6 +538,22 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
+.youtube-audio-host {
+  position: fixed;
+  left: -10000px;
+  top: 0;
+  width: 240px;
+  height: 135px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.youtube-audio-host > div {
+  width: 100%;
+  height: 100%;
+}
+
 .vinyl-disc {
   background: repeating-radial-gradient(circle at center, #20231b 0 1.5px, #0a0b09 1.5px 4px);
 }
