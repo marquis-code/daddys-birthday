@@ -1,10 +1,10 @@
 <script setup lang="ts">
 const emit = defineEmits<{ celebrate: [] }>()
 
-const VIDEO_ID = 'XS4ZTYn_2EY'
-const FULL_SONG_URL = 'https://www.youtube.com/watch?v=XS4ZTYn_2EY'
-const SONG_TITLE = 'Happy Birthday'
-const SONG_ARTISTS = 'Simi · Adekunle Gold · Deja'
+const VIDEO_ID = 'IiNZeHV0an4'
+const FULL_SONG_URL = 'https://www.youtube.com/watch?v=IiNZeHV0an4'
+const SONG_TITLE = 'Birthday Prayer'
+const SONG_ARTISTS = 'Godswill James'
 
 type YouTubePlayer = {
   playVideo: () => void
@@ -502,7 +502,7 @@ onBeforeUnmount(() => {
               <div
                 class="mt-1.5 h-0.5 w-full overflow-hidden rounded-full bg-ink/10"
                 role="progressbar"
-                aria-label="Happy Birthday song progress"
+                aria-label="Birthday Prayer song progress"
                 :aria-valuemin="0"
                 :aria-valuemax="Math.round(duration)"
                 :aria-valuenow="Math.round(currentTime)"

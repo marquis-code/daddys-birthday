@@ -26,7 +26,7 @@ pnpm generate
 
 ## Music
 
-The entry screen streams the **full official “Happy Birthday” track by Simi, Adekunle Gold & Deja** through the official YouTube player ([official video](https://www.youtube.com/watch?v=XS4ZTYn_2EY)). Browsers block unmuted autoplay, so the site opens with a one-tap welcome card that starts the song and lets visitors enter. The mini player can pause, resume, replay, and open the official video; on phones it collapses to a small vinyl button so it does not cover the cards.
+The entry screen streams **“Birthday Prayer” by Godswill James** through the official YouTube player ([official video](https://www.youtube.com/watch?v=IiNZeHV0an4)). Browsers block unmuted autoplay, so the site opens with a one-tap welcome card that starts the song and lets visitors enter. The mini player can pause, resume, replay, and open the official video; on phones it collapses to a small vinyl button so it does not cover the cards.
 
 The **Crown the King** mini-game is a family-friendly spotting game with three attempts, a local best score, hints, keyboard support, and a confetti celebration on a successful crowning.
 
