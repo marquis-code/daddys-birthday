@@ -551,6 +551,29 @@
   }
 }
 
+
+
+/* The sixth wish is the longest compact card; tighten it just enough to fit a phone card. */
+@media (max-width: 1023px) and (min-height: 701px) {
+  .wish-card--cobalt .wish-body {
+    font-size: 15.5px;
+    line-height: 1.65;
+  }
+
+  .wish-card--cobalt .wish-signoff {
+    padding-top: 0.75rem;
+  }
+}
+
+
+/* Keep signatures clear of the floating music control on phones. */
+@media (max-width: 1023px) {
+  .deck-page--wish .wish-signoff > div {
+    margin-left: auto;
+    text-align: right;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

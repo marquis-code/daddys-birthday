@@ -116,5 +116,26 @@ export const wishes: Wish[] = [
     imageCaption: 'Proud Dad, prouder daughter.',
     note: 'To many more celebrations.',
     compact: true
+  },
+  {
+    id: 'goodluck',
+    from: 'Goodluck',
+    relation: 'Your son',
+    theme: 'cobalt',
+    kicker: 'A birthday prayer from your son',
+    title: 'Happy Birthday,',
+    titleAccent: 'Dad.',
+    paragraphs: [
+      'Happy Birthday, Dad! ❤️',
+      'I pray that God continues to bless you with long life, good health, peace, happiness and endless joy. Thank you for all your sacrifices, love, care and everything you do for our family. May God continue to strengthen you, guide your steps and bless the work of your hands. May this new year of your life bring you greater achievements, answered prayers and countless reasons to smile.',
+      'I am truly grateful to have you as my father. May you continue to enjoy the fruits of your labour and may God’s protection never depart from you. I love you, Dad. Happy Birthday once again! ❤️'
+    ],
+    signature: 'Goodluck aka Goodyboy',
+    signOff: 'With all my love,',
+    image: 'images/family-six.webp',
+    imageAlt: 'Daddy and Mummy with their children in white and royal blue outfits',
+    imageCaption: 'Our family, together.',
+    note: 'Grateful for you, Dad.',
+    compact: true
   }
 ]

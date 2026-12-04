@@ -131,21 +131,21 @@ useHead({
       </div>
 
       <div id="game" class="deck-anchor" aria-hidden="true" />
-      <div class="deck-page deck-page--paper" :style="{ '--deck-index': 7 }">
+      <div class="deck-page deck-page--paper" :style="{ '--deck-index': 8 }">
         <div class="deck-scroll" tabindex="0" role="region" aria-label="The crown game">
           <GameSection @celebrate="celebrate" />
         </div>
       </div>
 
       <div id="moments" class="deck-anchor" aria-hidden="true" />
-      <div class="deck-page deck-page--paper" :style="{ '--deck-index': 8 }">
+      <div class="deck-page deck-page--paper" :style="{ '--deck-index': 9 }">
         <div class="deck-scroll" tabindex="0" role="region" aria-label="Family photo gallery">
           <MomentsSection />
         </div>
       </div>
 
       <div id="finale" class="deck-anchor" aria-hidden="true" />
-      <div class="deck-page deck-page--paper" :style="{ '--deck-index': 9 }">
+      <div class="deck-page deck-page--paper" :style="{ '--deck-index': 10 }">
         <div class="deck-scroll" tabindex="0" role="region" aria-label="Finale">
           <FinaleSection @wish="openWish" />
         </div>

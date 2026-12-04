@@ -60,7 +60,7 @@ const family = [
           </div>
 
           <p class="mt-4 text-[11px] font-medium uppercase tracking-[0.13em] text-ink/60 sm:text-[12px]">
-            From Nkem, Godfrey, David, Ada &amp; Amaka
+            From Nkem, Godfrey, David, Ada, Amaka &amp; Goodluck
           </p>
 
           <a href="#letter" class="mt-4 hidden items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.13em] text-ink/55 transition-colors hover:text-royal sm:inline-flex">

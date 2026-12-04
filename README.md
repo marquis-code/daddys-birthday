@@ -1,6 +1,6 @@
 # For Daddy — a family birthday love letter
 
-A one-page birthday website built with **Nuxt 3** and **Tailwind CSS**. It is built as a full-screen card deck: a cinematic hero, an editorial family letter, five individual wish cards, a **Crown the King** mini-game, an interactive fanned photo gallery, and a navy finale. A soundtrack entry screen, music player, and confetti birthday-wish modal sit over the deck. The palette is intentionally restrained — warm ivory, deep navy and muted blue — with larger body copy and higher-contrast secondary text for comfortable reading.
+A one-page birthday website built with **Nuxt 3** and **Tailwind CSS**. It is built as a full-screen card deck: a cinematic hero, an editorial family letter, six individual wish cards, a **Crown the King** mini-game, an interactive fanned photo gallery, and a navy finale. A soundtrack entry screen, music player, and confetti birthday-wish modal sit over the deck. The palette is intentionally restrained — warm ivory, deep navy and muted blue — with larger body copy and higher-contrast secondary text for comfortable reading.
 
 ## Run locally
 
@@ -34,7 +34,7 @@ To use a licensed audio file you own instead, place it in `public/audio/` and sw
 
 ## Make it yours
 
-- **The five messages:** edit [`data/wishes.ts`](data/wishes.ts)
+- **The six messages:** edit [`data/wishes.ts`](data/wishes.ts)
 - **The crown game:** edit [`components/GameSection.vue`](components/GameSection.vue)
 - **The fanned photo gallery:** edit [`components/MomentsSection.vue`](components/MomentsSection.vue)
 - **Soundtrack and mini player:** edit [`components/BirthdaySoundtrack.vue`](components/BirthdaySoundtrack.vue)
@@ -45,9 +45,9 @@ To use a licensed audio file you own instead, place it in `public/audio/` and sw
 
 ## The page deck
 
-The site is one continuous deck of ten full-screen cards: the hero, the letter, five wishes, the game, the gallery, and the finale. Each card sticks just below the floating navigation while the next one slides over it. In-page links and buttons jump directly to the matching card.
+The site is one continuous deck of eleven full-screen cards: the hero, the letter, six wishes, the game, the gallery, and the finale. Each card sticks just below the floating navigation while the next one slides over it. In-page links and buttons jump directly to the matching card.
 
-The hero, wishes, and gallery fit their cards at every tested size. On shorter screens, the letter and game pages scroll inside their card, and the finale does the same on very short screens, so the deck stays intact without clipping the larger type. All motion respects `prefers-reduced-motion`.
+The hero, wishes, and gallery fit their cards at standard desktop and phone sizes. On shorter screens, the longer pages — the letter, the game, the longest wish, and the finale — scroll inside their card, so the deck stays intact without clipping the larger type. All motion respects `prefers-reduced-motion`.
 
 ![The full-page hero card](preview/desktop.jpg)
 

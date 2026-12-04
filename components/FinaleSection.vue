@@ -6,7 +6,8 @@ const family = [
   { name: 'Godfrey', role: 'Son' },
   { name: 'David', role: 'Son' },
   { name: 'Ada', role: 'Daughter' },
-  { name: 'Amaka', role: 'Daughter' }
+  { name: 'Amaka', role: 'Daughter' },
+  { name: 'Goodluck', role: 'Son' }
 ]
 </script>
 
