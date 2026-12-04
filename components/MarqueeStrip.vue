@@ -10,7 +10,7 @@ const words = [
 </script>
 
 <template>
-  <section class="relative overflow-hidden border-y border-ink/10 bg-lime py-4 text-ink sm:py-5" aria-label="A birthday message from the family">
+  <section class="relative overflow-hidden border-y border-royal bg-royal py-4 text-white sm:py-5" aria-label="A birthday message from the family">
     <p class="sr-only">Happy birthday, Daddy. Our forever hero. Husband, father, safe place. Loved beyond words.</p>
     <div class="marquee" aria-hidden="true">
       <div class="marquee-track">

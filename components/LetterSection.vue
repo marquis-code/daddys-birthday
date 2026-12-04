@@ -1,15 +1,15 @@
 <template>
   <section id="letter" class="relative overflow-hidden py-24 sm:py-28 lg:py-36" aria-labelledby="letter-title">
-    <div class="pointer-events-none absolute -left-48 top-1/3 size-[28rem] rounded-full bg-lime/[0.055] blur-[110px]" aria-hidden="true" />
+    <div class="pointer-events-none absolute -left-48 top-1/3 size-[28rem] rounded-full bg-royal/[0.055] blur-[110px]" aria-hidden="true" />
 
     <div class="container-wide relative">
       <div class="grid items-center gap-16 lg:grid-cols-12 lg:gap-16 xl:gap-24">
         <div class="lg:col-span-5">
           <div class="relative mx-auto max-w-[420px] lg:mx-0">
-            <div class="pointer-events-none absolute -inset-5 rotate-3 rounded-[2.8rem] border border-lime/15" aria-hidden="true" />
-            <div class="pointer-events-none absolute -inset-1 -rotate-1 rounded-[2.5rem] bg-lime/[0.06] blur-2xl" aria-hidden="true" />
+            <div class="pointer-events-none absolute -inset-5 rotate-3 rounded-[2.8rem] border border-royal/15" aria-hidden="true" />
+            <div class="pointer-events-none absolute -inset-1 -rotate-1 rounded-[2.5rem] bg-royal/[0.06] blur-2xl" aria-hidden="true" />
 
-            <figure class="relative -rotate-[2.5deg] rounded-[1.9rem] bg-cream p-3 shadow-[0_40px_100px_-32px_rgba(0,0,0,0.9)] sm:rounded-[2.2rem]">
+            <figure class="relative -rotate-[2.5deg] rounded-[1.9rem] bg-cream p-3 shadow-[0_40px_100px_-45px_rgba(11,23,54,0.35)] sm:rounded-[2.2rem]">
               <div class="overflow-hidden rounded-[1.3rem] sm:rounded-[1.5rem]">
                 <img
                   :src="'images/dad-portrait.webp'"
@@ -27,10 +27,10 @@
               </figcaption>
             </figure>
 
-            <span class="absolute -right-3 top-8 rotate-6 rounded-full bg-lime px-4 py-2.5 text-[9px] font-extrabold uppercase tracking-[0.14em] text-ink shadow-xl sm:-right-5 sm:px-5" aria-hidden="true">
+            <span class="absolute -right-3 top-8 rotate-6 rounded-full bg-royal px-4 py-2.5 text-[9px] font-extrabold uppercase tracking-[0.14em] text-white shadow-xl sm:-right-5 sm:px-5" aria-hidden="true">
               Est. with love
             </span>
-            <span class="absolute -bottom-5 -left-3 -rotate-6 rounded-full border border-white/10 bg-ink-soft/95 px-4 py-2.5 text-[9px] font-semibold uppercase tracking-[0.16em] text-white/55 shadow-xl backdrop-blur-md sm:-left-5" aria-hidden="true">
+            <span class="absolute -bottom-5 -left-3 -rotate-6 rounded-full border border-ink/10 bg-white/90 px-4 py-2.5 text-[9px] font-semibold uppercase tracking-[0.16em] text-ink/50 shadow-xl backdrop-blur-md sm:-left-5" aria-hidden="true">
               One of a kind
             </span>
           </div>
@@ -38,16 +38,16 @@
 
         <div class="lg:col-span-7">
           <p class="eyebrow">
-            <span class="size-1.5 rounded-full bg-lime" aria-hidden="true" />
+            <span class="size-1.5 rounded-full bg-royal" aria-hidden="true" />
             For the man who gives everything
           </p>
 
-          <h2 id="letter-title" class="display mt-6 text-balance text-[clamp(2.65rem,5.2vw,5.1rem)] leading-[0.96] text-white">
+          <h2 id="letter-title" class="display mt-6 text-balance text-[clamp(2.65rem,5.2vw,5.1rem)] leading-[0.96] text-ink">
             You gave us roots.<br>
-            <span class="serif text-lime">Then you gave us wings.</span>
+            <span class="serif text-royal">Then you gave us wings.</span>
           </h2>
 
-          <div class="mt-7 max-w-2xl space-y-5 text-[15px] leading-7 text-white/55 sm:text-base sm:leading-8">
+          <div class="mt-7 max-w-2xl space-y-5 text-[15px] leading-7 text-ink/60 sm:text-base sm:leading-8">
             <p>
               Everything we know about love, we learned from watching you. The way you show up, the way you keep going, and the way you make every single one of us feel seen.
             </p>
@@ -56,24 +56,24 @@
             </p>
           </div>
 
-          <blockquote class="mt-9 border-l border-lime/60 pl-5 sm:pl-6">
-            <p class="max-w-xl font-serif text-[1.6rem] italic leading-[1.2] tracking-[-0.02em] text-cream sm:text-[2rem]">
+          <blockquote class="mt-9 border-l border-royal/60 pl-5 sm:pl-6">
+            <p class="max-w-xl font-serif text-[1.6rem] italic leading-[1.2] tracking-[-0.02em] text-ink sm:text-[2rem]">
               “Some fathers build houses. You built a home.”
             </p>
           </blockquote>
 
-          <div class="mt-10 grid max-w-xl grid-cols-3 gap-3 border-t border-white/10 pt-7 sm:gap-6">
+          <div class="mt-10 grid max-w-xl grid-cols-3 gap-3 border-t border-ink/10 pt-7 sm:gap-6">
             <div>
-              <span class="font-serif text-2xl italic text-lime sm:text-3xl">01</span>
-              <p class="mt-2 text-[10px] font-semibold uppercase tracking-[0.17em] text-white/45 sm:text-[11px]">Strength</p>
+              <span class="font-serif text-2xl italic text-royal sm:text-3xl">01</span>
+              <p class="mt-2 text-[10px] font-semibold uppercase tracking-[0.17em] text-ink/45 sm:text-[11px]">Strength</p>
             </div>
             <div>
-              <span class="font-serif text-2xl italic text-lime sm:text-3xl">02</span>
-              <p class="mt-2 text-[10px] font-semibold uppercase tracking-[0.17em] text-white/45 sm:text-[11px]">Patience</p>
+              <span class="font-serif text-2xl italic text-royal sm:text-3xl">02</span>
+              <p class="mt-2 text-[10px] font-semibold uppercase tracking-[0.17em] text-ink/45 sm:text-[11px]">Patience</p>
             </div>
             <div>
-              <span class="font-serif text-2xl italic text-lime sm:text-3xl">03</span>
-              <p class="mt-2 text-[10px] font-semibold uppercase tracking-[0.17em] text-white/45 sm:text-[11px]">Guidance</p>
+              <span class="font-serif text-2xl italic text-royal sm:text-3xl">03</span>
+              <p class="mt-2 text-[10px] font-semibold uppercase tracking-[0.17em] text-ink/45 sm:text-[11px]">Guidance</p>
             </div>
           </div>
         </div>

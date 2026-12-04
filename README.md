@@ -1,6 +1,6 @@
 # For Daddy — a family birthday love letter
 
-A one-page birthday website built with **Nuxt 3** and **Tailwind CSS**. It includes a cinematic dark/lime hero, an editorial family letter, a sticky stacked-card scroll experience for the five messages, a **Crown the King** mini-game, a soundtrack entry screen and music player, a photo gallery, and a confetti birthday-wish modal.
+A one-page birthday website built with **Nuxt 3** and **Tailwind CSS**. It includes a cinematic white and royal-blue hero, an editorial family letter, a sticky stacked-card scroll experience for the five messages, a **Crown the King** mini-game, a soundtrack entry screen and music player, a photo gallery, and a confetti birthday-wish modal.
 
 ## Run locally
 

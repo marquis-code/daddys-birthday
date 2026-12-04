@@ -144,24 +144,24 @@ onBeforeUnmount(() => {
       <div class="grid gap-8 lg:grid-cols-[1.1fr_0.62fr] lg:items-end lg:gap-16">
         <div>
           <p class="eyebrow">
-            <span class="size-1.5 rounded-full bg-lime" aria-hidden="true" />
+            <span class="size-1.5 rounded-full bg-royal" aria-hidden="true" />
             Five love letters, one very loved man
           </p>
-          <h2 id="wishes-title" class="display mt-6 text-[clamp(2.8rem,6vw,6.2rem)] leading-[0.94] text-white">
+          <h2 id="wishes-title" class="display mt-6 text-[clamp(2.8rem,6vw,6.2rem)] leading-[0.94] text-ink">
             The wish stack.<br>
-            <span class="serif text-lime">Read them slowly.</span>
+            <span class="serif text-royal">Read them slowly.</span>
           </h2>
         </div>
 
         <div class="lg:pb-2">
-          <p class="max-w-md text-[15px] leading-7 text-white/50 sm:text-base sm:leading-8">
+          <p class="max-w-md text-[15px] leading-7 text-ink/60 sm:text-base sm:leading-8">
             Five voices. Five letters. One man who means the world to all of us. Scroll down and let each one land.
           </p>
-          <div class="mt-6 inline-flex items-center gap-3 rounded-full border border-white/10 px-4 py-2.5 text-[9px] font-semibold uppercase tracking-[0.18em] text-white/40">
+          <div class="mt-6 inline-flex items-center gap-3 rounded-full border border-ink/10 px-4 py-2.5 text-[9px] font-semibold uppercase tracking-[0.18em] text-ink/45">
             <span class="flex items-center gap-1" aria-hidden="true">
-              <span class="size-1 rounded-full bg-lime" />
-              <span class="size-1 rounded-full bg-lime/60" />
-              <span class="size-1 rounded-full bg-lime/30" />
+              <span class="size-1 rounded-full bg-royal" />
+              <span class="size-1 rounded-full bg-royal/60" />
+              <span class="size-1 rounded-full bg-royal/30" />
             </span>
             Best enjoyed with a full heart
           </div>
@@ -179,11 +179,11 @@ onBeforeUnmount(() => {
         </div>
       </div>
 
-      <a href="#game" class="group flex items-center justify-center gap-3 pt-16 text-[9px] font-semibold uppercase tracking-[0.2em] text-white/35 transition-colors hover:text-lime sm:gap-4 sm:pt-20">
-        <span class="h-px w-8 bg-white/15 transition-colors group-hover:bg-lime/50 sm:w-10" aria-hidden="true" />
+      <a href="#game" class="group flex items-center justify-center gap-3 pt-16 text-[9px] font-semibold uppercase tracking-[0.2em] text-ink/40 transition-colors hover:text-royal sm:gap-4 sm:pt-20">
+        <span class="h-px w-8 bg-ink/15 transition-colors group-hover:bg-royal/50 sm:w-10" aria-hidden="true" />
         The best is still to come — play the game
         <span aria-hidden="true" class="transition-transform duration-300 group-hover:translate-y-0.5">↓</span>
-        <span class="h-px w-8 bg-white/15 transition-colors group-hover:bg-lime/50 sm:w-10" aria-hidden="true" />
+        <span class="h-px w-8 bg-ink/15 transition-colors group-hover:bg-royal/50 sm:w-10" aria-hidden="true" />
       </a>
     </div>
   </section>

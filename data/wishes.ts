@@ -1,4 +1,4 @@
-export type WishTheme = 'lime' | 'cream' | 'cobalt' | 'clay' | 'sky'
+export type WishTheme = 'royal' | 'cream' | 'cobalt' | 'clay' | 'sky'
 
 export interface Wish {
   id: string
@@ -23,7 +23,7 @@ export const wishes: Wish[] = [
     id: 'nkem',
     from: 'Nkem',
     relation: 'Your wife',
-    theme: 'lime',
+    theme: 'royal',
     kicker: 'To my forever person',
     title: 'My darling husband,',
     titleAccent: 'my boyfriend for life.',
@@ -62,7 +62,7 @@ export const wishes: Wish[] = [
     id: 'deedee',
     from: 'Deedee',
     relation: 'Your daughter',
-    theme: 'cobalt',
+    theme: 'sky',
     kicker: 'A love letter from your daughter',
     title: 'Quiet strength.',
     titleAccent: 'Loud love.',
@@ -100,7 +100,7 @@ export const wishes: Wish[] = [
     id: 'amaka',
     from: 'Amaka',
     relation: 'Your daughter',
-    theme: 'sky',
+    theme: 'ice',
     kicker: 'From your grateful daughter',
     title: 'For every sacrifice,',
     titleAccent: 'thank you.',

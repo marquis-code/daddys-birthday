@@ -52,24 +52,24 @@ const moments = [
 </script>
 
 <template>
-  <section id="moments" class="relative overflow-hidden border-t border-white/10 py-24 sm:py-28 lg:py-36" aria-labelledby="moments-title">
+  <section id="moments" class="relative overflow-hidden border-t border-ink/10 py-24 sm:py-28 lg:py-36" aria-labelledby="moments-title">
     <div class="pointer-events-none absolute -right-40 top-20 size-[30rem] rounded-full bg-clay/[0.055] blur-[120px]" aria-hidden="true" />
 
     <div class="container-wide relative">
       <div class="grid gap-8 lg:grid-cols-[1.05fr_0.66fr] lg:items-end lg:gap-16">
         <div>
           <p class="eyebrow">
-            <span class="size-1.5 rounded-full bg-lime" aria-hidden="true" />
+            <span class="size-1.5 rounded-full bg-royal" aria-hidden="true" />
             A life in pictures
           </p>
-          <h2 id="moments-title" class="display mt-6 text-[clamp(2.8rem,6vw,6.2rem)] leading-[0.94] text-white">
+          <h2 id="moments-title" class="display mt-6 text-[clamp(2.8rem,6vw,6.2rem)] leading-[0.94] text-ink">
             Our favourite<br>
-            <span class="serif text-lime">frames.</span>
+            <span class="serif text-royal">frames.</span>
           </h2>
         </div>
 
         <div class="lg:pb-2">
-          <p class="max-w-md text-[15px] leading-7 text-white/50 sm:text-base sm:leading-8">
+          <p class="max-w-md text-[15px] leading-7 text-ink/60 sm:text-base sm:leading-8">
             The big celebrations, the quiet Sundays, and all the beautiful in-between. A few moments from a lifetime of them.
           </p>
         </div>
@@ -92,18 +92,18 @@ const moments = [
           >
           <figcaption class="gallery-caption">
             <div>
-              <p class="text-[8px] font-bold uppercase tracking-[0.17em] text-lime sm:text-[9px]">{{ moment.tag }}</p>
-              <p class="mt-1.5 font-serif text-[1.35rem] italic leading-none text-cream sm:text-[1.55rem]">{{ moment.caption }}</p>
+              <p class="text-[8px] font-bold uppercase tracking-[0.17em] text-sky sm:text-[9px]">{{ moment.tag }}</p>
+              <p class="mt-1.5 font-serif text-[1.35rem] italic leading-none text-white sm:text-[1.55rem]">{{ moment.caption }}</p>
             </div>
-            <span class="grid size-8 shrink-0 place-items-center rounded-full border border-white/15 bg-white/[0.08] text-xs text-white/60 backdrop-blur-md transition-all duration-500 group-hover:border-lime group-hover:bg-lime group-hover:text-ink sm:size-9" aria-hidden="true">
+            <span class="grid size-8 shrink-0 place-items-center rounded-full border border-white/15 bg-white/[0.08] text-xs text-white/60 backdrop-blur-md transition-all duration-500 group-hover:border-royal group-hover:bg-royal group-hover:text-white sm:size-9" aria-hidden="true">
               ✦
             </span>
           </figcaption>
         </figure>
       </div>
 
-      <div class="mt-12 flex flex-col items-start justify-between gap-5 border-t border-white/10 pt-7 sm:flex-row sm:items-center">
-        <p class="max-w-md font-serif text-[1.35rem] italic leading-snug text-white/55 sm:text-[1.55rem]">
+      <div class="mt-12 flex flex-col items-start justify-between gap-5 border-t border-ink/10 pt-7 sm:flex-row sm:items-center">
+        <p class="max-w-md font-serif text-[1.35rem] italic leading-snug text-ink/55 sm:text-[1.55rem]">
           “A thousand moments, and still not enough frames.”
         </p>
         <a href="#finale" class="text-link">

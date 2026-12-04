@@ -4,7 +4,7 @@
 
 @layer base {
   :root {
-    color-scheme: dark;
+    color-scheme: light;
     --page-pad: clamp(1.25rem, 4vw, 3.5rem);
   }
 
@@ -16,16 +16,16 @@
   }
 
   body {
-    @apply bg-ink font-sans text-cream antialiased;
+    @apply bg-paper font-sans text-ink antialiased;
   }
 
   ::selection {
-    background: #d8ff53;
-    color: #0a0b09;
+    background: #2453ff;
+    color: #ffffff;
   }
 
   :focus-visible {
-    outline: 2px solid #d8ff53;
+    outline: 2px solid #2453ff;
     outline-offset: 4px;
   }
 
@@ -51,31 +51,39 @@
   }
 
   .eyebrow {
-    @apply inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.045] px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.22em] text-white/65 backdrop-blur-md;
+    @apply inline-flex items-center gap-2.5 rounded-full border border-ink/10 bg-white/70 px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.22em] text-ink/55 backdrop-blur-md;
   }
 
   .eyebrow-dark {
-    @apply inline-flex items-center gap-2.5 rounded-full border border-ink/15 bg-ink/[0.06] px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.22em] text-ink/65;
+    @apply inline-flex items-center gap-2.5 rounded-full border border-ink/10 bg-ink/[0.035] px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.22em] text-ink/55;
+  }
+
+  .eyebrow-light {
+    @apply inline-flex items-center gap-2.5 rounded-full border border-white/25 bg-white/10 px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.22em] text-white/75 backdrop-blur-md;
   }
 
   .btn {
-    @apply inline-flex cursor-pointer items-center justify-center gap-2.5 rounded-full px-6 py-3.5 text-[13px] font-bold tracking-[-0.01em] transition duration-300 ease-smooth focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lime sm:px-7 sm:py-4 sm:text-sm;
+    @apply inline-flex cursor-pointer items-center justify-center gap-2.5 rounded-full px-6 py-3.5 text-[13px] font-bold tracking-[-0.01em] transition duration-300 ease-smooth focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-royal sm:px-7 sm:py-4 sm:text-sm;
   }
 
-  .btn-lime {
-    @apply bg-lime text-ink hover:-translate-y-0.5 hover:bg-white hover:shadow-[0_14px_40px_-14px_rgba(216,255,83,0.65)];
+  .btn-royal {
+    @apply bg-royal text-white hover:-translate-y-0.5 hover:bg-royal-deep hover:shadow-[0_14px_34px_-14px_rgba(36,83,255,0.55)];
   }
 
   .btn-outline {
-    @apply border border-white/15 bg-white/[0.035] text-cream backdrop-blur-md hover:-translate-y-0.5 hover:border-white/30 hover:bg-white/[0.08];
+    @apply border border-ink/15 bg-white/70 text-ink backdrop-blur-md hover:-translate-y-0.5 hover:border-ink/30 hover:bg-white;
   }
 
   .btn-ink {
-    @apply bg-ink text-lime hover:-translate-y-0.5 hover:bg-[#171a12] hover:shadow-[0_18px_40px_-18px_rgba(10,11,9,0.7)];
+    @apply bg-ink text-white hover:-translate-y-0.5 hover:bg-[#142a5c] hover:shadow-[0_18px_40px_-18px_rgba(11,23,54,0.5)];
+  }
+
+  .btn-white {
+    @apply bg-white text-royal hover:-translate-y-0.5 hover:bg-sky hover:shadow-[0_18px_40px_-18px_rgba(11,23,54,0.25)];
   }
 
   .text-link {
-    @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-white/55 transition-colors duration-300 hover:text-lime;
+    @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-ink/50 transition-colors duration-300 hover:text-royal;
   }
 
   .glass-panel {
@@ -87,7 +95,7 @@
     inset: 0;
     z-index: 30;
     pointer-events: none;
-    opacity: 0.035;
+    opacity: 0.022;
     mix-blend-mode: soft-light;
     background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.9'/%3E%3C/svg%3E");
   }
@@ -123,15 +131,13 @@
   .photo-frame {
     position: relative;
     padding: clamp(0.45rem, 1vw, 0.75rem);
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(11, 23, 54, 0.1);
     border-radius: clamp(1.75rem, 4vw, 3rem);
-    background:
-      linear-gradient(145deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.015) 45%),
-      rgba(255, 255, 255, 0.03);
+    background: #ffffff;
     box-shadow:
-      0 60px 140px -50px rgba(0, 0, 0, 0.95),
-      0 0 0 1px rgba(216, 255, 83, 0.03),
-      0 0 100px -30px rgba(216, 255, 83, 0.16);
+      0 50px 100px -55px rgba(11, 23, 54, 0.32),
+      0 0 0 6px rgba(36, 83, 255, 0.035),
+      0 0 100px -45px rgba(36, 83, 255, 0.28);
   }
 
   .photo-frame::after {
@@ -140,7 +146,7 @@
     inset: 0;
     border-radius: inherit;
     pointer-events: none;
-    background: linear-gradient(180deg, transparent 58%, rgba(7, 8, 6, 0.82));
+    background: linear-gradient(180deg, transparent 58%, rgba(11, 23, 54, 0.8));
   }
 
   .floating {
@@ -152,7 +158,7 @@
   }
 
   .avatar {
-    @apply size-8 rounded-full border-2 border-ink object-cover ring-1 ring-lime/60 sm:size-10;
+    @apply size-8 rounded-full border-2 border-white object-cover ring-1 ring-royal/45 sm:size-10;
   }
 
   .wish-stack {
@@ -193,60 +199,70 @@
     color: var(--wc-fg);
     border: 1px solid var(--wc-line);
     box-shadow:
-      0 38px 100px -38px rgba(0, 0, 0, 0.92),
-      inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      0 40px 90px -45px rgba(11, 23, 54, 0.35),
+      0 0 0 1px rgba(255, 255, 255, 0.35) inset;
     transform-origin: center top;
     will-change: transform;
   }
 
-  .wish-card--lime {
-    --wc-bg: #d8ff53;
-    --wc-fg: #0a0b09;
-    --wc-muted: rgba(10, 11, 9, 0.7);
-    --wc-line: rgba(10, 11, 9, 0.16);
-    --wc-chip-bg: #0a0b09;
-    --wc-chip-fg: #d8ff53;
-    --wc-image-bg: #b9dc3c;
+  .wish-card--royal {
+    --wc-bg: #2453ff;
+    --wc-fg: #ffffff;
+    --wc-muted: rgba(255, 255, 255, 0.74);
+    --wc-line: rgba(255, 255, 255, 0.2);
+    --wc-chip-bg: #ffffff;
+    --wc-chip-fg: #2453ff;
+    --wc-image-bg: #1839d6;
   }
 
   .wish-card--cream {
-    --wc-bg: #f3efe4;
-    --wc-fg: #10120d;
-    --wc-muted: rgba(16, 18, 13, 0.66);
-    --wc-line: rgba(16, 18, 13, 0.14);
-    --wc-chip-bg: #10120d;
-    --wc-chip-fg: #f3efe4;
-    --wc-image-bg: #d7d2c4;
+    --wc-bg: #f7f3e8;
+    --wc-fg: #0b1736;
+    --wc-muted: rgba(11, 23, 54, 0.68);
+    --wc-line: rgba(11, 23, 54, 0.12);
+    --wc-chip-bg: #0b1736;
+    --wc-chip-fg: #f7f3e8;
+    --wc-image-bg: #e2dccd;
   }
 
   .wish-card--cobalt {
-    --wc-bg: #3154f5;
+    --wc-bg: #2e55e8;
     --wc-fg: #ffffff;
-    --wc-muted: rgba(255, 255, 255, 0.72);
+    --wc-muted: rgba(255, 255, 255, 0.74);
     --wc-line: rgba(255, 255, 255, 0.2);
-    --wc-chip-bg: #d8ff53;
-    --wc-chip-fg: #0a0b09;
-    --wc-image-bg: #2644d2;
+    --wc-chip-bg: #ffffff;
+    --wc-chip-fg: #2e55e8;
+    --wc-image-bg: #1f41c7;
   }
 
   .wish-card--clay {
-    --wc-bg: #f2a78f;
-    --wc-fg: #1a0e09;
-    --wc-muted: rgba(26, 14, 9, 0.68);
-    --wc-line: rgba(26, 14, 9, 0.16);
-    --wc-chip-bg: #1a0e09;
-    --wc-chip-fg: #f2a78f;
-    --wc-image-bg: #d88c74;
+    --wc-bg: #f4b29b;
+    --wc-fg: #1b1023;
+    --wc-muted: rgba(27, 16, 35, 0.7);
+    --wc-line: rgba(27, 16, 35, 0.14);
+    --wc-chip-bg: #0b1736;
+    --wc-chip-fg: #f4b29b;
+    --wc-image-bg: #e39a83;
   }
 
   .wish-card--sky {
-    --wc-bg: #cfe2ff;
-    --wc-fg: #0c1422;
-    --wc-muted: rgba(12, 20, 34, 0.68);
-    --wc-line: rgba(12, 20, 34, 0.16);
-    --wc-chip-bg: #0c1422;
-    --wc-chip-fg: #cfe2ff;
-    --wc-image-bg: #a8c2e6;
+    --wc-bg: #d9e8ff;
+    --wc-fg: #0b1736;
+    --wc-muted: rgba(11, 23, 54, 0.68);
+    --wc-line: rgba(11, 23, 54, 0.14);
+    --wc-chip-bg: #0b1736;
+    --wc-chip-fg: #d9e8ff;
+    --wc-image-bg: #b8d0ef;
+  }
+
+  .wish-card--ice {
+    --wc-bg: #eff5ff;
+    --wc-fg: #0b1736;
+    --wc-muted: rgba(11, 23, 54, 0.64);
+    --wc-line: rgba(11, 23, 54, 0.12);
+    --wc-chip-bg: #2453ff;
+    --wc-chip-fg: #ffffff;
+    --wc-image-bg: #dbe8fb;
   }
 
   .wish-card__pattern {
@@ -289,7 +305,7 @@
   }
 
   .gallery-frame {
-    @apply relative overflow-hidden rounded-[1.5rem] border border-white/10 bg-ink-soft sm:rounded-[2rem];
+    @apply relative overflow-hidden rounded-[1.5rem] border border-ink/10 bg-ink-soft sm:rounded-[2rem];
   }
 
   .gallery-frame img {
@@ -301,34 +317,34 @@
   }
 
   .gallery-caption {
-    @apply absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 bg-gradient-to-t from-black/75 via-black/20 to-transparent px-4 pb-4 pt-16 sm:px-5 sm:pb-5;
+    @apply absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 bg-gradient-to-t from-[#0B1736]/80 via-[#0B1736]/25 to-transparent px-4 pb-4 pt-16 sm:px-5 sm:pb-5;
   }
 
   .hero-glow {
     background:
-      radial-gradient(ellipse 55% 46% at 50% 34%, rgba(216, 255, 83, 0.12), transparent 70%),
-      radial-gradient(ellipse 40% 36% at 80% 10%, rgba(49, 84, 245, 0.16), transparent 72%),
-      radial-gradient(ellipse 34% 36% at 13% 55%, rgba(242, 167, 143, 0.08), transparent 72%);
+      radial-gradient(ellipse 55% 46% at 50% 34%, rgba(36, 83, 255, 0.13), transparent 70%),
+      radial-gradient(ellipse 40% 36% at 80% 10%, rgba(36, 83, 255, 0.1), transparent 72%),
+      radial-gradient(ellipse 34% 36% at 13% 55%, rgba(244, 178, 155, 0.12), transparent 72%);
   }
 
   .dot-grid {
-    background-image: radial-gradient(rgba(255, 255, 255, 0.08) 0.7px, transparent 0.7px);
+    background-image: radial-gradient(rgba(11, 23, 54, 0.13) 0.7px, transparent 0.7px);
     background-size: 22px 22px;
     mask-image: radial-gradient(ellipse at center, black 10%, transparent 72%);
   }
 
   .modal-backdrop {
-    background: rgba(5, 6, 4, 0.78);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
+    background: rgba(11, 23, 54, 0.26);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
   }
 
   .modal-card {
     background:
-      radial-gradient(ellipse at 50% 0%, rgba(216, 255, 83, 0.13), transparent 62%),
-      #12140f;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    box-shadow: 0 60px 160px -50px rgba(0, 0, 0, 1);
+      radial-gradient(ellipse at 50% 0%, rgba(36, 83, 255, 0.08), transparent 62%),
+      #ffffff;
+    border: 1px solid rgba(11, 23, 54, 0.1);
+    box-shadow: 0 60px 160px -50px rgba(11, 23, 54, 0.35);
   }
 
   .flame {

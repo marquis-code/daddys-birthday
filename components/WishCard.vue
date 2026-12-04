@@ -14,7 +14,7 @@ const totalLabel = computed(() => String(props.total).padStart(2, '0'))
 <template>
   <article
     class="wish-card"
-    :class="{ 'wish-card--lime': wish.theme === 'lime', 'wish-card--cream': wish.theme === 'cream', 'wish-card--cobalt': wish.theme === 'cobalt', 'wish-card--clay': wish.theme === 'clay', 'wish-card--sky': wish.theme === 'sky' }"
+    :class="{ 'wish-card--royal': wish.theme === 'royal', 'wish-card--cream': wish.theme === 'cream', 'wish-card--cobalt': wish.theme === 'cobalt', 'wish-card--clay': wish.theme === 'clay', 'wish-card--sky': wish.theme === 'sky', 'wish-card--ice': wish.theme === 'ice' }"
     :aria-labelledby="`wish-title-${wish.id}`"
   >
     <div class="wish-card__pattern" aria-hidden="true" />
@@ -87,7 +87,7 @@ const totalLabel = computed(() => String(props.total).padStart(2, '0'))
             loading="eager"
             decoding="async"
           >
-          <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" aria-hidden="true" />
+          <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-transparent" aria-hidden="true" />
           <span class="wish-note absolute bottom-3.5 left-3.5 right-3.5 w-fit rounded-full bg-cream px-3.5 py-2 text-[8px] font-extrabold uppercase tracking-[0.14em] text-ink sm:bottom-4 sm:left-4 sm:text-[9px]">
             {{ wish.note }}
           </span>

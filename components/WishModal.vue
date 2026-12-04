@@ -106,7 +106,7 @@ onBeforeUnmount(() => {
           <button
             ref="closeButton"
             type="button"
-            class="absolute right-4 top-4 z-10 grid size-9 place-items-center rounded-full border border-white/10 bg-white/[0.04] text-white/60 transition-colors hover:bg-white/10 hover:text-white sm:right-5 sm:top-5"
+            class="absolute right-4 top-4 z-10 grid size-9 place-items-center rounded-full border border-ink/10 bg-ink/[0.035] text-ink/60 transition-colors hover:bg-ink/[0.07] hover:text-ink sm:right-5 sm:top-5"
             aria-label="Close the birthday wish dialog"
             @click="close"
           >
@@ -116,27 +116,27 @@ onBeforeUnmount(() => {
           </button>
 
           <div class="wish-cake relative mx-auto w-[12.5rem] sm:w-[14.5rem]" :class="{ 'is-blown': blown }" aria-hidden="true">
-            <div class="absolute inset-x-6 bottom-2 h-8 rounded-full bg-lime/20 blur-2xl" />
-            <svg viewBox="0 0 280 210" class="relative w-full drop-shadow-[0_30px_40px_rgba(0,0,0,0.5)]" fill="none">
+            <div class="absolute inset-x-6 bottom-2 h-8 rounded-full bg-royal/20 blur-2xl" />
+            <svg viewBox="0 0 280 210" class="relative w-full drop-shadow-[0_30px_40px_rgba(11,23,54,0.25)]" fill="none">
               <ellipse cx="140" cy="187" rx="94" ry="11" fill="#050604" fill-opacity="0.55" />
-              <rect x="49" y="176" width="182" height="8" rx="4" fill="#D8FF53" fill-opacity="0.28" />
+              <rect x="49" y="176" width="182" height="8" rx="4" fill="#2453FF" fill-opacity="0.28" />
 
               <rect x="62" y="132" width="156" height="48" rx="15" fill="#F4F0E5" />
-              <rect x="62" y="132" width="156" height="16" rx="8" fill="#D8FF53" />
-              <path d="M74 146c7 11 12 11 19 0 7 11 12 11 19 0 7 11 12 11 19 0 7 11 12 11 19 0 7 11 12 11 19 0 7 11 12 11 19 0" stroke="#D8FF53" stroke-width="8" stroke-linecap="round" />
+              <rect x="62" y="132" width="156" height="16" rx="8" fill="#2453FF" />
+              <path d="M74 146c7 11 12 11 19 0 7 11 12 11 19 0 7 11 12 11 19 0 7 11 12 11 19 0 7 11 12 11 19 0 7 11 12 11 19 0" stroke="#2453FF" stroke-width="8" stroke-linecap="round" />
               <circle cx="91" cy="163" r="3" fill="#F2A78F" />
-              <circle cx="123" cy="157" r="2.5" fill="#3154F5" />
+              <circle cx="123" cy="157" r="2.5" fill="#1839D6" />
               <circle cx="188" cy="164" r="3" fill="#F2A78F" />
-              <circle cx="204" cy="156" r="2.5" fill="#3154F5" />
+              <circle cx="204" cy="156" r="2.5" fill="#1839D6" />
 
               <rect x="84" y="98" width="112" height="38" rx="12" fill="#F2A78F" />
               <rect x="84" y="98" width="112" height="13" rx="6.5" fill="#F4F0E5" />
               <path d="M94 110c5 8 9 8 14 0 5 8 9 8 14 0 5 8 9 8 14 0 5 8 9 8 14 0 5 8 9 8 14 0 5 8 9 8 14 0 5 8 9 8 14 0" stroke="#F4F0E5" stroke-width="6" stroke-linecap="round" />
 
               <rect x="106" y="70" width="8" height="30" rx="4" fill="#F4F0E5" />
-              <path d="M106 74h8M106 82h8M106 90h8" stroke="#3154F5" stroke-width="3" />
+              <path d="M106 74h8M106 82h8M106 90h8" stroke="#1839D6" stroke-width="3" />
               <rect x="136" y="64" width="8" height="36" rx="4" fill="#F4F0E5" />
-              <path d="M136 69h8M136 77h8M136 85h8M136 93h8" stroke="#D8FF53" stroke-width="3" />
+              <path d="M136 69h8M136 77h8M136 85h8M136 93h8" stroke="#2453FF" stroke-width="3" />
               <rect x="166" y="72" width="8" height="28" rx="4" fill="#F4F0E5" />
               <path d="M166 76h8M166 84h8M166 92h8" stroke="#F2A78F" stroke-width="3" />
 
@@ -153,25 +153,25 @@ onBeforeUnmount(() => {
                 <ellipse cx="170" cy="63" rx="3" ry="5" fill="#FFF4C7" />
               </g>
 
-              <circle cx="45" cy="120" r="4" fill="#D8FF53" fill-opacity="0.8" />
-              <circle cx="235" cy="108" r="3" fill="#D8FF53" fill-opacity="0.6" />
-              <path d="M40 84v18M31 93h18" stroke="#D8FF53" stroke-width="2" stroke-linecap="round" stroke-opacity="0.55" />
+              <circle cx="45" cy="120" r="4" fill="#2453FF" fill-opacity="0.8" />
+              <circle cx="235" cy="108" r="3" fill="#2453FF" fill-opacity="0.6" />
+              <path d="M40 84v18M31 93h18" stroke="#2453FF" stroke-width="2" stroke-linecap="round" stroke-opacity="0.55" />
               <path d="M242 136v12M236 142h12" stroke="#F4F0E5" stroke-width="2" stroke-linecap="round" stroke-opacity="0.4" />
             </svg>
           </div>
 
-          <p class="mt-1 text-[9px] font-bold uppercase tracking-[0.22em] text-lime">A birthday tradition</p>
-          <h2 id="wish-dialog-title" class="display mt-3 text-[clamp(2.3rem,6vw,3.5rem)] leading-[0.95] text-white">
+          <p class="mt-1 text-[9px] font-bold uppercase tracking-[0.22em] text-royal">A birthday tradition</p>
+          <h2 id="wish-dialog-title" class="display mt-3 text-[clamp(2.3rem,6vw,3.5rem)] leading-[0.95] text-ink">
             Make a wish,<br>
-            <span class="serif text-lime">Daddy.</span>
+            <span class="serif text-royal">Daddy.</span>
           </h2>
-          <p id="wish-dialog-description" class="mx-auto mt-4 max-w-sm text-[13px] leading-6 text-white/50 sm:text-sm sm:leading-7">
+          <p id="wish-dialog-description" class="mx-auto mt-4 max-w-sm text-[13px] leading-6 text-ink/55 sm:text-sm sm:leading-7">
             Close your eyes, think of something wonderful, and blow out the candles. We’ll bring the confetti.
           </p>
 
           <button
             type="button"
-            class="btn btn-lime mt-6 w-full disabled:cursor-default disabled:opacity-70 sm:mt-7"
+            class="btn btn-royal mt-6 w-full disabled:cursor-default disabled:opacity-70 sm:mt-7"
             :disabled="blown"
             @click="blowCandles"
           >
@@ -179,7 +179,7 @@ onBeforeUnmount(() => {
             <span aria-hidden="true">{{ blown ? '✦' : '✧' }}</span>
           </button>
 
-          <p class="mt-4 min-h-5 text-[10px] font-medium uppercase tracking-[0.15em] text-white/35" aria-live="polite">
+          <p class="mt-4 min-h-5 text-[10px] font-medium uppercase tracking-[0.15em] text-ink/40" aria-live="polite">
             <span v-if="blown">Happy birthday, Daddy. We love you! ✨</span>
             <span v-else>No wish is too big for you.</span>
           </p>

@@ -381,7 +381,7 @@ onBeforeUnmount(() => {
           v-if="gateOpen"
           id="sound-gate"
           ref="gateRef"
-          class="fixed inset-0 z-[95] overflow-y-auto bg-[#070807]"
+          class="fixed inset-0 z-[95] overflow-y-auto bg-paper"
           role="dialog"
           aria-modal="true"
           aria-labelledby="sound-gate-title"
@@ -390,75 +390,75 @@ onBeforeUnmount(() => {
           <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
             <div class="hero-glow absolute inset-0 opacity-80" />
             <div class="dot-grid absolute inset-0 opacity-40" />
-            <div class="absolute left-1/2 top-1/2 size-[52rem] -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/[0.045]" />
-            <div class="absolute left-1/2 top-1/2 size-[34rem] -translate-x-1/2 -translate-y-1/2 rounded-full border border-lime/[0.08]" />
+            <div class="absolute left-1/2 top-1/2 size-[52rem] -translate-x-1/2 -translate-y-1/2 rounded-full border border-ink/[0.06]" />
+            <div class="absolute left-1/2 top-1/2 size-[34rem] -translate-x-1/2 -translate-y-1/2 rounded-full border border-royal/[0.12]" />
           </div>
 
           <div class="relative flex min-h-full items-center justify-center px-5 py-8 sm:px-6 sm:py-12">
             <div class="w-full max-w-[32rem] text-center">
               <div class="relative mx-auto grid size-[7.5rem] place-items-center sm:size-[9.5rem]">
-                <div class="gate-vinyl absolute inset-0 rounded-full bg-[repeating-radial-gradient(circle_at_center,#1c2017_0_2px,#0b0c09_2px_5px)] shadow-[0_26px_60px_-20px_rgba(0,0,0,0.95)] ring-1 ring-white/15">
-                  <div class="absolute inset-[34%] grid place-items-center rounded-full bg-lime text-ink shadow-[0_0_30px_rgba(216,255,83,0.2)]">
-                    <CrownIcon class="w-7 text-ink sm:w-8" />
+                <div class="gate-vinyl absolute inset-0 rounded-full bg-[repeating-radial-gradient(circle_at_center,#14244b_0_2px,#081229_2px_5px)] shadow-[0_26px_60px_-25px_rgba(11,23,54,0.35)] ring-1 ring-ink/20">
+                  <div class="absolute inset-[34%] grid place-items-center rounded-full bg-royal text-white shadow-[0_0_30px_rgba(36,83,255,0.22)]">
+                    <CrownIcon class="w-7 text-white sm:w-8" />
                   </div>
-                  <span class="absolute inset-0 rounded-full border border-white/[0.08]" />
+                  <span class="absolute inset-0 rounded-full border border-white/[0.12]" />
                 </div>
-                <span class="absolute -right-1 -top-2 text-2xl text-lime" aria-hidden="true">✦</span>
+                <span class="absolute -right-1 -top-2 text-2xl text-royal" aria-hidden="true">✦</span>
                 <span class="absolute -bottom-3 -left-1 text-lg text-clay" aria-hidden="true">✦</span>
               </div>
 
               <p class="eyebrow mt-7">
-                <span class="size-1.5 animate-pulse rounded-full bg-lime" aria-hidden="true" />
+                <span class="size-1.5 animate-pulse rounded-full bg-royal" aria-hidden="true" />
                 A birthday surprise
               </p>
 
-              <h2 id="sound-gate-title" class="display mt-5 text-[clamp(2.8rem,8vw,4.7rem)] leading-[0.9] text-white">
+              <h2 id="sound-gate-title" class="display mt-5 text-[clamp(2.8rem,8vw,4.7rem)] leading-[0.9] text-ink">
                 Sound on,<br>
-                <span class="serif text-lime">party starts.</span>
+                <span class="serif text-royal">party starts.</span>
               </h2>
 
-              <p id="sound-gate-description" class="mx-auto mt-5 max-w-sm text-[13px] leading-6 text-white/50 sm:text-sm sm:leading-7">
+              <p id="sound-gate-description" class="mx-auto mt-5 max-w-sm text-[13px] leading-6 text-ink/55 sm:text-sm sm:leading-7">
                 The full official track for the birthday king. Browsers need one tap before the music can play.
               </p>
 
-              <div class="glass-panel mx-auto mt-7 rounded-[1.6rem] p-2 sm:max-w-md">
+              <div class="mx-auto mt-7 rounded-[1.6rem] border border-ink/10 bg-white/85 p-2 shadow-[0_28px_70px_-45px_rgba(11,23,54,0.4)] backdrop-blur-md sm:max-w-md">
                 <div class="flex items-center gap-3 px-3 py-3 text-left">
-                  <span class="grid size-9 shrink-0 place-items-center rounded-full bg-lime/12 text-lime" aria-hidden="true">
+                  <span class="grid size-9 shrink-0 place-items-center rounded-full bg-royal/10 text-royal" aria-hidden="true">
                     <CrownIcon class="w-5" />
                   </span>
                   <div class="min-w-0 flex-1">
-                    <p class="truncate text-[12px] font-semibold text-white">{{ SONG_TITLE }}</p>
-                    <p class="truncate text-[10px] text-white/42">{{ SONG_ARTISTS }}</p>
+                    <p class="truncate text-[12px] font-semibold text-ink">{{ SONG_TITLE }}</p>
+                    <p class="truncate text-[10px] text-ink/50">{{ SONG_ARTISTS }}</p>
                   </div>
-                  <span class="rounded-full border border-white/10 px-2.5 py-1 text-[7px] font-bold uppercase tracking-[0.14em] text-white/35 sm:text-[8px]">
+                  <span class="rounded-full border border-ink/10 px-2.5 py-1 text-[7px] font-bold uppercase tracking-[0.14em] text-ink/40 sm:text-[8px]">
                     Full track
                   </span>
                 </div>
 
-                <button ref="enterButton" type="button" class="btn btn-lime w-full" :disabled="isStarting" @click="enterWithMusic">
+                <button ref="enterButton" type="button" class="btn btn-royal w-full" :disabled="isStarting" @click="enterWithMusic">
                   <svg v-if="!isStarting" viewBox="0 0 20 20" class="size-4" fill="currentColor" aria-hidden="true">
                     <path d="M6.8 4.6a1 1 0 0 1 1.5-.86l8.1 5.4a1 1 0 0 1 0 1.72l-8.1 5.4a1 1 0 0 1-1.5-.86V4.6Z" />
                   </svg>
-                  <span v-else class="size-4 animate-spin rounded-full border-2 border-ink/25 border-t-ink" aria-hidden="true" />
+                  <span v-else class="size-4 animate-spin rounded-full border-2 border-white/30 border-t-white" aria-hidden="true" />
                   {{ isStarting ? 'Starting the full song…' : 'Play the full song & enter' }}
                 </button>
 
                 <button
                   type="button"
-                  class="mt-1 w-full rounded-full px-4 py-3 text-[10px] font-bold uppercase tracking-[0.16em] text-white/40 transition-colors hover:text-white"
+                  class="mt-1 w-full rounded-full px-4 py-3 text-[10px] font-bold uppercase tracking-[0.16em] text-ink/45 transition-colors hover:text-ink"
                   @click="enterQuietly"
                 >
                   Enter without music
                 </button>
               </div>
 
-              <p v-if="gateError" class="mt-4 text-[11px] leading-5 text-clay" role="alert">{{ gateError }}</p>
+              <p v-if="gateError" class="mt-4 text-[11px] leading-5 text-[#b42318]" role="alert">{{ gateError }}</p>
 
               <a
                 :href="FULL_SONG_URL"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="mt-5 inline-flex items-center gap-2 text-[9px] font-semibold uppercase tracking-[0.17em] text-white/30 transition-colors hover:text-lime"
+                class="mt-5 inline-flex items-center gap-2 text-[9px] font-semibold uppercase tracking-[0.17em] text-ink/40 transition-colors hover:text-royal"
               >
                 Open the full song on YouTube
                 <span aria-hidden="true">↗</span>
@@ -471,41 +471,41 @@ onBeforeUnmount(() => {
       <Transition name="music-pop">
         <div
           v-if="!gateOpen"
-          class="fixed bottom-4 left-4 z-40 max-w-[calc(100vw-2rem)] rounded-[1.35rem] border border-white/12 bg-[#0b0d09]/90 p-1.5 pr-2.5 shadow-[0_24px_70px_-22px_rgba(0,0,0,0.95)] backdrop-blur-2xl sm:bottom-5 sm:left-5"
+          class="fixed bottom-4 left-4 z-40 max-w-[calc(100vw-2rem)] rounded-[1.35rem] border border-ink/10 bg-white/90 p-1.5 pr-2.5 shadow-[0_24px_70px_-35px_rgba(11,23,54,0.35)] backdrop-blur-2xl sm:bottom-5 sm:left-5"
         >
           <div class="flex items-center gap-2.5">
             <button
               type="button"
-              class="relative grid size-11 shrink-0 place-items-center overflow-hidden rounded-full bg-ink ring-1 ring-white/15"
+              class="relative grid size-11 shrink-0 place-items-center overflow-hidden rounded-full bg-ink ring-1 ring-ink/15"
               :aria-label="playLabel"
               @click="togglePlayback"
             >
               <span class="vinyl-disc absolute inset-0" :class="{ 'is-spinning': isPlaying }" aria-hidden="true">
-                <span class="absolute inset-[33%] rounded-full bg-lime" />
+                <span class="absolute inset-[33%] rounded-full bg-royal" />
               </span>
-              <span class="relative grid size-[1.1rem] place-items-center rounded-full bg-lime text-[7px] font-black text-ink" aria-hidden="true">HB</span>
+              <span class="relative grid size-[1.1rem] place-items-center rounded-full bg-royal text-[7px] font-black text-white" aria-hidden="true">HB</span>
             </button>
 
             <div class="min-w-0">
-              <p class="truncate text-[11px] font-semibold leading-tight text-white">{{ SONG_TITLE }}</p>
-              <p class="mt-0.5 truncate text-[9px] leading-tight text-white/40">
+              <p class="truncate text-[11px] font-semibold leading-tight text-ink">{{ SONG_TITLE }}</p>
+              <p class="mt-0.5 truncate text-[9px] leading-tight text-ink/45">
                 {{ playerNotice || SONG_ARTISTS }}
               </p>
               <div
-                class="mt-1.5 h-0.5 w-full overflow-hidden rounded-full bg-white/12"
+                class="mt-1.5 h-0.5 w-full overflow-hidden rounded-full bg-ink/10"
                 role="progressbar"
                 aria-label="Happy Birthday song progress"
                 :aria-valuemin="0"
                 :aria-valuemax="Math.round(duration)"
                 :aria-valuenow="Math.round(currentTime)"
               >
-                <div class="h-full rounded-full bg-lime transition-[width] duration-500" :style="progressStyle" />
+                <div class="h-full rounded-full bg-royal transition-[width] duration-500" :style="progressStyle" />
               </div>
             </div>
 
             <button
               type="button"
-              class="grid size-8 shrink-0 place-items-center rounded-full border border-white/10 text-white/65 transition-colors hover:bg-white/10 hover:text-white"
+              class="grid size-8 shrink-0 place-items-center rounded-full border border-ink/10 text-ink/60 transition-colors hover:bg-ink/[0.06] hover:text-ink"
               :aria-label="playLabel"
               @click="togglePlayback"
             >
@@ -522,7 +522,7 @@ onBeforeUnmount(() => {
               :href="FULL_SONG_URL"
               target="_blank"
               rel="noopener noreferrer"
-              class="grid size-8 shrink-0 place-items-center rounded-full border border-white/10 text-white/45 transition-colors hover:bg-white/10 hover:text-lime"
+              class="grid size-8 shrink-0 place-items-center rounded-full border border-ink/10 text-ink/50 transition-colors hover:bg-ink/[0.06] hover:text-royal"
               aria-label="Open the full song on YouTube"
               title="Full song on YouTube"
             >

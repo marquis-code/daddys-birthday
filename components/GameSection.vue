@@ -148,11 +148,11 @@ onBeforeUnmount(() => {
 <template>
   <section id="game" class="relative overflow-hidden py-24 sm:py-28 lg:py-36" aria-labelledby="game-title">
     <div class="pointer-events-none absolute -left-32 top-1/3 size-[28rem] rounded-full bg-clay/[0.06] blur-[130px]" aria-hidden="true" />
-    <div class="pointer-events-none absolute -right-40 top-10 size-[32rem] rounded-full bg-lime/[0.06] blur-[140px]" aria-hidden="true" />
+    <div class="pointer-events-none absolute -right-40 top-10 size-[32rem] rounded-full bg-royal/[0.06] blur-[140px]" aria-hidden="true" />
 
     <div class="container-wide relative">
       <div
-        class="relative overflow-hidden rounded-[2.25rem] bg-cream px-4 py-8 text-ink shadow-[0_45px_120px_-45px_rgba(0,0,0,0.9)] sm:rounded-[3rem] sm:px-8 sm:py-10 lg:px-14 lg:py-14"
+        class="relative overflow-hidden rounded-[2.25rem] border border-ink/10 bg-white px-4 py-8 text-ink shadow-[0_45px_120px_-55px_rgba(11,23,54,0.35)] sm:rounded-[3rem] sm:px-8 sm:py-10 lg:px-14 lg:py-14"
       >
         <div class="pointer-events-none absolute inset-0 opacity-[0.08]" aria-hidden="true" style="background-image: radial-gradient(currentColor 0.8px, transparent 0.8px); background-size: 18px 18px;" />
         <div class="pointer-events-none absolute -right-20 -top-24 size-[24rem] rounded-full border border-ink/10" aria-hidden="true" />
@@ -176,7 +176,7 @@ onBeforeUnmount(() => {
           </div>
 
           <div class="game-score">
-            <div class="rounded-[1.6rem] bg-ink p-5 text-cream shadow-[0_22px_50px_-24px_rgba(10,11,9,0.9)] sm:p-6">
+            <div class="rounded-[1.6rem] bg-royal p-5 text-white shadow-[0_22px_50px_-24px_rgba(36,83,255,0.55)] sm:p-6">
               <div class="flex items-center justify-between gap-4">
                 <span class="text-[8px] font-bold uppercase tracking-[0.2em] text-white/35">The royal scorecard</span>
                 <span class="rounded-full border border-white/10 px-3 py-1.5 text-[8px] font-bold uppercase tracking-[0.15em] text-white/45">
@@ -189,7 +189,7 @@ onBeforeUnmount(() => {
                   v-for="tryIndex in MAX_TRIES"
                   :key="tryIndex"
                   class="h-5 w-7 transition-opacity duration-300"
-                  :class="state === 'won' ? 'text-lime' : tryIndex <= attempts ? 'text-white/15' : 'text-lime'"
+                  :class="state === 'won' ? 'text-white' : tryIndex <= attempts ? 'text-white/20' : 'text-sky'"
                 />
                 <span class="ml-auto text-[9px] font-semibold uppercase tracking-[0.14em] text-white/30">
                   <template v-if="bestScore !== null">Best {{ bestScore }}%</template>
@@ -197,15 +197,15 @@ onBeforeUnmount(() => {
                 </span>
               </div>
 
-              <p class="mt-5 min-h-[3.5rem] font-serif text-[1.45rem] italic leading-[1.15] sm:text-[1.65rem]" :class="tone === 'win' ? 'text-lime' : tone === 'miss' ? 'text-cream/80' : 'text-lime'" aria-live="polite">
+              <p class="mt-5 min-h-[3.5rem] font-serif text-[1.45rem] italic leading-[1.15] sm:text-[1.65rem]" :class="tone === 'win' ? 'text-white' : tone === 'miss' ? 'text-white/75' : 'text-sky'" aria-live="polite">
                 {{ message }}
               </p>
 
               <div class="mt-4 flex flex-wrap items-center gap-3">
-                <button v-if="!isFinished" type="button" class="btn btn-lime !px-5 !py-2.5 !text-[10px]" @click="toggleHint">
+                <button v-if="!isFinished" type="button" class="btn btn-white !px-5 !py-2.5 !text-[10px]" @click="toggleHint">
                   {{ hintVisible ? 'Hide hint' : 'Need a hint?' }}
                 </button>
-                <button v-else type="button" class="btn btn-lime !px-5 !py-2.5 !text-[10px]" @click="resetGame">
+                <button v-else type="button" class="btn btn-white !px-5 !py-2.5 !text-[10px]" @click="resetGame">
                   {{ state === 'won' ? 'Crown him again' : 'Try again' }}
                   <span aria-hidden="true">↻</span>
                 </button>
@@ -226,7 +226,7 @@ onBeforeUnmount(() => {
 
             <div
               ref="boardRef"
-              class="group relative aspect-square touch-manipulation select-none overflow-hidden rounded-[2rem] bg-ink shadow-[0_30px_80px_-30px_rgba(10,11,9,0.65)] ring-1 ring-ink/10"
+              class="group relative aspect-square touch-manipulation select-none overflow-hidden rounded-[2rem] bg-sky shadow-[0_30px_80px_-35px_rgba(11,23,54,0.35)] ring-1 ring-ink/10"
               :class="{ 'game-shake': boardShake, 'cursor-crosshair': !isFinished, 'cursor-default': isFinished }"
               role="button"
               tabindex="0"
@@ -244,13 +244,13 @@ onBeforeUnmount(() => {
                 loading="eager"
                 decoding="async"
               >
-              <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/30" aria-hidden="true" />
+              <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-ink/15" aria-hidden="true" />
 
               <div class="pointer-events-none absolute inset-x-4 top-4 flex items-start justify-between gap-3 sm:inset-x-5 sm:top-5">
-                <span class="rounded-full border border-white/15 bg-black/45 px-3 py-2 text-[8px] font-bold uppercase tracking-[0.17em] text-white/70 backdrop-blur-md sm:text-[9px]">
+                <span class="rounded-full border border-white/60 bg-white/85 px-3 py-2 text-[8px] font-bold uppercase tracking-[0.17em] text-ink/70 backdrop-blur-md sm:text-[9px]">
                   The crown challenge
                 </span>
-                <span class="grid size-9 place-items-center rounded-full border border-white/15 bg-black/45 text-lime backdrop-blur-md">
+                <span class="grid size-9 place-items-center rounded-full border border-white/60 bg-white/85 text-royal backdrop-blur-md">
                   <CrownIcon class="h-4 w-5" />
                 </span>
               </div>
@@ -274,7 +274,7 @@ onBeforeUnmount(() => {
               </div>
 
               <div class="pointer-events-none absolute inset-x-4 bottom-4 z-20 flex items-end justify-between gap-3 sm:inset-x-5 sm:bottom-5">
-                <span class="rounded-full bg-cream px-3.5 py-2 text-[8px] font-extrabold uppercase tracking-[0.15em] text-ink sm:text-[9px]">
+                <span class="rounded-full bg-white px-3.5 py-2 text-[8px] font-extrabold uppercase tracking-[0.15em] text-royal sm:text-[9px]">
                   {{ state === 'won' ? 'Crowned beautifully' : 'Tap his head to place the crown' }}
                 </span>
                 <span class="hidden text-[9px] font-semibold uppercase tracking-[0.15em] text-white/45 sm:block">
@@ -304,7 +304,7 @@ onBeforeUnmount(() => {
               </button>
             </div>
 
-            <div class="pointer-events-none absolute -right-2 -top-3 rotate-6 rounded-full bg-lime px-3 py-2 text-[8px] font-extrabold uppercase tracking-[0.16em] text-ink shadow-lg sm:-right-4 sm:text-[9px]">
+            <div class="pointer-events-none absolute -right-2 -top-3 rotate-6 rounded-full bg-royal px-3 py-2 text-[8px] font-extrabold uppercase tracking-[0.16em] text-white shadow-lg sm:-right-4 sm:text-[9px]">
               Game on
             </div>
           </div>
@@ -366,11 +366,11 @@ onBeforeUnmount(() => {
   width: 23%;
   aspect-ratio: 1;
   transform: translate(-50%, -50%);
-  border: 2px dashed rgba(216, 255, 83, 0.9);
+  border: 2px dashed rgba(255, 210, 95, 0.95);
   border-radius: 9999px;
   box-shadow:
-    0 0 0 8px rgba(216, 255, 83, 0.08),
-    0 0 40px rgba(216, 255, 83, 0.2);
+    0 0 0 8px rgba(255, 210, 95, 0.12),
+    0 0 40px rgba(255, 210, 95, 0.25);
   animation: hint-pulse 1.5s ease-in-out infinite;
 }
 
@@ -384,10 +384,10 @@ onBeforeUnmount(() => {
 
 .game-sparkle {
   position: absolute;
-  color: #d8ff53;
+  color: #ffd25f;
   font-size: 1.4rem;
   animation: sparkle-pop 1.7s ease-in-out infinite;
-  text-shadow: 0 0 18px rgba(216, 255, 83, 0.6);
+  text-shadow: 0 0 18px rgba(255, 210, 95, 0.6);
 }
 
 @keyframes hint-pulse {

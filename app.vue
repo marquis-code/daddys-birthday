@@ -23,7 +23,7 @@ useHead({
 </script>
 
 <template>
-  <div class="relative min-h-screen bg-ink">
+  <div class="relative min-h-screen bg-paper">
     <SiteHeader @wish="openWish" />
 
     <main tabindex="-1">

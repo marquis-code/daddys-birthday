@@ -9,18 +9,20 @@ export default <Partial<Config>>{
     './data/**/*.{js,ts}',
     './composables/**/*.{js,ts}'
   ],
-  safelist: ['wish-card--lime', 'wish-card--cream', 'wish-card--cobalt', 'wish-card--clay', 'wish-card--sky'],
+  safelist: ['wish-card--royal', 'wish-card--cream', 'wish-card--cobalt', 'wish-card--clay', 'wish-card--sky', 'wish-card--ice'],
   theme: {
     extend: {
       colors: {
-        ink: '#0A0B09',
-        'ink-soft': '#121410',
-        lime: '#D8FF53',
-        'lime-deep': '#A8D62B',
-        cream: '#F4F0E5',
-        cobalt: '#3154F5',
-        clay: '#F2A78F',
-        sky: '#CFE2FF'
+        ink: '#0B1736',
+        'ink-soft': '#EDF3FF',
+        paper: '#F7F9FF',
+        royal: '#2453FF',
+        'royal-deep': '#1839D6',
+        cream: '#F7F3E8',
+        cobalt: '#2E55E8',
+        clay: '#F4B29B',
+        sky: '#D9E8FF',
+        ice: '#EFF5FF'
       },
       fontFamily: {
         display: ['"Bricolage Grotesque"', 'sans-serif'],
@@ -33,7 +35,7 @@ export default <Partial<Config>>{
       },
       boxShadow: {
         card: '0 40px 100px -30px rgba(0, 0, 0, 0.55)',
-        glow: '0 0 80px rgba(216, 255, 83, 0.14)'
+        glow: '0 0 80px rgba(36, 83, 255, 0.14)'
       },
       transitionTimingFunction: {
         smooth: 'cubic-bezier(0.22, 1, 0.36, 1)'
