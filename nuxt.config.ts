@@ -1,0 +1,34 @@
+// https://nuxt.com/docs/api/configuration/nuxt-config
+const baseURL = process.env.NUXT_APP_BASE_URL || '/'
+
+export default defineNuxtConfig({
+  compatibilityDate: '2025-07-15',
+  devtools: { enabled: false },
+  modules: ['@nuxtjs/tailwindcss'],
+  css: ['~/assets/css/main.css'],
+  tailwindcss: {
+    cssPath: '~/assets/css/main.css'
+  },
+  app: {
+    baseURL,
+    head: {
+      htmlAttrs: { lang: 'en' },
+      title: 'Happy Birthday, Daddy — A Family Love Letter',
+      meta: [
+        { name: 'description', content: 'A little corner of the internet built with love to celebrate Daddy — from Nkem, Godfrey, Deedee, Ada and Amaka.' },
+        { name: 'theme-color', content: '#0a0b09' },
+        { property: 'og:title', content: 'Happy Birthday, Daddy — A Family Love Letter' },
+        { property: 'og:description', content: 'Five love letters, one very loved man. Happy birthday, Daddy.' },
+        { property: 'og:type', content: 'website' },
+        { property: 'og:image', content: 'images/family-six.jpg' },
+        { name: 'twitter:card', content: 'summary_large_image' }
+      ],
+      link: [
+        { rel: 'icon', type: 'image/svg+xml', href: 'favicon.svg' },
+        { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
+        { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
+        { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=DM+Sans:opsz,wght@9..40,300..700&family=Instrument+Serif:ital@0;1&display=swap' }
+      ]
+    }
+  }
+})
