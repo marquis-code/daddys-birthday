@@ -163,7 +163,7 @@ function setupPlayer(): Promise<boolean> {
               isPlaying.value = true
               if (event.data === 1) isEnded.value = false
               playerNotice.value = ''
-              if (gateOpen.value && pendingEntry) {
+              if (event.data === 1 && gateOpen.value && pendingEntry) {
                 pendingEntry = false
                 closeGate(true)
               }
@@ -230,7 +230,7 @@ async function startPlayback(): Promise<boolean> {
     await wait(300)
     try {
       const state = yt.getPlayerState()
-      if (state === 1 || state === 3) return true
+      if (state === 1) return true
       if (state === 2) return false
     } catch {
       // Keep trying while the player warms up.
@@ -240,7 +240,41 @@ async function startPlayback(): Promise<boolean> {
   return false
 }
 
-async function enterWithMusic() {
+function beginPlayback() {
+  // startPlayback calls playVideo synchronously before its awaits, preserving
+  // the direct tap gesture that mobile browsers require for audible playback.
+  void startPlayback().then((started) => {
+    isStarting.value = false
+
+    if (playbackCancelled) {
+      player.value?.pauseVideo()
+      pendingEntry = false
+      return
+    }
+
+    if (started) {
+      pendingEntry = false
+      closeGate(true)
+    } else {
+      gateError.value = 'Playback was blocked. Tap the button again, or open the full song on YouTube.'
+    }
+  })
+}
+
+async function preparePlayerThenPlay() {
+  const ready = await ensurePlayerReady()
+  if (!ready || playbackCancelled) {
+    isStarting.value = false
+    pendingEntry = false
+    return
+  }
+
+  // The first tap may have happened before the iframe was ready. This fallback
+  // still tries, and the visible button is available for a fresh gesture.
+  beginPlayback()
+}
+
+function enterWithMusic() {
   if (isStarting.value) return
 
   isStarting.value = true
@@ -249,28 +283,12 @@ async function enterWithMusic() {
   gateError.value = ''
   playerNotice.value = ''
 
-  const ready = await ensurePlayerReady()
-  if (!ready || playbackCancelled) {
-    isStarting.value = false
-    pendingEntry = false
+  if (playerReady.value && player.value) {
+    beginPlayback()
     return
   }
 
-  const started = await startPlayback()
-  isStarting.value = false
-
-  if (playbackCancelled) {
-    player.value?.pauseVideo()
-    pendingEntry = false
-    return
-  }
-
-  if (started) {
-    pendingEntry = false
-    closeGate(true)
-  } else {
-    gateError.value = 'Playback was blocked or is still buffering. Tap again, or open the full song on YouTube.'
-  }
+  void preparePlayerThenPlay()
 }
 
 function enterQuietly() {
@@ -358,8 +376,10 @@ onMounted(async () => {
   await nextTick()
   enterButton.value?.focus()
 
-  // The YouTube iframe is intentionally created only when the visitor asks for
-  // music. That keeps the initial page load fast and avoids blocking content.
+  // Warm the player up behind the welcome screen. Mobile browsers only allow
+  // audible playback from a direct gesture, so waiting for a lazy iframe after
+  // the tap loses that gesture on iOS and Android.
+  void setupPlayer()
 })
 
 onBeforeUnmount(() => {

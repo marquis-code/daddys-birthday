@@ -1,4 +1,5 @@
 <script setup lang="ts">
+const props = withDefaults(defineProps<{ stacking?: boolean }>(), { stacking: false })
 const emit = defineEmits<{ wish: [] }>()
 
 const mobileOpen = ref(false)
@@ -15,6 +16,10 @@ const navItems = [
 function closeMenu() {
   mobileOpen.value = false
 }
+
+watch(() => props.stacking, (stacking) => {
+  if (stacking) mobileOpen.value = false
+})
 
 function onScroll() {
   scrolled.value = window.scrollY > 16
@@ -37,7 +42,10 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <header class="fixed inset-x-0 top-0 z-50 px-4 pt-3 sm:px-6 sm:pt-4 lg:px-8 lg:pt-5">
+  <header
+      class="fixed inset-x-0 top-0 z-50 px-4 pt-3 transition-[transform,opacity] duration-300 ease-smooth sm:px-6 sm:pt-4 lg:px-8 lg:pt-5"
+      :class="props.stacking ? 'pointer-events-none -translate-y-[calc(100%+1.5rem)] opacity-0' : 'translate-y-0 opacity-100'"
+    >
     <div
       class="mx-auto flex max-w-[1400px] items-center justify-between gap-3 rounded-full border px-3 py-2.5 transition-all duration-500 ease-smooth sm:px-4"
       :class="scrolled || mobileOpen

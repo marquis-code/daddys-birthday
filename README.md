@@ -45,7 +45,7 @@ To use a licensed audio file you own instead, place it in `public/audio/` and sw
 
 ## The page deck
 
-The site is one continuous deck of eleven full-screen cards: the hero, the letter, six wishes, the game, the gallery, and the finale. Each card sticks just below the floating navigation while the next one slides over it. In-page links and buttons jump directly to the matching card.
+The site is one continuous deck of eleven full-screen cards: the hero, the letter, six wishes, the game, the gallery, and the finale. Each card sticks just below the floating navigation while the next one slides over it. The navigation tucks away while the deck is moving and returns when scrolling stops. In-page links and buttons jump directly to the matching card.
 
 The hero, wishes, and gallery fit their cards at standard desktop and phone sizes. On shorter screens, the longer pages — the letter, the game, the longest wish, and the finale — scroll inside their card, so the deck stays intact without clipping the larger type. All motion respects `prefers-reduced-motion`.
 

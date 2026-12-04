@@ -17,8 +17,10 @@ function celebrate() {
 }
 
 const deckRef = ref<HTMLElement | null>(null)
+const navHidden = ref(false)
 let deckFrame = 0
 let deckMotion: MediaQueryList | null = null
+let navIdleTimer: ReturnType<typeof setTimeout> | undefined
 
 function updateDeckStack() {
   deckFrame = 0
@@ -46,6 +48,15 @@ function updateDeckStack() {
 function requestDeckUpdate() {
   if (deckFrame) return
   deckFrame = window.requestAnimationFrame(updateDeckStack)
+}
+
+function onWindowScroll() {
+  navHidden.value = true
+  if (navIdleTimer) clearTimeout(navIdleTimer)
+  navIdleTimer = setTimeout(() => {
+    navHidden.value = false
+  }, 380)
+  requestDeckUpdate()
 }
 
 function onDeckMotionChange() {
@@ -76,7 +87,7 @@ function onDeckAnchorClick(event: MouseEvent) {
 onMounted(async () => {
   deckMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
   deckMotion.addEventListener('change', onDeckMotionChange)
-  window.addEventListener('scroll', requestDeckUpdate, { passive: true })
+  window.addEventListener('scroll', onWindowScroll, { passive: true })
   window.addEventListener('resize', requestDeckUpdate)
   window.addEventListener('load', requestDeckUpdate)
   document.addEventListener('click', onDeckAnchorClick)
@@ -86,11 +97,12 @@ onMounted(async () => {
 
 onBeforeUnmount(() => {
   deckMotion?.removeEventListener('change', onDeckMotionChange)
-  window.removeEventListener('scroll', requestDeckUpdate)
+  window.removeEventListener('scroll', onWindowScroll)
   window.removeEventListener('resize', requestDeckUpdate)
   window.removeEventListener('load', requestDeckUpdate)
   document.removeEventListener('click', onDeckAnchorClick)
   if (deckFrame) window.cancelAnimationFrame(deckFrame)
+  if (navIdleTimer) clearTimeout(navIdleTimer)
 })
 
 useHead({
@@ -103,7 +115,7 @@ useHead({
 
 <template>
   <div class="relative min-h-screen bg-paper">
-    <SiteHeader @wish="openWish" />
+    <SiteHeader :stacking="navHidden" @wish="openWish" />
 
     <main id="main" ref="deckRef" class="page-deck" tabindex="-1">
       <div id="top" class="deck-anchor" aria-hidden="true" />
