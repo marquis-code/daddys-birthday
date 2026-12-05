@@ -77,8 +77,8 @@ const totalLabel = computed(() => String(props.total).padStart(2, '0'))
         </div>
       </div>
 
-      <figure class="mt-7 sm:mt-8">
-        <div class="wish-image relative h-[clamp(13rem,32vw,26rem)] overflow-hidden rounded-[1.35rem] sm:rounded-[1.65rem]">
+      <figure class="mx-auto mt-7 w-full max-w-[40rem] sm:mt-8">
+        <div class="wish-image relative aspect-[3/2] overflow-hidden rounded-[1.35rem] sm:rounded-[1.65rem]">
           <img
             :src="wish.image"
             :alt="wish.imageAlt"
