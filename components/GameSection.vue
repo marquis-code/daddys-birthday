@@ -146,7 +146,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section class="relative overflow-hidden py-3 sm:py-3 lg:py-2" aria-labelledby="game-title">
+  <section id="game" class="relative overflow-hidden border-t border-ink/10 py-20 sm:py-24 lg:py-28" aria-labelledby="game-title">
     <div class="pointer-events-none absolute -left-32 top-1/3 size-[28rem] rounded-full bg-clay/[0.06] blur-[130px]" aria-hidden="true" />
     <div class="pointer-events-none absolute -right-40 top-10 size-[32rem] rounded-full bg-royal/[0.06] blur-[140px]" aria-hidden="true" />
 

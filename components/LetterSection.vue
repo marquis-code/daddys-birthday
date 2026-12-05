@@ -1,5 +1,5 @@
 <template>
-  <section class="relative overflow-hidden py-8 sm:py-10 lg:py-12" aria-labelledby="letter-title">
+  <section id="letter" class="relative overflow-hidden border-t border-ink/10 py-20 sm:py-24 lg:py-28" aria-labelledby="letter-title">
     <div class="pointer-events-none absolute -left-48 top-1/3 size-[28rem] rounded-full bg-royal/[0.055] blur-[110px]" aria-hidden="true" />
 
     <div class="container-wide relative">

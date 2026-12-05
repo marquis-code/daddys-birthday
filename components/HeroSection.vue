@@ -11,15 +11,15 @@ const family = [
 </script>
 
 <template>
-  <section class="relative flex h-full min-h-0 flex-col overflow-hidden" aria-labelledby="hero-title">
+  <section id="top" class="relative overflow-hidden pb-16 pt-28 sm:pb-20 sm:pt-32 lg:pb-24 lg:pt-36" aria-labelledby="hero-title">
     <div class="hero-glow pointer-events-none absolute inset-0" aria-hidden="true" />
     <div class="dot-grid pointer-events-none absolute inset-0 opacity-55" aria-hidden="true" />
     <div class="pointer-events-none absolute -right-24 top-1/3 size-[28rem] rounded-full border border-ink/[0.06]" aria-hidden="true" />
     <div class="pointer-events-none absolute -left-28 bottom-0 size-[34rem] rounded-full border border-ink/[0.05]" aria-hidden="true" />
 
-    <div class="relative flex h-full min-h-0 w-full flex-col px-5 pb-4 pt-4 sm:px-8 sm:pb-6 sm:pt-6 lg:px-12 lg:py-9">
-      <div class="grid min-h-0 flex-1 gap-7 lg:grid-cols-[1.02fr_0.78fr] lg:items-stretch lg:gap-10">
-        <div class="flex min-h-0 flex-col items-center justify-center text-center lg:items-start lg:text-left">
+    <div class="container-wide relative">
+      <div class="grid gap-8 lg:grid-cols-[1.02fr_0.78fr] lg:items-stretch lg:gap-12">
+        <div class="flex flex-col items-center justify-center text-center lg:items-start lg:text-left">
           <div class="inline-flex items-center gap-2.5 rounded-full border border-ink/10 bg-white/80 py-1 pl-1 pr-3.5 shadow-[0_12px_30px_-20px_rgba(11,23,54,0.35)] backdrop-blur-md">
             <div class="flex -space-x-2.5">
               <img
@@ -69,7 +69,7 @@ const family = [
           </a>
         </div>
 
-        <div class="relative hidden min-h-0 overflow-hidden rounded-[1.6rem] border border-ink/10 bg-cream/60 shadow-[0_35px_80px_-45px_rgba(11,23,54,0.4)] lg:block">
+        <div class="relative hidden min-h-[28rem] overflow-hidden rounded-[1.6rem] border border-ink/10 bg-cream/60 shadow-[0_35px_80px_-45px_rgba(11,23,54,0.4)] lg:block">
           <img
             :src="'images/family-six.webp'"
             alt="Daddy and his family, dressed in white and royal blue, gathered together for a portrait"
@@ -92,7 +92,7 @@ const family = [
         </div>
       </div>
 
-      <div class="relative mt-4 h-[clamp(6rem,18vh,11rem)] shrink-0 overflow-hidden rounded-[1.25rem] border border-ink/10 lg:hidden">
+      <div class="relative mt-8 h-[clamp(12rem,36vh,22rem)] shrink-0 overflow-hidden rounded-[1.25rem] border border-ink/10 lg:hidden">
         <img
           :src="'images/family-six.webp'"
           alt="Daddy and his family, dressed in white and royal blue, gathered together for a portrait"

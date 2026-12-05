@@ -22,30 +22,30 @@ const totalLabel = computed(() => String(props.total).padStart(2, '0'))
       {{ number }}
     </span>
 
-    <div class="relative grid h-full gap-9 lg:grid-cols-[1.04fr_0.78fr] lg:items-stretch lg:gap-12 xl:gap-16">
-      <div class="flex min-w-0 flex-col">
-        <div class="wish-meta flex flex-wrap items-center justify-between gap-3 pb-4 sm:pb-5">
-          <div class="flex items-center gap-3">
-            <span class="font-display text-[15px] font-semibold tracking-[-0.02em]">
-              {{ number }} <span class="opacity-35">/ {{ totalLabel }}</span>
-            </span>
-            <span class="h-px w-7 bg-current opacity-20" aria-hidden="true" />
-            <span class="text-[12px] font-bold uppercase tracking-[0.14em] opacity-70 sm:text-[12px]">The wish stack</span>
-          </div>
-
-          <span class="wish-chip inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-[12px] font-bold uppercase tracking-[0.15em] sm:text-[12px]">
-            <img
-              :src="wish.image"
-              alt=""
-              class="size-5 rounded-full object-cover object-[center_24%] ring-1 ring-current/20"
-              loading="eager"
-              decoding="async"
-            >
-            From {{ wish.from }} · {{ wish.relation }}
+    <div class="relative flex flex-col">
+      <div class="wish-meta flex flex-wrap items-center justify-between gap-3 pb-4 sm:pb-5">
+        <div class="flex items-center gap-3">
+          <span class="font-display text-[15px] font-semibold tracking-[-0.02em]">
+            {{ number }} <span class="opacity-35">/ {{ totalLabel }}</span>
           </span>
+          <span class="h-px w-7 bg-current opacity-20" aria-hidden="true" />
+          <span class="text-[12px] font-bold uppercase tracking-[0.14em] opacity-70 sm:text-[12px]">A birthday wish</span>
         </div>
 
-        <div class="mt-6 sm:mt-8">
+        <span class="wish-chip inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-[12px] font-bold uppercase tracking-[0.15em] sm:text-[12px]">
+          <img
+            :src="wish.image"
+            alt=""
+            class="size-5 rounded-full object-cover object-[center_24%] ring-1 ring-current/20"
+            loading="eager"
+            decoding="async"
+          >
+          From {{ wish.from }} · {{ wish.relation }}
+        </span>
+      </div>
+
+      <div class="mt-5 grid gap-6 sm:mt-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
+        <div>
           <p class="text-[12px] font-bold uppercase tracking-[0.14em] opacity-65 sm:text-[12px]">{{ wish.kicker }}</p>
           <h3
             :id="`wish-title-${wish.id}`"
@@ -56,30 +56,29 @@ const totalLabel = computed(() => String(props.total).padStart(2, '0'))
           </h3>
         </div>
 
-        <div
-          class="wish-body mt-5 wish-muted sm:mt-6"
-          :class="wish.compact ? 'max-w-none space-y-2.5 text-[16px] leading-[1.72] sm:text-[16px] sm:leading-[1.75] lg:text-[17px] lg:leading-[1.72]' : 'max-w-[37rem] space-y-3.5 text-[16px] leading-[1.8] sm:text-[17px] sm:leading-[1.85] lg:text-[18px]'"
-        >
-          <p v-for="(paragraph, paragraphIndex) in wish.paragraphs" :key="paragraphIndex">
-            {{ paragraph }}
-          </p>
-        </div>
-
-        <div
-          class="wish-signoff mt-auto flex items-end justify-between gap-4 border-t"
-          :class="wish.compact ? 'pt-4 sm:pt-5' : 'pt-6 sm:pt-7'"
-          :style="{ borderColor: 'var(--wc-line)' }"
-        >
-          <div>
-            <p class="text-[12px] font-bold uppercase tracking-[0.14em] opacity-60 sm:text-[12px]">{{ wish.signOff }}</p>
-            <p class="wish-signature mt-2">{{ wish.signature }}</p>
+        <div class="flex flex-col justify-between">
+          <div class="wish-body wish-muted space-y-3.5 text-[16px] leading-[1.8] sm:text-[17px] sm:leading-[1.85] lg:text-[18px]">
+            <p v-for="(paragraph, paragraphIndex) in wish.paragraphs" :key="paragraphIndex">
+              {{ paragraph }}
+            </p>
           </div>
-          <span class="hidden select-none font-serif text-[5.5rem] leading-[0.45] opacity-15 sm:block" aria-hidden="true">”</span>
+
+          <div
+            class="wish-signoff mt-7 flex items-end justify-between gap-4 border-t"
+            :class="wish.compact ? 'pt-4 sm:pt-5' : 'pt-5 sm:pt-6'"
+            :style="{ borderColor: 'var(--wc-line)' }"
+          >
+            <div>
+              <p class="text-[12px] font-bold uppercase tracking-[0.14em] opacity-60 sm:text-[12px]">{{ wish.signOff }}</p>
+              <p class="wish-signature mt-2">{{ wish.signature }}</p>
+            </div>
+            <span class="hidden select-none font-serif text-[5.5rem] leading-[0.45] opacity-15 sm:block" aria-hidden="true">”</span>
+          </div>
         </div>
       </div>
 
-      <figure class="hidden min-h-0 flex-col lg:flex">
-        <div class="wish-image relative h-[280px] overflow-hidden rounded-[1.35rem] sm:h-[340px] sm:rounded-[1.65rem] lg:h-full lg:min-h-[390px] lg:max-h-[500px]">
+      <figure class="mt-7 sm:mt-8">
+        <div class="wish-image relative h-[clamp(13rem,32vw,26rem)] overflow-hidden rounded-[1.35rem] sm:rounded-[1.65rem]">
           <img
             :src="wish.image"
             :alt="wish.imageAlt"
