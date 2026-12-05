@@ -441,7 +441,7 @@ onBeforeUnmount(() => {
               </h2>
 
               <p id="sound-gate-description" class="gate-rise mt-6 max-w-[30rem] text-balance text-[18px] leading-8 text-cream/75 sm:mt-7 sm:text-[19px] sm:leading-9" style="animation-delay: 0.36s">
-                Five love letters, one crown to claim, and all his favourite people.
+                Seven love letters, one crown to claim, and all his favourite people.
               </p>
 
               <p class="gate-rise mt-7 text-[13px] font-medium uppercase tracking-[0.13em] text-cream/65" style="animation-delay: 0.47s">

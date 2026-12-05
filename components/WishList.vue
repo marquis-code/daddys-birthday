@@ -11,7 +11,7 @@ import { wishes } from '~/data/wishes'
         <div>
           <p class="eyebrow">
             <span class="size-1.5 rounded-full bg-royal" aria-hidden="true" />
-            Six letters, one very loved man
+            Seven letters, one very loved man
           </p>
           <h2 id="wishes-title" class="display mt-6 text-[clamp(2.8rem,6vw,6.2rem)] leading-[0.94] text-ink">
             The wishes.<br>
@@ -21,7 +21,7 @@ import { wishes } from '~/data/wishes'
 
         <div class="lg:pb-2">
           <p class="max-w-md text-[18px] leading-8 text-ink/65 sm:text-[19px] sm:leading-9">
-            Six voices. Six letters. One man who means the world to all of us. Take your time with each one.
+            Seven voices. Seven letters. One man who means the world to all of us. Take your time with each one.
           </p>
           <div class="mt-6 inline-flex items-center gap-3 rounded-full border border-ink/10 px-4 py-2.5 text-[12px] font-semibold uppercase tracking-[0.13em] text-ink/60">
             <span class="flex items-center gap-1" aria-hidden="true">

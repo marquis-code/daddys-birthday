@@ -137,5 +137,26 @@ export const wishes: Wish[] = [
     imageCaption: 'Our family, together.',
     note: 'Grateful for you, Dad.',
     compact: true
+  },
+  {
+    id: 'mummy-elena',
+    from: 'Mummy Elena',
+    relation: 'Your niece',
+    theme: 'cream',
+    kicker: 'A birthday blessing from your niece',
+    title: 'Our very own',
+    titleAccent: 'Daddy Benin.',
+    paragraphs: [
+      'My dearest beloved Uncle.. Our very own Daddy Benin as my girls fondly call you... You are a man of repute and principle. Your exemplary leadership and guidance has impacted and shaped my life. God bless you for loving us so wholeheartedly..',
+      'On this special day, i pray that God’s favour forever surrounds you like a shield. His goodness and mercies follow you wherever you go. You continually prosper in His Perfect will for your health and in all your endeavors..',
+      'We love you Daddy Benin... Happy birthday!!! Hip! hip!! hip!!! Hurrah!!! 💃💃💃🥳🥂🥰'
+    ],
+    signature: 'Mummy Elena.',
+    signOff: 'With all our love,',
+    image: 'images/mummy-elena.webp',
+    imageAlt: 'Daddy and Mummy Elena at a Christmas celebration in matching burgundy outfits',
+    imageCaption: 'Our very own Daddy Benin.',
+    note: 'Favour and mercy, always.',
+    compact: true
   }
 ]

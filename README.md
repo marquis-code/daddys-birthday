@@ -1,6 +1,6 @@
 # For Daddy — a family birthday love letter
 
-A one-page birthday website built with **Nuxt 3** and **Tailwind CSS**. It is built as one continuous scrolling page: a cinematic hero, an editorial family letter, six individual wish cards with their photos beneath each message, a **Crown the King** mini-game, a masonry photo gallery, and a navy finale. A soundtrack entry screen, music player, and confetti birthday-wish modal sit over the page. The palette is intentionally restrained — warm ivory, deep navy and muted blue — with larger body copy and higher-contrast secondary text for comfortable reading.
+A one-page birthday website built with **Nuxt 3** and **Tailwind CSS**. It is built as one continuous scrolling page: a cinematic hero, an editorial family letter, seven individual wish cards with their photos beneath each message, a **Crown the King** mini-game, a masonry photo gallery, and a navy finale. A soundtrack entry screen, music player, and confetti birthday-wish modal sit over the page. The palette is intentionally restrained — warm ivory, deep navy and muted blue — with larger body copy and higher-contrast secondary text for comfortable reading.
 
 ## Run locally
 
@@ -34,7 +34,7 @@ To use a licensed audio file you own instead, place it in `public/audio/` and sw
 
 ## Make it yours
 
-- **The six messages:** edit [`data/wishes.ts`](data/wishes.ts)
+- **The seven messages:** edit [`data/wishes.ts`](data/wishes.ts)
 - **The crown game:** edit [`components/GameSection.vue`](components/GameSection.vue)
 - **The photo gallery:** edit [`components/MomentsSection.vue`](components/MomentsSection.vue)
 - **Soundtrack and mini player:** edit [`components/BirthdaySoundtrack.vue`](components/BirthdaySoundtrack.vue)
@@ -45,7 +45,7 @@ To use a licensed audio file you own instead, place it in `public/audio/` and sw
 
 ## The page
 
-Everything scrolls in one continuous editorial layout. The six wishes sit in a vertical sequence, and each wish's associated photo appears directly below the message. The photo gallery is a normal masonry grid that flows down the page with the rest of the content.
+Everything scrolls in one continuous editorial layout. The seven wishes sit in a vertical sequence, and each wish's associated photo appears directly below the message. The photo gallery is a normal masonry grid that flows down the page with the rest of the content.
 
 All motion respects `prefers-reduced-motion`.
 

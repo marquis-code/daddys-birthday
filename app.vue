@@ -17,7 +17,7 @@ function celebrate() {
 useHead({
   title: 'Happy Birthday, Daddy — A Family Love Letter',
   meta: [
-    { name: 'description', content: 'A little corner of the internet built with love to celebrate Daddy — six love letters, a crown game, and a soundtrack.' }
+    { name: 'description', content: 'A little corner of the internet built with love to celebrate Daddy — seven love letters, a crown game, and a soundtrack.' }
   ]
 })
 </script>
